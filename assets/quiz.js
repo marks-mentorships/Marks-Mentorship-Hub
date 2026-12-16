@@ -43,6 +43,7 @@
       el.hidden = (el.getAttribute('data-w') || el.getAttribute('data-read')) !== weakest;
     });
     result.hidden = false;
+    setNoteLink(); // href ready before click (middle-click / copy link / keyboard)
     window.dispatchEvent(new Event('resize')); // site.js redraws the sketch boxes that just appeared
     result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     try { // only the track and topic, never the answers; gtag/clarity may be missing
