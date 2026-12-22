@@ -257,12 +257,12 @@ where updated_at &gt; (select max(updated_at) from {{ this }})
       <p class="why" hidden>the join fans out to one row per item, so each order_total is summed once per item: 10 + 10 + 100 = 120, not 110. Sum at the item grain, or aggregate the items before you join.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
-      <legend class="hand">dim_customer is SCD type 2. which join gets each customer's city at the time of the order?</legend>
+      <legend class="hand">dim_customer is SCD type 2: a version runs from valid_from up to, not including, valid_to (the next version's valid_from). the current one has valid_to = '9999-12-31'. which join gets the city at the time of the order?</legend>
       <button type="button" class="choice">ON o.customer_id = c.customer_id</button>
       <button type="button" class="choice">ON o.customer_id = c.customer_id AND c.is_current</button>
       <button type="button" class="choice" data-correct>ON o.customer_id = c.customer_id AND o.order_date &gt;= c.valid_from AND o.order_date &lt; c.valid_to</button>
-      <button type="button" class="choice">ON o.customer_id = c.customer_id AND o.order_date = c.valid_from</button>
-      <p class="why" hidden>SCD2 keeps one row per version. The first join multiplies orders by versions, is_current gives today's city, and only the date range picks the version that was true then. Give the open row a far-future valid_to, or handle NULL.</p>
+      <button type="button" class="choice">ON o.customer_id = c.customer_id AND (o.order_date &gt;= c.valid_from OR o.order_date &lt; c.valid_to)</button>
+      <p class="why" hidden>SCD2 keeps one row per version. The first join multiplies orders by versions, is_current gives today's city, and only the date range picks the version that was true then. If your table leaves the open valid_to NULL instead, the join has to handle it, or current orders drop out.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
       <legend class="hand">some orders are guest checkouts with no customer. what's the usual way to keep them in the star schema?</legend>
