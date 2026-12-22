@@ -74,7 +74,10 @@
   }
 
   Array.prototype.forEach.call(picks, function (b) {
-    b.addEventListener('click', function () { pick(b.getAttribute('data-track')); });
+    b.addEventListener('click', function () {
+      var t = b.getAttribute('data-track');
+      if (t !== track) pick(t); // reselecting the active track keeps the answers
+    });
   });
 
   Array.prototype.forEach.call(qs, function (q) {
