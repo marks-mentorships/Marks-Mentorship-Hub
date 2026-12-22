@@ -176,12 +176,12 @@ print(sum(rows), sum(rows))</code></pre>
       <p class="why" hidden>this is Simpson's paradox. When the groups differ in mix, a pooled rate can flip. Compare like with like, or adjust for the mix.</p>
     </fieldset>
     <fieldset class="q" data-topic="stats" data-tracks="da">
-      <legend class="hand">you check 20 metrics in an A/B test. nothing really changed. at α = 0.05, what's the chance at least one comes out 'significant'?</legend>
+      <legend class="hand">you check 20 independent metrics in an A/B test. nothing really changed. at α = 0.05, what's the chance at least one comes out 'significant'?</legend>
       <button type="button" class="choice">5%</button>
       <button type="button" class="choice">about 20%</button>
       <button type="button" class="choice" data-correct>about 64%</button>
       <button type="button" class="choice">0%: nothing changed</button>
-      <p class="why" hidden>1 − 0.95^20 ≈ 0.64. Test many things and something will look real. Pick the main metric in advance, or correct for multiple tests.</p>
+      <p class="why" hidden>for independent metrics, 1 − 0.95^20 ≈ 0.64. Test many things and something will look real. Pick the main metric in advance, or correct for multiple tests.</p>
     </fieldset>
     <fieldset class="q" data-topic="stats" data-tracks="da">
       <legend class="hand">the 10 worst stores last month got a new manager. this month they improved more than any other stores. does that prove the managers worked?</legend>
