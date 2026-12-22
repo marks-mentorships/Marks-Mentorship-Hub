@@ -79,16 +79,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <img src="assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
   </a>
-  <nav class="site-nav hand" aria-label="Sections">
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
     <a href="#why">why me</a>
     <a href="#proof">who I've taught</a>
     <a href="#work">what we work on</a>
     <a href="#built">what I built</a>
     <a href="#how">how it works</a>
     <a href="#about">about</a>
+    <a class="nav-extra" href="#faq">faq</a>
+    <a class="nav-extra" href="#note">write your note</a>
   </nav>
   <div class="header-actions">
-    <a class="btn hand" data-sketch="box" href="#note">add me</a>
+    <a class="btn hand" data-sketch="box" href="#note">write your note</a>
   </div>
 </header>
 
@@ -100,7 +103,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <p class="hero-sub hand">1:1 mentorship to land your first data job</p>
     <p class="hero-body">I'm Mark, a senior analytics engineer. I help students and early-career people build the profile a recruiter can't scroll past: projects nobody else has, a GitHub that proves your resume, a story only you can tell.</p>
     <p class="hero-cta">
-      <a class="btn btn-big hand" data-sketch="box" href="#note">add me on LinkedIn with a note</a>
+      <a class="btn btn-big hand" data-sketch="box" href="#note">build your LinkedIn note</a>
     </p>
     <picture class="drawing">
       <source media="(max-width: 640px)" srcset="assets/img/hero-m.png" width="1100" height="720">
@@ -366,18 +369,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-reveal>who it's for</h2>
     <p data-reveal>Students and early-career people aiming at one of three tracks. You don't need experience: you need reps.</p>
     <div class="cards" data-reveal-group>
-      <div class="card" data-sketch="box">
+      <a class="card" data-sketch="box" href="for/data-analyst/">
         <h3 class="hand">data analyst</h3>
         <p>SQL, dashboards people actually use, and analysis that answers a business question nobody asked you to answer.</p>
-      </div>
-      <div class="card" data-sketch="box">
+      </a>
+      <a class="card" data-sketch="box" href="for/analytics-engineer/">
         <h3 class="hand">analytics engineer</h3>
         <p>dbt, warehouses, tested models, and pipelines that turn raw data into decisions.</p>
-      </div>
-      <div class="card" data-sketch="box">
+      </a>
+      <a class="card" data-sketch="box" href="for/data-engineer/">
         <h3 class="hand">data engineer</h3>
         <p>Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
-      </div>
+      </a>
     </div>
     <figure class="single-figure">
       <a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">
@@ -439,8 +442,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <figcaption class="hand">pipelines 101: zero infrastructure</figcaption>
       </figure>
     </div>
-    <h3 class="hand" data-reveal>three hands-on courses you'll work through</h3>
-    <p data-reveal>Built with Vu Trinh: command-line courses for dbt, Airflow and Spark. You write the code, a checker runs it, and you fix it until it passes. 92 exercises, from your first model to production patterns.</p>
+    <h3 class="hand" data-reveal>hands-on courses you'll work through</h3>
+    <p data-reveal>Command-line courses: you write the code or run the commands, a checker grades it, and you fix it until it passes. dbt, Airflow and Spark are built with Vu Trinh: 92 exercises, from your first model to production patterns.</p>
     <div class="drawing-row" data-reveal-group>
       <figure>
         <img class="drawing" src="assets/img/course-dbt.webp" alt="dbt lineage from raw csv through stg__orders and int_order_payments to fct_orders with 99 rows; the dbt-learn check fails, then passes after the fix" width="1200" height="675" loading="lazy">
@@ -454,6 +457,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <img class="drawing" src="assets/img/course-spark.webp" alt="Spark broadcast join: the small orders table is copied to three executors, each joins its own lineitem partition with no shuffle" width="1200" height="675" loading="lazy">
         <figcaption class="hand">learn spark: 26 exercises</figcaption>
       </figure>
+    </div>
+    <p data-reveal>Public on GitHub, plus a site to read:</p>
+    <div id="courses" class="cards" data-reveal-group>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_terminal" target="_blank" rel="noopener">
+        <h3 class="hand">learn terminal</h3>
+        <p class="aside">8 stages, 24 exercises</p>
+        <p>The command line on Mac or Windows (WSL).</p>
+      </a>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_git_github" target="_blank" rel="noopener">
+        <h3 class="hand">learn git and GitHub</h3>
+        <p class="aside">12 stages, 35 exercises</p>
+        <p>Commits, branches and pull requests, on Mac or Windows (WSL).</p>
+      </a>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_snowflake" target="_blank" rel="noopener">
+        <h3 class="hand">learn snowflake</h3>
+        <p class="aside">18 stages, 59 exercises</p>
+        <p>SQL checked against your own Snowflake trial account.</p>
+      </a>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_ai_agents" target="_blank" rel="noopener">
+        <h3 class="hand">learn AI agents</h3>
+        <p class="aside">9 stages, 21 exercises</p>
+        <p>Build a Claude agent over Snowflake with the Anthropic SDK and MCP.</p>
+      </a>
+      <a class="card" data-sketch="box" href="https://marks-mentorships.github.io/learn-data/" target="_blank" rel="noopener">
+        <h3 class="hand">learn data</h3>
+        <p class="aside">comics and slide decks</p>
+        <p>The analytics stack explained in drawings. Read it in the browser.</p>
+      </a>
     </div>
   </section>
 
@@ -580,7 +611,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <ol class="steps" data-reveal-group>
       <li data-sketch="circle"><span class="hand step-title">add me with a note</span><span>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</span></li>
       <li data-sketch="circle"><span class="hand step-title">we talk</span><span>A 30-minute intro call. If we're a fit, you join the mentee Slack.</span></li>
-      <li data-sketch="circle"><span class="hand step-title">you do the reps</span><span>You work through the guides, build, and ship. Spotter, our Slack bot, posts everyone's GitHub commits daily — the group sees your reps.</span></li>
+      <li data-sketch="circle"><span class="hand step-title">you do the reps</span><span>You work through the guides, build, and ship. Spotter, our Slack bot, posts a daily reminder to commit and a weekly summary of everyone's GitHub commits — the group sees your reps.</span></li>
       <li data-sketch="circle"><span class="hand step-title">I review the hard parts</span><span>Send work only after the checklist passes. Sessions go to the hard parts, not typos.</span></li>
     </ol>
     <picture class="drawing">
