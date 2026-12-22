@@ -476,6 +476,10 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
 /* reduced motion: nothing moves, short fades stay */
 @media (prefers-reduced-motion: reduce) {
+  /* turned on mid-visit, after site.js started the loop: back to the still row */
+  .marquee.is-looping { overflow-x: auto; mask-image: none; }
+  .marquee.is-looping .track { animation: none; }
+  .marquee .track > [aria-hidden] { display: none; }
   html { scroll-behavior: auto; }
   .hero > h1, .hero > .hero-sub, .hero > .hero-body, .hero > .hero-cta, .hero > .drawing {
     animation-name: fade-in;
