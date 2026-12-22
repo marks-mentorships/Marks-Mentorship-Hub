@@ -1,6 +1,6 @@
 # Mentorship-Website
 
-markmentorship.com — one-page site for Mark's data mentorship. Plain HTML/CSS/JS, no build step, hosted on GitHub Pages.
+markmentorship.com — home page, quiz, and track landings for Mark's data mentorship. Plain HTML/CSS/JS, no build step, hosted on GitHub Pages.
 
 ## Edit copy
 
@@ -47,7 +47,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Other files
 
-- `quiz.html`: the 10-minute check, linked from the note builder.
+- `quiz.html`: the 10-minute check, linked from the note builder. Results deep-link to `/?aiming=&stuck=#note`.
+- `for/data-analyst/`, `for/analytics-engineer/`, `for/data-engineer/`: track SEO pages that feed the quiz and note builder.
 - `404.html`: GitHub Pages serves it for unknown paths.
 - `assets/img/og.png`: the social preview card (og:image, 1200x630).
 - `robots.txt`, `sitemap.xml`: SEO plumbing, nothing to maintain.

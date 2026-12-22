@@ -222,16 +222,30 @@
     var go = document.getElementById('note-go');
     if (go) go.addEventListener('click', function () { if (out.textContent) copyNote(); });
     form.hidden = false;
-    // the quiz hands off its result as ?aiming= and ?stuck=; fill the fields, then drop only those params
+    // the quiz (and track pages) hand off as ?aiming= and ?stuck=; fill the fields, then drop only those params
     var params = new URLSearchParams(location.search);
+    var filled = false;
     ['aiming', 'stuck'].forEach(function (k) {
       if (!params.has(k)) return;
       form.elements[k].value = params.get(k).trim().slice(0, form.elements[k].maxLength);
       params.delete(k);
+      filled = true;
     });
     var search = params.toString();
     history.replaceState(null, '', location.pathname + (search ? '?' + search : '') + location.hash);
     build();
+    if (filled) {
+      // land on the form itself (the sketch above it pushed the fields below the fold) and leave the stuck line ready to edit
+      var stuck = form.elements.stuck;
+      var goToForm = function () {
+        form.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+        if (stuck) stuck.focus({ preventScroll: true });
+      };
+      if (location.hash === '#note') {
+        // wait a tick so the browser's own hash jump finishes first
+        setTimeout(goToForm, 0);
+      }
+    }
   }
 
   /* ---- reveal on scroll ---- */
@@ -267,27 +281,51 @@
     window.revealReady = true; // tells the failsafe in <head> to stand down
   }
 
-  /* ---- header: scrolled line, current section ---- */
+  /* ---- header: scrolled line, current section, mobile sections drawer ---- */
   function initHeader() {
     function onScroll() { root.classList.toggle('is-scrolled', window.scrollY > 8); }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
     var nav = document.querySelector('.site-nav');
+    var toggle = document.getElementById('nav-toggle');
+    function setNavOpen(open) {
+      if (!nav || !toggle) return;
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'close sections' : 'open sections');
+    }
+    function closeNav() { setNavOpen(false); }
+    if (toggle && nav) {
+      toggle.addEventListener('click', function () {
+        setNavOpen(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', closeNav);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeNav();
+      });
+      document.addEventListener('click', function (e) {
+        if (!nav.classList.contains('is-open')) return;
+        if (nav.contains(e.target) || toggle.contains(e.target)) return;
+        closeNav();
+      });
+      window.addEventListener('resize', function () {
+        if (window.matchMedia('(min-width: 641px)').matches) closeNav();
+      });
+    }
+
     if (!nav || !('IntersectionObserver' in window)) return;
     var links = nav.querySelectorAll('a[href^="#"]');
     function mark(id) {
       links.forEach(function (a) {
         if (a.getAttribute('href') !== '#' + id) { a.removeAttribute('aria-current'); return; }
         a.setAttribute('aria-current', 'location');
-        // phones: the nav is a row that scrolls sideways, so bring the current link to its middle
-        if (nav.scrollWidth > nav.clientWidth) {
-          nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
-        }
       });
     }
     // the root is squeezed to a line 30% down the viewport: the section crossing it is the one being read.
-    // sections without a nav link (the hero, the faq) clear the mark
+    // sections without a nav link clear the mark
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) { if (entry.isIntersecting) mark(entry.target.id); });
     }, { rootMargin: '-30% 0px -70% 0px' });
