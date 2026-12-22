@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things I built that you can use today | Mark Mentorship</title>
+<meta name="description" content="Free tools by Mark: qdbd for ER diagrams, CTE Diff for dbt in VS Code, a dbt project on DuckDB or Snowflake, and a dbt CI/CD course.">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<meta property="og:title" content="Things I built that you can use today | Mark Mentorship">
+<meta property="og:description" content="Free tools by Mark: qdbd for ER diagrams, CTE Diff for dbt in VS Code, a dbt project on DuckDB or Snowflake, and a dbt CI/CD course.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://markmentorship.com/built/">
+<meta property="og:image" content="https://markmentorship.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://markmentorship.com/assets/img/og.png">
+<link rel="canonical" href="https://markmentorship.com/built/">
+<!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
+<script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push(arguments);};
+(function () {
+  var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
+  var a = choice === 'yes' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  addEventListener('storage', function (e) { // the choice changed in another tab
+    if (e.key !== 'consent') return;
+    var a = e.newValue === 'yes' ? 'granted' : 'denied';
+    gtag('consent', 'update', { analytics_storage: a });
+    clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KVM572XB');</script>
+<!-- End Google Tag Manager -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zevcpmfyfc");
+</script>
+</head>
+<body class="track-page">
+<a class="skip-link" href="#top">skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="../">
+    <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
+    <span class="hand">Mark Mentorship</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a class="nav-extra" href="../#why">why me</a>
+    <a href="../proof/">who I've taught</a>
+    <a href="../projects/">projects</a>
+    <a href="../work/">what we work on</a>
+    <a class="nav-extra" href="../#courses">courses</a>
+    <a href="./" aria-current="page">what I built</a>
+    <a href="../posts/">posts</a>
+    <a href="../#how">how it works</a>
+    <a href="../about/">about</a>
+    <a class="nav-extra" href="../#faq">faq</a>
+    <a class="nav-extra" href="../#note">write your note</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" data-sketch="box" href="../#note">write your note</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <h1 class="hand">things I built that you can use today</h1>
+    <p class="hero-body">I don't only talk about projects nobody else has. These are mine, and they're free.</p>
+  </section>
+
+  <section id="built" class="section">
+    <figure class="single-figure">
+      <picture class="drawing">
+        <source media="(max-width: 640px)" srcset="../assets/img/built-m.webp" width="800" height="1091">
+        <img src="../assets/img/built.webp" alt="Built, shipped, and free: Mark points at four tools. qdbd, an ER diagram readable at 200+ tables; CTE Diff, both sides of a diff; dbt-Fundamental, the same models on DuckDB or Snowflake; dbt CI/CD, dev to ci to prod in 9 lessons. A highlighted tag says free" width="1200" height="630" loading="lazy">
+      </picture>
+    </figure>
+    <h2 class="hand" data-reveal>try them</h2>
+    <div class="cards four" data-reveal-group>
+      <div class="card" data-sketch="box">
+        <h3 class="hand"><a href="https://qdbd.dev/demo/" target="_blank" rel="noopener">qdbd</a></h3>
+        <p>Turns QuickDBD, DBML or a dbt project into an ER diagram that stays readable at 200+ tables. 40 releases, 21 live demos.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <h3 class="hand"><a href="https://ctediff.dev/playground/" target="_blank" rel="noopener">CTE Diff</a></h3>
+        <p>A VS Code extension: preview any dbt CTE and compare it on both sides of a diff. Try it in the browser playground.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <h3 class="hand"><a href="https://github.com/MarkPhamm/dbt-Fundamental" target="_blank" rel="noopener">dbt-Fundamental</a></h3>
+        <p>A dbt project on DuckDB or Snowflake. Same models, sources, and tests — only the target changes. 40 stars, 12 forks.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <h3 class="hand"><a href="https://github.com/MarkPhamm/dbt_duckdb_cicd_template" target="_blank" rel="noopener">dbt CI/CD course</a></h3>
+        <p>Nine hands-on lessons, each with a checkpoint. Build dev, ci, and prod, then slim CI on a real pull request.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing call: every page ends at the note -->
+  <section class="section cta-final">
+    <h2 class="hand" data-reveal>the note is the application</h2>
+    <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
+    <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
+    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="../">home</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, with cookies only if you say yes. Notes you type here are never recorded.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+
+<script src="../assets/vendor/rough.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

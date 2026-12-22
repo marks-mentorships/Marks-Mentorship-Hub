@@ -17,7 +17,7 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving on screen */
   --reveal-distance: 16px;
 
-  --section-pad: clamp(56px, 9vw, 96px);
+  --section-pad: clamp(56px, 5vw, 64px);
 }
 
 * { box-sizing: border-box; }
@@ -122,10 +122,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .btn-big { font-size: 24px; padding: 12px 28px; }
 
 /* linked things lift under the pointer. hover: hover keeps the lift from sticking after a tap on a phone */
-#built .card, #projects .card, .stats li, a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
+:is(#built, #projects, #more) .card, .stats li, a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 @media (hover: hover) {
   .btn:hover { transform: translateY(-2px) rotate(-1deg); }
-  #built .card:hover, #projects .card:hover, .stats li:hover, a:hover > .drawing { transform: translateY(-3px) rotate(-0.4deg); }
+  :is(#built, #projects, #more) .card:hover, .stats li:hover, a:hover > .drawing { transform: translateY(-3px) rotate(-0.4deg); }
 }
 /* after :hover, so the press wins while the pointer is still over the button */
 .btn:active { transform: scale(0.97); transition-duration: var(--dur-instant); }
@@ -213,7 +213,6 @@ picture.drawing img { display: block; margin: 0 auto; } /* phones get the -m cut
 .pull { font-size: clamp(22px, 3vw, 28px); margin: 22px 0 10px; }
 /* inline-block: a highlight that wraps is measured as one block, not as its first line */
 .pull [data-sketch="highlight"] { display: inline-block; padding: 2px 8px; }
-.rules-title { margin-top: 30px; }
 .rules { list-style: none; padding: 0; margin: 8px 0 0; font-size: 20px; display: grid; gap: 14px; }
 /* the padding is tap area only: on an inline link it adds no height to the line */
 .rules a { text-decoration: none; padding: 9px 0; }
@@ -222,7 +221,6 @@ picture.drawing img { display: block; margin: 0 auto; } /* phones get the -m cut
 
 /* cards */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 28px; }
-#built .cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .card { padding: 20px 22px; }
 .card p { margin: 0; }
 #for .card h3 { color: var(--violet); }
@@ -230,11 +228,14 @@ a.card { display: block; text-decoration: none; color: inherit; transition: tran
 @media (hover: hover) {
   a.card:hover { transform: translateY(-3px) rotate(-0.4deg); }
 }
-/* things I built, mentee projects: the whole card is the link. the heading goes static so the overlay measures from the card */
-:is(#built, #projects) .card > h3 { position: static; }
-:is(#built, #projects) .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-:is(#built, #projects) .card h3 a:focus-visible { outline: none; }
-:is(#built, #projects) .card h3 a:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 2px; }
+/* things I built, mentee projects, the home page's "look closer": the whole card is the link. the heading goes static so the overlay measures from the card */
+:is(#built, #projects, #more) .card > h3 { position: static; }
+:is(#built, #projects, #more) .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+:is(#built, #projects, #more) .card h3 a:focus-visible { outline: none; }
+:is(#built, #projects, #more) .card h3 a:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 2px; }
+#more .card > p { position: static; }
+#more .card > p a { position: relative; z-index: 3; } /* the links in the text stay above the card's own link */
+#more .card > p a:hover { color: var(--violet); }
 #projects .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
 #projects .card .aside { margin: 0 0 6px; }
 #projects .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; } /* a picture from the mentee's own repo */
@@ -290,7 +291,7 @@ a.card { display: block; text-decoration: none; color: inherit; transition: tran
 .quotes blockquote { margin: 0; padding: 20px 22px; }
 .quotes blockquote p { margin: 0 0 12px; }
 .quotes footer { color: var(--grey); font-size: 17px; }
-#proof h3 { margin-top: 36px; }
+.rules-title, .single-figure + h2 { margin-top: 48px; }
 /* worked-with rows: a still row that scrolls sideways; site.js adds .is-looping to slide it */
 .marquee { overflow-x: auto; margin-top: 14px; }
 .marquee .track { display: flex; gap: 16px; width: max-content; padding: 4px 0; }
@@ -346,6 +347,7 @@ details[open] > :not(summary) { animation: details-in var(--dur-base) var(--ease
 
 /* faq */
 .faq { max-width: 640px; margin-top: 8px; }
+@media (min-width: 901px) { .faq { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; } }
 .faq details { border-bottom: 2px solid rgba(17, 17, 17, 0.12); }
 .faq summary { justify-content: space-between; font-size: 22px; padding: 8px 0; }
 .faq details > p { margin: 0 0 18px; }
@@ -353,6 +355,26 @@ details[open] > :not(summary) { animation: details-in var(--dur-base) var(--ease
 /* more curriculum drawings */
 .more { margin-top: 20px; }
 .more summary { justify-content: center; font-size: 20px; }
+
+/* fixed columns for a known number of cards, so the last row is always full */
+@media (min-width: 641px) {
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 901px) { .four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.more-link { font-size: 20px; margin: 24px 0 0; }
+.more-link a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
+.more-link a:hover, .sql-cap a:hover { color: var(--violet); }
+
+/* text beside its drawing; stacked below 901px */
+@media (min-width: 901px) {
+  .split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; align-items: center; }
+  .split > * { margin-top: 0; }
+  .split > div > :first-child { margin-top: 0; }
+  .split .quiz-pick { text-align: left; }
+  .split .quiz-tracks { justify-content: flex-start; gap: 12px; }
+  .split .quiz-tracks .btn { font-size: 19px; padding: 12px 16px; } /* the three tracks fit one row */
+}
 
 /* final cta */
 .cta-final { text-align: center; }
@@ -434,16 +456,16 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
 
 /* desktop: keep brand · sections · CTA on one row (the longer "write your note" label needs a bit more room) */
-@media (min-width: 1101px) {
+@media (min-width: 1161px) {
   .site-header { flex-wrap: nowrap; gap: 12px; }
   .brand { flex-shrink: 0; }
-  .site-nav { flex-wrap: nowrap; gap: 0 10px; font-size: 17px; }
+  .site-nav { flex-wrap: nowrap; gap: 0 14px; font-size: 17px; }
   .site-nav a { white-space: nowrap; }
   .header-actions { flex-shrink: 0; }
 }
 
 /* sticky only where the header is one row: the two-row tablet header would eat the screen */
-@media (max-width: 640px), (min-width: 1101px) {
+@media (max-width: 640px), (min-width: 1161px) {
   .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); }
   /* an ink line under the header once the page has moved (site.js sets .is-scrolled) */
   .site-header::after {
@@ -462,10 +484,10 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
      sections bring their own top padding, so most of that distance is already there */
   [id] { scroll-margin-top: calc(100px - var(--section-pad)); }
   #top { scroll-margin-top: 200px; } /* the logo and the skip link go all the way up */
-  #sql-proof { scroll-margin-top: 100px; } /* not a section: no top padding of its own */
+  #contrib, #sql-proof, #about.more-link, .card[id], .card [id], .cards[id] { scroll-margin-top: 100px; } /* not sections: no top padding of their own */
 }
 /* below full width the nav drops to its own row, so brand and actions stay on one line */
-@media (max-width: 1100px) {
+@media (max-width: 1160px) {
   .site-nav { order: 1; width: 100%; }
 }
 @media (max-width: 640px) {
@@ -530,7 +552,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   .site-nav a:last-child { border-bottom: none; }
   .site-nav a:focus-visible { outline-offset: 2px; }
   [id] { scroll-margin-top: calc(100px - var(--section-pad)); }
-  #sql-proof { scroll-margin-top: 100px; }
   .brand { font-size: 18px; gap: 8px; min-width: 0; }
   .brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .brand img { width: 36px; height: 36px; }
@@ -549,6 +570,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* track landing pages: short sketch-branded pitch that feeds the quiz + note */
 .track-page .hero { text-align: left; }
 .track-page .hero h1, .track-page .hero-sub, .track-page .hero-body { text-align: left; margin-left: 0; }
+.track-page .hero:has(+ .section) { padding-bottom: 0; } /* the next section brings its own */
 .track-page .track-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .track-page .track-back { margin: 0 0 18px; font-size: 18px; }
 #note-builder { scroll-margin-top: 100px; }
@@ -568,7 +590,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   .js-reveal .hero .swipe > svg.sketch { clip-path: none; transition: none; }
   .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { transform: none; }
   .js-reveal [data-reveal] { transition: opacity 150ms linear; }
-  .btn:hover, .btn:active, #built .card:hover, #projects .card:hover, a.card:hover, .stats li:hover, a:hover > .drawing { transform: none; }
+  .btn:hover, .btn:active, :is(#built, #projects, #more) .card:hover, a.card:hover, .stats li:hover, a:hover > .drawing { transform: none; }
   .site-nav { transition: none; }
   summary::after { transition: none; }
   details[open] > :not(summary) { animation-name: fade-in; animation-duration: 150ms; }
