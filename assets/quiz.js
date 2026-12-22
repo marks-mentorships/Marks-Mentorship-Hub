@@ -70,7 +70,9 @@
       q.hidden = (' ' + q.getAttribute('data-tracks') + ' ').indexOf(' ' + t + ' ') < 0;
     });
     Array.prototype.forEach.call(picks, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-track') === t); });
-    history.replaceState(null, '', location.pathname + '?track=' + t + location.hash);
+    var params = new URLSearchParams(location.search);
+    params.set('track', t);
+    history.replaceState(null, '', location.pathname + '?' + params + location.hash);
   }
 
   Array.prototype.forEach.call(picks, function (b) {
