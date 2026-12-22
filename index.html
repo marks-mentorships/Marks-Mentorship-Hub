@@ -73,17 +73,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <img src="assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand" data-i18n="brand">Mark Mentorship</span>
   </a>
-  <nav class="site-nav hand" data-i18n-aria="aria.sections" aria-label="Sections">
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections" data-i18n="nav.menu" data-i18n-aria="aria.menu">sections</button>
+  <nav id="site-nav" class="site-nav hand" data-i18n-aria="aria.sections" aria-label="Sections">
     <a href="#why" data-i18n="nav.why">why me</a>
     <a href="#proof" data-i18n="nav.proof">who I've taught</a>
     <a href="#work" data-i18n="nav.work">what we work on</a>
     <a href="#built" data-i18n="nav.built">what I built</a>
     <a href="#how" data-i18n="nav.how">how it works</a>
     <a href="#about" data-i18n="nav.about">about</a>
+    <a class="nav-extra" href="#faq" data-i18n="nav.faq">faq</a>
+    <a class="nav-extra" href="#note" data-i18n="nav.note">write your note</a>
   </nav>
   <div class="header-actions">
     <button id="lang-toggle" class="lang-toggle hand" type="button">VI</button>
-    <a class="btn hand" data-sketch="box" href="#note" data-i18n="cta.short">add me</a>
+    <a class="btn hand" data-sketch="box" href="#note" data-i18n="cta.short">write your note</a>
   </div>
 </header>
 
@@ -95,7 +98,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <p class="hero-sub hand" data-i18n="hero.outcome">1:1 mentorship to land your first data job</p>
     <p class="hero-body" data-i18n="hero.body">I'm Mark, a senior analytics engineer. I help students and early-career people build the profile a recruiter can't scroll past: projects nobody else has, a GitHub that proves your resume, a story only you can tell.</p>
     <p class="hero-cta">
-      <a class="btn btn-big hand" data-sketch="box" href="#note" data-i18n="cta.main">add me on LinkedIn with a note</a>
+      <a class="btn btn-big hand" data-sketch="box" href="#note" data-i18n="cta.main">build your LinkedIn note</a>
     </p>
     <picture class="drawing">
       <source media="(max-width: 640px)" srcset="assets/img/hero-m.png" width="1100" height="720">
@@ -361,18 +364,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-i18n="for.h2" data-reveal>who it's for</h2>
     <p data-i18n="for.body" data-reveal>Students and early-career people aiming at one of three tracks. You don't need experience: you need reps.</p>
     <div class="cards" data-reveal-group>
-      <div class="card" data-sketch="box">
+      <a class="card" data-sketch="box" href="for/data-analyst/">
         <h3 class="hand" data-i18n="for.da">data analyst</h3>
         <p data-i18n="for.da.body">SQL, dashboards people actually use, and analysis that answers a business question nobody asked you to answer.</p>
-      </div>
-      <div class="card" data-sketch="box">
+      </a>
+      <a class="card" data-sketch="box" href="for/analytics-engineer/">
         <h3 class="hand" data-i18n="for.ae">analytics engineer</h3>
         <p data-i18n="for.ae.body">dbt, warehouses, tested models, and pipelines that turn raw data into decisions.</p>
-      </div>
-      <div class="card" data-sketch="box">
+      </a>
+      <a class="card" data-sketch="box" href="for/data-engineer/">
         <h3 class="hand" data-i18n="for.de">data engineer</h3>
         <p data-i18n="for.de.body">Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
-      </div>
+      </a>
     </div>
     <figure class="single-figure">
       <a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">
