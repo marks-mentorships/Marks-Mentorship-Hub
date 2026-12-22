@@ -249,12 +249,12 @@ where updated_at &gt; (select max(updated_at) from {{ this }})
       <p class="why" hidden>ref builds the DAG, so models run in the right order and show up in lineage. A hard-coded name skips both, and dev would read prod.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
-      <legend class="hand">fact_orders is one row per order. you join order_items to add product_category, then SUM(order_total). what happens?</legend>
-      <button type="button" class="choice">the same total, just with a category</button>
-      <button type="button" class="choice" data-correct>revenue goes up: each order repeats once per item</button>
-      <button type="button" class="choice">orders without items disappear, so revenue goes down</button>
-      <button type="button" class="choice">an error, because of the grain</button>
-      <p class="why" hidden>the join fans out to one row per item, so each order_total is summed once per item. Sum at the item grain, or aggregate the items before you join.</p>
+      <legend class="hand">fact_orders has two orders, $10 and $100. you join order_items (2 items on the first, 1 on the second) to add product_category, then SUM(order_total). what do you get?</legend>
+      <button type="button" class="choice">$110: a join never changes order_total</button>
+      <button type="button" class="choice" data-correct>$120: the $10 order is counted twice</button>
+      <button type="button" class="choice">$210: the $100 order is counted twice</button>
+      <button type="button" class="choice">an error, because the two tables have different grains</button>
+      <p class="why" hidden>the join fans out to one row per item, so each order_total is summed once per item: 10 + 10 + 100 = 120, not 110. Sum at the item grain, or aggregate the items before you join.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
       <legend class="hand">dim_customer is SCD type 2. which join gets each customer's city at the time of the order?</legend>
