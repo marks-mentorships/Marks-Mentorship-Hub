@@ -176,12 +176,12 @@ print(sum(rows), sum(rows))</code></pre>
       <p class="why" hidden>this is Simpson's paradox. When the groups differ in mix, a pooled rate can flip. Compare like with like, or adjust for the mix.</p>
     </fieldset>
     <fieldset class="q" data-topic="stats" data-tracks="da">
-      <legend class="hand">you check 20 metrics in an A/B test. nothing really changed. at α = 0.05, what's the chance at least one comes out 'significant'?</legend>
+      <legend class="hand">you check 20 independent metrics in an A/B test. nothing really changed. at α = 0.05, what's the chance at least one comes out 'significant'?</legend>
       <button type="button" class="choice">5%</button>
       <button type="button" class="choice">about 20%</button>
       <button type="button" class="choice" data-correct>about 64%</button>
       <button type="button" class="choice">0%: nothing changed</button>
-      <p class="why" hidden>1 − 0.95^20 ≈ 0.64. Test many things and something will look real. Pick the main metric in advance, or correct for multiple tests.</p>
+      <p class="why" hidden>for independent metrics, 1 − 0.95^20 ≈ 0.64. Test many things and something will look real. Pick the main metric in advance, or correct for multiple tests.</p>
     </fieldset>
     <fieldset class="q" data-topic="stats" data-tracks="da">
       <legend class="hand">the 10 worst stores last month got a new manager. this month they improved more than any other stores. does that prove the managers worked?</legend>
@@ -249,20 +249,20 @@ where updated_at &gt; (select max(updated_at) from {{ this }})
       <p class="why" hidden>ref builds the DAG, so models run in the right order and show up in lineage. A hard-coded name skips both, and dev would read prod.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
-      <legend class="hand">fact_orders is one row per order. you join order_items to add product_category, then SUM(order_total). what happens?</legend>
-      <button type="button" class="choice">the same total, just with a category</button>
-      <button type="button" class="choice" data-correct>revenue goes up: each order repeats once per item</button>
-      <button type="button" class="choice">orders without items disappear, so revenue goes down</button>
-      <button type="button" class="choice">an error, because of the grain</button>
-      <p class="why" hidden>the join fans out to one row per item, so each order_total is summed once per item. Sum at the item grain, or aggregate the items before you join.</p>
+      <legend class="hand">fact_orders has two orders, $10 and $100. you join order_items (2 items on the first, 1 on the second) to add product_category, then SUM(order_total). what do you get?</legend>
+      <button type="button" class="choice">$110: a join never changes order_total</button>
+      <button type="button" class="choice" data-correct>$120: the $10 order is counted twice</button>
+      <button type="button" class="choice">$210: the $100 order is counted twice</button>
+      <button type="button" class="choice">an error, because the two tables have different grains</button>
+      <p class="why" hidden>the join fans out to one row per item, so each order_total is summed once per item: 10 + 10 + 100 = 120, not 110. Sum at the item grain, or aggregate the items before you join.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
-      <legend class="hand">dim_customer is SCD type 2. which join gets each customer's city at the time of the order?</legend>
+      <legend class="hand">dim_customer is SCD type 2: a version runs from valid_from up to, not including, valid_to (the next version's valid_from). the current one has valid_to = '9999-12-31'. which join gets the city at the time of the order?</legend>
       <button type="button" class="choice">ON o.customer_id = c.customer_id</button>
       <button type="button" class="choice">ON o.customer_id = c.customer_id AND c.is_current</button>
       <button type="button" class="choice" data-correct>ON o.customer_id = c.customer_id AND o.order_date &gt;= c.valid_from AND o.order_date &lt; c.valid_to</button>
-      <button type="button" class="choice">ON o.customer_id = c.customer_id AND o.order_date = c.valid_from</button>
-      <p class="why" hidden>SCD2 keeps one row per version. The first join multiplies orders by versions, is_current gives today's city, and only the date range picks the version that was true then. Give the open row a far-future valid_to, or handle NULL.</p>
+      <button type="button" class="choice">ON o.customer_id = c.customer_id AND (o.order_date &gt;= c.valid_from OR o.order_date &lt; c.valid_to)</button>
+      <p class="why" hidden>SCD2 keeps one row per version. The first join multiplies orders by versions, is_current gives today's city, and only the date range picks the version that was true then. If your table leaves the open valid_to NULL instead, the join has to handle it, or current orders drop out.</p>
     </fieldset>
     <fieldset class="q" data-topic="model" data-tracks="ae">
       <legend class="hand">some orders are guest checkouts with no customer. what's the usual way to keep them in the star schema?</legend>
@@ -313,6 +313,7 @@ vn.write.parquet("out/")</code></pre>
         <li data-topic="model"><span>data modeling</span> <strong>0/3</strong></li>
         <li data-topic="spark"><span>pipelines &amp; spark</span> <strong>0/3</strong></li>
       </ul>
+      <p class="full-marks" hidden>full marks, no weak spot here. write what you're stuck on in your note.</p>
       <p class="weakest"><span>your weakest spot right now:</span> <strong class="hand">
         <span data-w="sql" hidden>sql</span><span data-w="python" hidden>python</span><span data-w="git" hidden>git</span><span data-w="stats" hidden>stats</span><span data-w="dash" hidden>metrics &amp; dashboards</span><span data-w="dbt" hidden>dbt</span><span data-w="model" hidden>data modeling</span><span data-w="spark" hidden>pipelines &amp; spark</span></strong></p>
       <p class="read-next"><span>read next:</span>

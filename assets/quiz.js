@@ -20,10 +20,12 @@
   function visible() { return Array.prototype.filter.call(qs, function (q) { return !q.hidden; }); }
 
   function setNoteLink() {
+    var aiming = document.querySelector('.pick [data-track="' + track + '"]').textContent;
+    noteLink.href = './?aiming=' + encodeURIComponent(aiming);
+    if (!weakest) { noteLink.href += '#note'; return; } // full marks: the visitor writes "stuck"
     var label = result.querySelector('[data-w="' + weakest + '"]').textContent;
     var suffix = document.getElementById('quiz-suffix').textContent;
-    var aiming = document.querySelector('.pick [data-track="' + track + '"]').textContent;
-    noteLink.href = './?aiming=' + encodeURIComponent(aiming) + '&stuck=' + encodeURIComponent(label + ' (' + worst + '/3 ' + suffix + ')') + '#note';
+    noteLink.href += '&stuck=' + encodeURIComponent(label + ' (' + worst + '/3 ' + suffix + ')') + '#note';
   }
 
   function finish() {
@@ -39,6 +41,10 @@
     });
     weakest = topics.reduce(function (a, b) { return scores[b] < scores[a] ? b : a; });
     worst = scores[weakest];
+    var full = worst === 3;
+    if (full) weakest = '';
+    result.querySelector('.weakest').hidden = result.querySelector('.read-next').hidden = full;
+    result.querySelector('.full-marks').hidden = !full;
     Array.prototype.forEach.call(result.querySelectorAll('[data-w], [data-read]'), function (el) {
       el.hidden = (el.getAttribute('data-w') || el.getAttribute('data-read')) !== weakest;
     });
@@ -47,7 +53,7 @@
     window.dispatchEvent(new Event('resize')); // site.js redraws the sketch boxes that just appeared
     result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     try { // only the track and topic, never the answers; gtag/clarity may be missing
-      gtag('event', 'quiz_done', { track: track, weakest: weakest });
+      gtag('event', 'quiz_done', { track: track, weakest: weakest || 'none' });
       clarity('event', 'quiz_done');
     } catch (e) {}
   }
