@@ -19,7 +19,7 @@
 
   function visible() { return Array.prototype.filter.call(qs, function (q) { return !q.hidden; }); }
 
-  function setNoteLink() { // at click time, once the result is known
+  function setNoteLink() {
     var label = result.querySelector('[data-w="' + weakest + '"]').textContent;
     var suffix = document.getElementById('quiz-suffix').textContent;
     var aiming = document.querySelector('.pick [data-track="' + track + '"]').textContent;
@@ -42,6 +42,7 @@
     Array.prototype.forEach.call(result.querySelectorAll('[data-w], [data-read]'), function (el) {
       el.hidden = (el.getAttribute('data-w') || el.getAttribute('data-read')) !== weakest;
     });
+    setNoteLink(); // before the link can be copied
     result.hidden = false;
     window.dispatchEvent(new Event('resize')); // site.js redraws the sketch boxes that just appeared
     result.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
@@ -99,9 +100,6 @@
       if (v.every(function (x) { return x.hasAttribute('data-done'); })) finish();
     });
   });
-
-  noteLink.addEventListener('click', setNoteLink);
-  noteLink.addEventListener('mousedown', setNoteLink);
 
   document.getElementById('quiz-retake').addEventListener('click', function () {
     reset();
