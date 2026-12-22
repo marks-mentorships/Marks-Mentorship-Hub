@@ -1,10 +1,11 @@
-// Checks that every local file index.html and 404.html point at (src, srcset, href) exists.
+// Checks that every local file the pages point at (src, srcset, href, preview images) exists.
 import { readFileSync, existsSync } from 'node:fs';
 
 const missing = [];
-for (const page of ['index.html', '404.html']) {
+for (const page of ['index.html', '404.html', 'quiz.html']) {
   const html = readFileSync(new URL('../' + page, import.meta.url), 'utf8');
-  for (const [, path] of html.matchAll(/(?:src|srcset|href)="(assets\/[^"\s?#]+)/g)) {
+  // same-site paths: relative assets/ links, and the absolute URLs in og:image and twitter:image
+  for (const [, path] of html.matchAll(/(?:(?:src|srcset|href)="(?=assets\/)|:image" content="https:\/\/markmentorship\.com\/)([^"\s?#]+)/g)) {
     if (!existsSync(new URL('../' + path, import.meta.url))) missing.push(page + ': ' + path);
   }
 }

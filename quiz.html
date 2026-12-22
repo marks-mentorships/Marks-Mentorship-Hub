@@ -32,6 +32,12 @@ window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push
   var a = choice === 'yes' ? 'granted' : 'denied';
   gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
   clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  addEventListener('storage', function (e) { // the choice changed in another tab
+    if (e.key !== 'consent') return;
+    var a = e.newValue === 'yes' ? 'granted' : 'denied';
+    gtag('consent', 'update', { analytics_storage: a });
+    clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  });
 })();
 </script>
 <!-- Google Tag Manager -->
