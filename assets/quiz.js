@@ -19,7 +19,7 @@
 
   function visible() { return Array.prototype.filter.call(qs, function (q) { return !q.hidden; }); }
 
-  function setNoteLink() { // at click time, so it holds the text of the language shown now
+  function setNoteLink() { // at click time, once the result is known
     var label = result.querySelector('[data-w="' + weakest + '"]').textContent;
     var suffix = document.getElementById('quiz-suffix').textContent;
     var aiming = document.querySelector('.pick [data-track="' + track + '"]').textContent;

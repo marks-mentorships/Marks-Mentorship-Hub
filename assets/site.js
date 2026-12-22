@@ -1,4 +1,4 @@
-/* Mark Mentorship: sketch layer, language toggle, mentee wall, live data, note builder, motion. No dependencies beyond rough.js. */
+/* Mark Mentorship: sketch layer, mentee wall, live data, note builder, motion. No dependencies beyond rough.js. */
 (function () {
   'use strict';
 
@@ -73,85 +73,6 @@
     if (!swipe || swipe.classList.contains('is-wiped')) return;
     void swipe.offsetWidth; // commit the clipped state first, or there is nothing to transition from
     swipe.classList.add('is-wiped');
-  }
-
-  /* ---- language toggle ---- */
-  var toggle = document.getElementById('lang-toggle');
-  var EN = {}; // filled lazily from the DOM before the first swap to Vietnamese
-  var rebuildNote = function () {};
-
-  function snapshotEnglish() {
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      if (!(key in EN)) EN[key] = el.textContent;
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-placeholder');
-      if (!(key in EN)) EN[key] = el.getAttribute('placeholder') || el.getAttribute('data-placeholder') || '';
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-aria');
-      if (!(key in EN)) EN[key] = el.getAttribute('aria-label') || '';
-    });
-  }
-
-  // the visible letters stay VI/EN; the accessible name has to include them (WCAG 2.5.3)
-  function labelLangToggle(lang) {
-    if (!toggle) return;
-    toggle.textContent = lang === 'vi' ? 'EN' : 'VI';
-    toggle.setAttribute('aria-label', lang === 'vi' ? 'EN, English' : 'VI, Tiếng Việt');
-  }
-
-  function setLang(lang) {
-    snapshotEnglish();
-    var dict = lang === 'vi' && typeof VI !== 'undefined' ? VI : EN;
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-placeholder');
-      if (!dict[key]) return;
-      if (el.hasAttribute('placeholder')) el.setAttribute('placeholder', dict[key]);
-      else el.setAttribute('data-placeholder', dict[key]);
-    });
-    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
-      var key = el.getAttribute('data-i18n-aria');
-      if (dict[key]) el.setAttribute('aria-label', dict[key]);
-    });
-    document.documentElement.setAttribute('lang', lang);
-    labelLangToggle(lang);
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-    rebuildNote();
-    drawSketches(); // text length changed, boxes must follow
-  }
-
-  labelLangToggle('en');
-
-  if (toggle) {
-    toggle.addEventListener('click', function () {
-      // a manual choice outranks a shared ?lang= link: drop only that param so reload keeps the choice
-      var params = new URLSearchParams(location.search);
-      if (params.has('lang')) {
-        params.delete('lang');
-        var search = params.toString();
-        history.replaceState(null, '', location.pathname + (search ? '?' + search : '') + location.hash);
-      }
-      var next = root.getAttribute('lang') === 'vi' ? 'en' : 'vi';
-      // crossfade the swap where the browser can; the text changes length, so a hard cut jumps
-      if (document.startViewTransition && !reducedMotion.matches) {
-        document.startViewTransition(function () { setLang(next); });
-      } else {
-        setLang(next);
-      }
-    });
-  }
-
-  var startLang = 'en';
-  if (new URLSearchParams(location.search).get('lang') === 'vi') {
-    startLang = 'vi';
-  } else {
-    try { if (localStorage.getItem('lang') === 'vi') startLang = 'vi'; } catch (e) {}
   }
 
   /* ---- mentee wall ---- */
@@ -237,8 +158,6 @@
     var meta = form.querySelector('.note-meta');
     var wasOver = false;
     function linePrefix(input) {
-      var key = input.getAttribute('data-i18n-prefix');
-      if (root.getAttribute('lang') === 'vi' && typeof VI !== 'undefined' && key && VI[key]) return VI[key];
       return input.getAttribute('data-prefix') || '';
     }
     function build() {
@@ -297,14 +216,13 @@
         selectNote();
       }
     }
-    rebuildNote = build;
     form.addEventListener('input', build);
     copy.addEventListener('click', copyNote);
     // the LinkedIn button copies a written note on the way out; the link itself still opens LinkedIn
     var go = document.getElementById('note-go');
     if (go) go.addEventListener('click', function () { if (out.textContent) copyNote(); });
     form.hidden = false;
-    // the quiz hands off its result as ?aiming= and ?stuck=; fill the fields, then drop only those params (same as ?lang= above)
+    // the quiz hands off its result as ?aiming= and ?stuck=; fill the fields, then drop only those params
     var params = new URLSearchParams(location.search);
     ['aiming', 'stuck'].forEach(function (k) {
       if (!params.has(k)) return;
@@ -431,7 +349,6 @@
     if (typeof data.last_month !== 'number' || !(data.last_month > 0)) return;
     document.getElementById('qdbd-month').textContent = (Math.floor(data.last_month / 100) * 100).toLocaleString('en-US') + '+';
   });
-  if (startLang === 'vi') setLang('vi'); else snapshotEnglish();
   // fonts shift element sizes; draw after they load, with a fallback
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {

@@ -4,7 +4,7 @@ Date: 2026-11-15
 
 ## Status
 
-Accepted
+Superseded 2026-12-01: Mark removed the Vietnamese option. The site is English only; `assets/vi.js`, the `data-i18n` attributes, the toggle and `scripts/check-i18n.mjs` are gone. The last commit with them is in git history if Vietnamese comes back.
 
 ## Context
 

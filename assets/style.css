@@ -4,7 +4,7 @@
   --blue: #2f6fdb;
   --grey: #666;
   --bg: #ffffff;
-  --hand: 'Architects Daughter', 'Patrick Hand', cursive;
+  --hand: 'Architects Daughter', cursive;
   --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   /* motion: every transition and animation on the site uses these */
@@ -19,7 +19,6 @@
 
   --section-pad: clamp(56px, 9vw, 96px);
 }
-html[lang="vi"] { --hand: 'Patrick Hand', 'Architects Daughter', cursive; }
 
 * { box-sizing: border-box; }
 /* several hidden elements also set display: grid, which would otherwise win over the attribute */
@@ -96,17 +95,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 /* site.js sets aria-current on the link of the section being read */
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--violet); }
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-.lang-toggle {
-  font-size: 17px;
-  min-height: 44px;
-  background: none;
-  border: 2px solid var(--ink);
-  border-radius: 6px;
-  padding: 2px 10px;
-  cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-.lang-toggle:hover { color: var(--violet); border-color: var(--violet); }
 
 /* buttons */
 .btn {
@@ -425,8 +413,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .js-reveal [data-reveal] + [data-reveal] { --i: 1; } /* heading first, its intro a beat later */
 .js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
 
-/* language toggle: site.js swaps the text inside a view transition, so the page crossfades instead of jumping */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
 
 /* sticky only where the header is one row: the two-row tablet header would eat the screen */
 @media (max-width: 640px), (min-width: 1101px) {
