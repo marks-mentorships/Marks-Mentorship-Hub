@@ -8,11 +8,11 @@ The copy is English only and lives in the HTML of each page. Edit it and push. (
 
 ## Pages
 
-The home page (`index.html`) holds the pitch: hero, quiz, why me, two quotes, courses, how it works, FAQ and the note builder. The long material has its own pages, one folder each:
+The home page (`index.html`) holds the pitch: hero, quiz, why me, two quotes, a link to the courses, how it works, FAQ and the note builder. The long material has its own pages, one folder each:
 
 - `proof/`: every quote, and the mentee wall
 - `projects/`: what the mentees built
-- `work/`: what we work on, sound familiar, who it's for, what I'll teach you, the full course list
+- `work/`: what we work on, sound familiar, who it's for, what I'll teach you, a link to the courses
 - `built/`: tools
 - `posts/`: every post, by track
 - `about/`: the bio and the SQL scoreboards
