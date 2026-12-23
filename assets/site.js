@@ -242,8 +242,13 @@
         if (stuck) stuck.focus({ preventScroll: true });
       };
       if (location.hash === '#note') {
-        // wait a tick so the browser's own hash jump finishes first
-        setTimeout(goToForm, 0);
+        // the browser repeats its own hash jump until the page has loaded, so go to the form after that
+        if (document.readyState === 'complete') goToForm();
+        else window.addEventListener('load', function () {
+          setTimeout(function () {
+            if (!form.contains(document.activeElement)) goToForm(); // already typing on a slow connection: leave them there
+          }, 0);
+        });
       }
     }
   }

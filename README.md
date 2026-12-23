@@ -1,10 +1,23 @@
 # Mentorship-Website
 
-markmentorship.com — home page, quiz, and track landings for Mark's data mentorship. Plain HTML/CSS/JS, no build step, hosted on GitHub Pages.
+markmentorship.com — home page, subpages, quiz, and track landings for Mark's data mentorship. Plain HTML/CSS/JS, no build step, hosted on GitHub Pages.
 
 ## Edit copy
 
-The copy is English only and lives in `index.html` and `quiz.html`. Edit the HTML and push. (The Vietnamese version was removed on 2026-12-01; see `docs/adr/0001-single-url-language-toggle.md`.)
+The copy is English only and lives in the HTML of each page. Edit it and push. (The Vietnamese version was removed on 2026-12-01; see `docs/adr/0001-single-url-language-toggle.md`.)
+
+## Pages
+
+The home page (`index.html`) holds the pitch: hero, quiz, why me, two quotes, courses, how it works, FAQ and the note builder. The long material has its own pages, one folder each:
+
+- `proof/`: every quote, and the mentee wall
+- `projects/`: what the mentees built
+- `work/`: what we work on, sound familiar, who it's for, what I'll teach you, the full course list
+- `built/`: tools
+- `posts/`: every post, by track
+- `about/`: the bio and the SQL scoreboards
+
+There is no build step, so each page repeats the head, header, sections menu and footer. The home page keeps the old section ids on its cards and links, so old links such as `/#projects` still land. The course counts on the home page and in `work/` come from each course repo's `curriculum.yaml`.
 
 ## Edit the quiz
 
@@ -16,11 +29,11 @@ The stats in `index.html` drift. Sources: SQL problems (the `Mentorships` playbo
 
 Three things refresh themselves. `.github/workflows/contrib.yml` runs every night and commits whatever changed. The calendar fetch and the downloads fetch are separate: one failing still lets the other commit, and the job stays red. `scripts/fetch-feeds.sh qdbd` writes `assets/qdbd.json` (last month's qdbd downloads from pypistats, shown rounded down to the hundred); a fetch that fails keeps the previous file. `scripts/fetch-contrib.sh` writes `assets/contrib.json` (total, start date, and one level digit 0-4 per day). `node scripts/stamp-stats.mjs` copies those figures into the hero in `index.html`, so the page is right with JavaScript off. The active-day caption uses the last 365 days. `assets/site.js` draws the graph from the same file and replaces the numbers when the JSON loads. Run the scripts by hand (`gh` logged in for the calendar) to refresh them now. If the contributions file is missing the graph stays hidden.
 
-The "everything I've written" section is hard-coded. After publishing a post, add its `<li>` to the right track in `index.html` and push.
+The "everything I've written" section is hard-coded. After publishing a post, add its `<li>` to the right track in `posts/index.html` and push.
 
 ## Add mentees
 
-Edit `assets/mentees.js`. The mentee section stays hidden while the array is empty. Only add someone after they have agreed to be named.
+Edit `assets/mentees.js`. The mentee section in `proof/` stays hidden while the array is empty. Only add someone after they have agreed to be named.
 
 ## Re-render drawings
 
@@ -33,7 +46,7 @@ uv run --with playwright python3 make.py hero   # or: how, note, offer
 cp hero.png ../assets/img/
 ```
 
-Each drawing is a small JS file (`drawing/hero.js`, `how.js`, `note.js`, `offer.js`) rendered by `make.py`. Each of those four has a phone cut (`hero-m.js` and so on, 1100px wide with bigger labels) that `index.html` serves below 640px through `<picture>`; change both when you change one. `portrait.js` is the sketch in the about section; `projects.js` (the skytrax pipeline) and `findings.js` (the dashboard KPIs, snapshot 2026-07-30 from the skytrax_reviews README) also have `-m` cuts. `sql-ss.js` and `sql-lc.js` are the StrataScratch and LeetCode scoreboards under the SQL stat. They share one layout and size, so change both together; each image on the page links to that profile. `where.js` (with a `where-m.js` phone cut) is the lost-in-question-marks sketch in the quiz section; its scorecard is an example, not real data. `explorer.js` is the sketch on Tien's project card, standing in for a screenshot until his live explorer loads data again. The other card pictures are hand-drawn from each mentee repo's real numbers (`drawing/proj-*.js`), rendered by `make.py` and saved as `assets/img/proj-*.webp`.
+Each drawing is a small JS file (`drawing/hero.js`, `how.js`, `note.js`, `offer.js`) rendered by `make.py`. Each of those four has a phone cut (`hero-m.js` and so on, 1100px wide with bigger labels) that the page serves below 640px through `<picture>`; change both when you change one. `how-m`, `note-m` and `offer-m` also show from 901px up, where the drawing sits in a half column next to the text. `portrait.js` is the sketch in `about/`; `projects.js` (the skytrax pipeline) and `findings.js` (the dashboard KPIs, snapshot 2026-07-30 from the skytrax_reviews README) also have `-m` cuts. `sql-ss.js` and `sql-lc.js` are the StrataScratch and LeetCode scoreboards in `about/`, linked from the SQL stat. They share one layout and size, so change both together; each image on the page links to that profile. `where.js` (with a `where-m.js` phone cut) is the lost-in-question-marks sketch in the quiz section; its scorecard is an example, not real data. `explorer.js` is the sketch on Tien's project card, standing in for a screenshot until his live explorer loads data again. The other card pictures are hand-drawn from each mentee repo's real numbers (`drawing/proj-*.js`), rendered by `make.py` and saved as `assets/img/proj-*.webp`.
 
 ## Preview locally
 
@@ -55,12 +68,12 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Analytics
 
-Google Tag Manager `GTM-KVM572XB` loads GA4 `G-QJ2R5R43M1`; Microsoft Clarity project `zevcpmfyfc`. Both snippets sit in the `<head>` of `index.html` and `404.html`, after a consent script that denies cookies until the visitor says yes in the banner (`initConsent` in `assets/site.js`, choice kept in `localStorage.consent`). Copying a LinkedIn note sends a `note_copy` event to both. The note builder carries `data-clarity-mask` so typed notes never show in recordings.
+Google Tag Manager `GTM-KVM572XB` loads GA4 `G-QJ2R5R43M1`; Microsoft Clarity project `zevcpmfyfc`. Both snippets sit in the `<head>` of every page, after a consent script that denies cookies until the visitor says yes in the banner (`initConsent` in `assets/site.js`, choice kept in `localStorage.consent`). Copying a LinkedIn note sends a `note_copy` event to both. The note builder carries `data-clarity-mask` so typed notes never show in recordings.
 
 ## Deploy
 
 Push to `main`. GitHub Pages serves the repo root at https://markmentorship.com/ (`CNAME` sets the domain, `.nojekyll` disables Jekyll). The old https://markphamm.github.io/Marks-Mentorship-Hub/ address redirects there.
 
-The full URL is written out in `index.html` (canonical, og and twitter tags, JSON-LD), `404.html` (`<base>`), `sitemap.xml` and `robots.txt`. Change all of them if the domain ever changes.
+The full URL is written out in every page (canonical, og and twitter tags; JSON-LD in `index.html`), `404.html` (`<base>`), `sitemap.xml` and `robots.txt`. Change all of them if the domain ever changes.
 
 `images/` holds the Substack drawing archive and is not referenced by the site; only copies in `assets/img/` ship.

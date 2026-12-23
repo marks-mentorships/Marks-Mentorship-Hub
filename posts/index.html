@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything I've written | Mark Mentorship</title>
+<meta name="description" content="Every post from The Analytics Engineer's Handbook, by track: SQL, dbt, Spark, pipelines, tools, projects and career.">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<meta property="og:title" content="Everything I've written | Mark Mentorship">
+<meta property="og:description" content="Every post from The Analytics Engineer's Handbook, by track: SQL, dbt, Spark, pipelines, tools, projects and career.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://markmentorship.com/posts/">
+<meta property="og:image" content="https://markmentorship.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://markmentorship.com/assets/img/og.png">
+<link rel="canonical" href="https://markmentorship.com/posts/">
+<!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
+<script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push(arguments);};
+(function () {
+  var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
+  var a = choice === 'yes' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  addEventListener('storage', function (e) { // the choice changed in another tab
+    if (e.key !== 'consent') return;
+    var a = e.newValue === 'yes' ? 'granted' : 'denied';
+    gtag('consent', 'update', { analytics_storage: a });
+    clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KVM572XB');</script>
+<!-- End Google Tag Manager -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zevcpmfyfc");
+</script>
+</head>
+<body class="track-page">
+<a class="skip-link" href="#top">skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="../">
+    <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
+    <span class="hand">Mark Mentorship</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a class="nav-extra" href="../#why">why me</a>
+    <a href="../proof/">who I've taught</a>
+    <a href="../projects/">projects</a>
+    <a href="../work/">what we work on</a>
+    <a class="nav-extra" href="../#courses">courses</a>
+    <a href="../built/">what I built</a>
+    <a href="./" aria-current="page">posts</a>
+    <a href="../#how">how it works</a>
+    <a href="../about/">about</a>
+    <a class="nav-extra" href="../#faq">faq</a>
+    <a class="nav-extra" href="../#note">write your note</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" data-sketch="box" href="../#note">write your note</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <h1 class="hand">everything I've written</h1>
+    <p class="hero-body">The Analytics Engineer's Handbook on Substack, sorted by track.</p>
+  </section>
+
+  <!-- hard-coded, one track per topic; add each new post's <li> by hand -->
+  <section id="posts" class="section">
+    <figure class="single-figure">
+      <picture class="drawing">
+        <source media="(max-width: 640px)" srcset="../assets/img/handbook-m.webp" width="800" height="909">
+        <img src="../assets/img/handbook.webp" alt="Written down, one post at a time: Mark points at the open AE Handbook, its contents sql, dbt, pipelines and spark, and a new post page, highlighted, that goes to your inbox" width="1200" height="615" loading="lazy">
+      </picture>
+    </figure>
+    <h2 class="hand" data-reveal>see every post, by track</h2>
+    <div class="drawing-row tracks">
+      <figure class="track">
+        <img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
+        <figcaption class="hand">sql and leetcode</figcaption>
+        <ul>
+          <li><a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">SQL 101: the roadmap</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn" target="_blank" rel="noopener">I don't know what type of SQL to learn</a></li>
+          <li><a href="https://aehandbook.substack.com/p/leetcode-stratascratch-series-first" target="_blank" rel="noopener">first day retention rate</a></li>
+          <li><a href="https://aehandbook.substack.com/p/leetcode-series-analyze-organization" target="_blank" rel="noopener">analyze organization hierarchy</a></li>
+          <li><a href="https://aehandbook.substack.com/p/leetcode-series-gaps-and-islands" target="_blank" rel="noopener">gaps and islands 1: one framework</a></li>
+          <li><a href="https://aehandbook.substack.com/p/gaps-and-islands-part-2-the-scd2" target="_blank" rel="noopener">gaps and islands 2: the SCD2 table</a></li>
+          <li><a href="https://aehandbook.substack.com/p/gaps-and-islands-part-3-the-row-number" target="_blank" rel="noopener">gaps and islands 3: the row number way</a></li>
+        </ul>
+      </figure>
+      <figure class="track">
+        <img class="drawing" src="../assets/img/teach-dbt-202.webp" alt="A table model rebuilds all rows every single run; an incremental model adds only new rows where updated_at is past the max" width="1200" height="857" loading="lazy">
+        <figcaption class="hand">dbt, 100 to 303</figcaption>
+        <ul>
+          <li><a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">dbt 100: the foundations</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-101-dbt-fundamental" target="_blank" rel="noopener">dbt 101: fundamentals</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-102-dbt-analyses-and-seeds" target="_blank" rel="noopener">dbt 102: analyses and seeds</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-201-dbt-materialization" target="_blank" rel="noopener">dbt 201: materializations</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-202-dbt-incremental-model" target="_blank" rel="noopener">dbt 202: incremental models</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-203-dbt-snapshots" target="_blank" rel="noopener">dbt 203: snapshots</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-302-dbt-jinja-and-macros" target="_blank" rel="noopener">dbt 302: Jinja and macros</a></li>
+          <li><a href="https://aehandbook.substack.com/p/dbt-303-dbt-exposures" target="_blank" rel="noopener">dbt 303: exposures</a></li>
+        </ul>
+      </figure>
+      <figure class="track">
+        <img class="drawing" src="../assets/img/teach-spark.webp" alt="Spark execution hierarchy: application, job, stage, task; four 128MB partitions feed executor cores — 1 partition = 1 task" width="1200" height="857" loading="lazy">
+        <figcaption class="hand">spark</figcaption>
+        <ul>
+          <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener">TL;DR 1: the basics</a></li>
+          <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-2-rdd" target="_blank" rel="noopener">TL;DR 2: RDDs</a></li>
+          <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-3-deploys" target="_blank" rel="noopener">TL;DR 3: deploys, spark-submit, executors</a></li>
+          <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-4-dynamic" target="_blank" rel="noopener">TL;DR 4: dynamic allocation, Catalyst, caching</a></li>
+          <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-5-joins" target="_blank" rel="noopener">TL;DR 5: joins and aggregations</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-re-learn-spark-again-part-1" target="_blank" rel="noopener">I re-learn Spark (again), part 1</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-re-learn-spark-again-part-2" target="_blank" rel="noopener">I re-learn Spark (again), part 2</a></li>
+        </ul>
+      </figure>
+      <figure class="track">
+        <img class="drawing" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy">
+        <figcaption class="hand">pipelines</figcaption>
+        <ul>
+          <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">zero-infra pipeline 1: WAL, Snowflake, Fivetran CDC</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-02e" target="_blank" rel="noopener">zero-infra pipeline 2: dbt, run by Fivetran</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-85c" target="_blank" rel="noopener">zero-infra pipeline 3: the two numbers that came out wrong</a></li>
+        </ul>
+      </figure>
+      <figure class="track">
+        <img class="drawing" src="../assets/img/work-mac.webp" alt="Four laptops set up by hand, all different — versus one repo and four scripts, about 20 minutes" width="1200" height="857" loading="lazy">
+        <figcaption class="hand">tools and workflow</figcaption>
+        <ul>
+          <li><a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">pip, Poetry and uv</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-got-a-new-mac-and-refused-to-set" target="_blank" rel="noopener">a Mac that sets itself up</a></li>
+          <li><a href="https://aehandbook.substack.com/p/the-productivity-stack-i-actually" target="_blank" rel="noopener">my productivity stack</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-just-wanted-to-send-someone-an" target="_blank" rel="noopener">an ERD CLI and VS Code extension</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-let-a-coding-agent-build-my-dashboard" target="_blank" rel="noopener">a coding agent built my dashboard, not the math</a></li>
+        </ul>
+      </figure>
+      <figure class="track">
+        <img class="drawing" src="../assets/img/work-resume.webp" alt="Resume files named final, final v2, final real, versus a clean git history" width="1200" height="857" loading="lazy">
+        <figcaption class="hand">projects and career</figcaption>
+        <ul>
+          <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project" target="_blank" rel="noopener">a technical data project, part 1</a></li>
+          <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project-59e" target="_blank" rel="noopener">a technical data project, part 2</a></li>
+          <li><a href="https://aehandbook.substack.com/p/people-version-control-everything" target="_blank" rel="noopener">version control your resume</a></li>
+          <li><a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">what an analytics engineer actually does</a></li>
+          <li><a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">Power BI or Tableau? wrong question</a></li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <!-- closing call: every page ends at the note -->
+  <section class="section cta-final">
+    <h2 class="hand" data-reveal>the note is the application</h2>
+    <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
+    <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
+    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="../">home</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, with cookies only if you say yes. Notes you type here are never recorded.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+
+<script src="../assets/vendor/rough.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

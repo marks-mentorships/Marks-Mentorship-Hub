@@ -81,12 +81,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
-    <a href="#why">why me</a>
-    <a href="#proof">who I've taught</a>
-    <a href="#work">what we work on</a>
-    <a href="#built">what I built</a>
+    <a class="nav-extra" href="#why">why me</a>
+    <a href="proof/">who I've taught</a>
+    <a href="projects/">projects</a>
+    <a href="work/">what we work on</a>
+    <a class="nav-extra" href="#courses">courses</a>
+    <a href="built/">what I built</a>
+    <a href="posts/">posts</a>
     <a href="#how">how it works</a>
-    <a href="#about">about</a>
+    <a href="about/">about</a>
     <a class="nav-extra" href="#faq">faq</a>
     <a class="nav-extra" href="#note">write your note</a>
   </nav>
@@ -117,17 +120,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <li data-sketch="box"><a href="https://www.facebook.com/groups/xomdata" target="_blank" rel="noopener"><strong>110,000+</strong><span>members in Xóm Data, which I moderate</span></a></li>
         <li data-sketch="box"><a href="https://pypistats.org/packages/quickdbd-cli" target="_blank" rel="noopener"><strong id="qdbd-month">900+</strong><span>downloads a month of qdbd, a tool I built</span></a></li>
       </ul>
-      <div class="sql-proof" id="sql-proof">
-        <a href="https://platform.stratascratch.com/user/SmartPersonality1862" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/sql-ss.png" alt="StrataScratch: 624 of 815 analytics problems solved. Easy 249 of 280, medium 284 of 387, hard 91 of 148. Solutions by language: MySQL 610, MSSQL 213, Postgres 123, Python 169." width="1100" height="1300" loading="lazy">
-          <span class="hand sql-cap">see it on stratascratch</span>
-        </a>
-        <a href="https://leetcode.com/u/markphammm/" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/sql-lc.png" alt="LeetCode Database study plan: 305 of 310 problems solved. Easy 112 of 112, medium 137 of 137, hard 56 of 61. 5 to go, 1 attempting." width="1100" height="1300" loading="lazy">
-          <span class="hand sql-cap">see it on leetcode</span>
-        </a>
-        <p class="hand sql-cap sql-more">plus HackerRank and other sites, not shown here.</p>
-      </div>
+      <p id="sql-proof" class="hand sql-cap"><a href="about/#sql-proof">see the SQL scoreboards</a></p>
       <figure id="contrib" class="contrib" hidden data-reveal>
         <div class="contrib-scroll" tabindex="0" role="group" aria-label="My GitHub contribution graph for the last year"></div>
         <figcaption class="hand"><strong data-contrib="active">346</strong> <span>active days in the last year. every square is a day.</span> <a href="https://github.com/MarkPhamm" target="_blank" rel="noopener">check it on GitHub</a></figcaption>
@@ -138,53 +131,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- not sure where you are: the quiz, one button per track -->
   <section id="quiz" class="section">
     <h2 class="hand" data-reveal>not sure where you are?</h2>
-    <p data-reveal>Most people can't name where they're stuck, so they study everything at once. Pick the job you want, answer 12 questions, and see which topic to fix first. Nothing is stored, and the result writes the "stuck" line of your note for you.</p>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/where-m.webp" width="800" height="1018">
-        <img src="assets/img/where.webp" alt="A stick figure surrounded by question marks and half-remembered questions (NOT IN NULL, ref or a table, p = 0.03) asks where am I. Ten minutes later, an analytics engineer scorecard: sql 3/3, dbt 1/3 highlighted with start here, data modeling 2/3, git 3/3" width="1200" height="690" loading="lazy">
-      </picture>
-    </figure>
-    <p class="hand quiz-pick">pick the job you want</p>
-    <p class="quiz-tracks">
-      <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=da">data analyst</a>
-      <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=ae">analytics engineer</a>
-      <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=de">data engineer</a>
-    </p>
+    <div class="split">
+      <div>
+        <p data-reveal>Most people can't name where they're stuck, so they study everything at once. Pick the job you want, answer 12 questions, and see which topic to fix first. Nothing is stored, and the result writes the "stuck" line of your note for you.</p>
+        <p class="hand quiz-pick">pick the job you want</p>
+        <p class="quiz-tracks">
+          <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=da">data analyst</a>
+          <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=ae">analytics engineer</a>
+          <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=de">data engineer</a>
+        </p>
+      </div>
+      <figure class="single-figure">
+        <picture class="drawing">
+          <source media="(max-width: 640px)" srcset="assets/img/where-m.webp" width="800" height="1018">
+          <img src="assets/img/where.webp" alt="A stick figure surrounded by question marks and half-remembered questions (NOT IN NULL, ref or a table, p = 0.03) asks where am I. Ten minutes later, an analytics engineer scorecard: sql 3/3, dbt 1/3 highlighted with start here, data modeling 2/3, git 3/3" width="1200" height="690" loading="lazy">
+        </picture>
+      </figure>
+    </div>
   </section>
 
   <!-- why me: the Lazard story -->
   <section id="why" class="section">
     <h2 class="hand" data-reveal>why me</h2>
-    <p data-reveal>In the final round for my data engineering internship at Lazard, I was up against Ivy League students. The offer email went to five .edu addresses — Penn, Brown, Cornell, Columbia, Columbia — and one personal Gmail. Mine. TCU isn't a target school.</p>
-    <picture class="drawing">
-      <source media="(max-width: 640px)" srcset="assets/img/offer-m.png" width="1100" height="1000">
-      <img src="assets/img/offer.png" alt="The offer email's recipient list: five .edu addresses from Penn, Brown, Cornell and Columbia, and one Gmail address, highlighted — mine" width="2000" height="1000" loading="lazy">
-    </picture>
-    <p>So how did I get the same offer? Not the school.</p>
-    <ul class="plain-list">
-      <li>I studied exactly the tech stack they used.</li>
-      <li>I networked with people on the team before the interview.</li>
-      <li>I spent two days studying Snowflake non-stop.</li>
-    </ul>
-    <p class="pull hand"><span data-sketch="highlight">you won't out-school them. you can out-prepare them.</span></p>
-    <p class="aside"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/4-competitive-advantage" target="_blank" rel="noopener">read the full story in the playbook</a></p>
+    <div class="split">
+      <div>
+        <p data-reveal>In the final round for my data engineering internship at Lazard, I was up against Ivy League students. The offer email went to five .edu addresses — Penn, Brown, Cornell, Columbia, Columbia — and one personal Gmail. Mine. TCU isn't a target school.</p>
+        <p>So how did I get the same offer? Not the school.</p>
+        <ul class="plain-list">
+          <li>I studied exactly the tech stack they used.</li>
+          <li>I networked with people on the team before the interview.</li>
+          <li>I spent two days studying Snowflake non-stop.</li>
+        </ul>
+        <p class="pull hand"><span data-sketch="highlight">you won't out-school them. you can out-prepare them.</span></p>
+        <p class="aside"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/4-competitive-advantage" target="_blank" rel="noopener">read the full story in the playbook</a></p>
+        <p id="about" class="more-link hand"><a href="about/">more about Mark</a></p>
+      </div>
+      <picture class="drawing">
+        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/offer-m.png" width="1100" height="1000">
+        <img src="assets/img/offer.png" alt="The offer email's recipient list: five .edu addresses from Penn, Brown, Cornell and Columbia, and one Gmail address, highlighted — mine" width="2000" height="1000" loading="lazy">
+      </picture>
+    </div>
   </section>
 
-  <!-- proof -->
+  <!-- proof strip: two quotes; the rest are in proof/ -->
   <section id="proof" class="section">
     <h2 class="hand" data-reveal>people I've taught</h2>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/ask-m.webp" width="800" height="945">
-        <img src="assets/img/ask.webp" alt="Think deeper instead of being handed the answer: a mentee asks can you just tell me, and Mark answers with a question, highlighted: what would you check first?" width="1200" height="690" loading="lazy">
-      </picture>
-    </figure>
     <div class="quotes" data-reveal-group>
-      <blockquote data-sketch="box">
-        <p>“He genuinely believes in his students and encourages us to think deeper instead of simply giving us the answers. He challenges us to be curious, ask better questions, and grow into more confident data professionals.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/miatran1207/" target="_blank" rel="noopener">Mia Tran</a> — SDS &amp; Quant Econ @ Smith College</footer>
-      </blockquote>
       <blockquote data-sketch="box">
         <p>“Mark is the kind of mentor that will push you forward and is very critical of your work — he will not let you look back on failures without lessons attached. I believe working with Mark is the fastest way to level up your skills in a corporate setting.”</p>
         <footer class="hand"><a href="https://www.linkedin.com/in/gwennienguyen/" target="_blank" rel="noopener">Gwen Nguyen</a> — Cloud &amp; Data Engineer Intern @ Arch Insurance</footer>
@@ -193,414 +185,58 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p>“He took me from 0 to 1 — teaching me dbt, Airflow, and GitHub, and walking me through my first PR. As a business analyst with no prior data engineering experience, it was one of the most impactful months since I started working.”</p>
         <footer class="hand"><a href="https://www.linkedin.com/in/yuki-fang/" target="_blank" rel="noopener">Yuki Fang</a> — Data @ Insurify</footer>
       </blockquote>
-      <blockquote data-sketch="box">
-        <p>“I've learned more technical skills from him than from everyone else combined.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/max-brinker-b15b461a0/" target="_blank" rel="noopener">Max Brinker</a> — Data Analyst @ Insurify</footer>
-      </blockquote>
     </div>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/taught-m.webp" width="800" height="909">
-        <img src="assets/img/taught.webp" alt="A stick-figure mentor at a whiteboard teaching a data analyst, 0 to 1 in one month with no prior data engineering: dbt, Airflow, GitHub, then a first PR, highlighted and merged" width="1200" height="645" loading="lazy">
-      </picture>
-    </figure>
-    <h3 class="hand" data-reveal>and people I worked with</h3>
-    <div class="marquee" data-reveal><div class="track">
-      <blockquote data-sketch="box">
-        <p>“If I'm starting a business tomorrow, Mark is my first analytics engineering hire.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Noah Pelberg</a> — Product &amp; Analytics @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“He's genuinely versed in the mechanics of how tools like dbt, Snowflake, and Redshift work under the hood.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Aaron Chen</a> — Senior Analytics Engineer @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“The human dictionary of our tech stack.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Peter Manto</a> — Business Data Analyst @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“It was evidently clear from the beginning that he is a 1 of 1 individual.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Steven Egnaczyk</a> — Product @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“If he doesn't know, he will by next Monday.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Derek Le</a> — Data @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“As my mentor in analytics engineering, he guided me through the AE Academy and pushed me to think beyond just writing code.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Ethan Liu</a> — Data @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“He's a great teammate, friend, and teacher.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Liam Fitz</a> — Operations Lead @ Datavations, ex-Insurify</footer>
-      </blockquote>
-    </div></div>
-    <div class="marquee reverse" data-reveal><div class="track">
-      <blockquote data-sketch="box">
-        <p>“Although he sees me as his mentor, there are actually many things I have learned — and continue to learn — from him.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Vu Trinh</a> — Data Engineer · vutr.substack.com</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“He is at the top of my class.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Gary Klinger</a> — Python for Data Analytics Professor, TCU</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“Minh has not only “learned to learn” but done so under his own initiative.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Kelly Slaughter</a> — BIS Program Director, TCU</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“You were the best intern ever!”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Tom Kinch</a> — Senior Data Engineer, Lazard</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“He always meticulously documented every process and project he worked on.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Josef Cohen</a> — Associate Data Engineer, Meta (ex-Lazard)</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“A natural problem-solver who tackles complex challenges with precision and attention to detail.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Tu Nguyen</a> — Senior Analytics Engineer @ GPBank</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“The work linking the models to Snowflake and PowerBI are both big improvements.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Luo Hubert</a> — Data Analytics VP, Lazard</footer>
-      </blockquote>
-    </div></div>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/monday-m.webp" width="800" height="982">
-        <img src="assets/img/monday.webp" alt="If he doesn't know, he will by next Monday: a teammate asks how does this work under the hood, Mark says let me dig in this weekend, and on a Friday-to-Monday calendar he reads all Saturday and Sunday so the answer lands on Monday, highlighted" width="1200" height="690" loading="lazy">
-      </picture>
-    </figure>
-    <p class="aside"><a href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">read all 18 on LinkedIn ↗</a></p>
-    <div id="mentee-wall" class="cards" hidden data-reveal-group></div>
+    <p class="more-link hand"><a href="proof/">read what everyone else said</a></p>
   </section>
 
-  <!-- mentee projects -->
-  <section id="projects" class="section">
-    <h2 class="hand" data-reveal>what my mentees built</h2>
-    <p data-reveal>One real pipeline, built together: 117,000 airline reviews scraped from Skytrax, staged on S3, loaded into Snowflake and modelled in dbt, run by Airflow and shipped with Terraform. Then each mentee took one airline and shipped a dashboard on top of it.</p>
-    <figure class="single-figure wide">
-      <a href="https://markphamm.github.io/skytrax_reviews/" target="_blank" rel="noopener">
-        <picture class="drawing">
-          <source media="(max-width: 640px)" srcset="assets/img/projects-m.png" width="1100" height="1930">
-          <img src="assets/img/projects.png" alt="The skytrax_reviews pipeline: AirlineQuality reviews scraped and cleaned in Python, staged on S3, loaded into Snowflake with COPY INTO and a load audit, modelled in dbt, then four mentee dashboards on top, highlighted. Airflow runs it; Terraform, GitHub Actions and OIDC provision and deploy it" width="2400" height="1150" loading="lazy">
-        </picture>
+  <!-- courses: four of them here, the full list in work/ and in the learn-data catalogue -->
+  <section id="courses" class="section">
+    <h2 class="hand" data-reveal>11 hands-on courses</h2>
+    <p data-reveal>You write the code or run the commands, a checker grades it, and you fix it until it passes. Eight are public on GitHub, and four of those are here. The others cover the terminal, git and GitHub, Snowflake and AI agents, plus dbt, Airflow and Spark, built with Vu Trinh.</p>
+    <div class="cards four" data-reveal-group>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_sql" target="_blank" rel="noopener">
+        <h3 class="hand">learn SQL</h3>
+        <p class="aside">10 stages, 36 exercises</p>
+        <p>From your first SELECT to window functions and query plans.</p>
       </a>
-      <figcaption class="hand">skytrax_reviews: from scrape to dashboard</figcaption>
-    </figure>
-    <figure class="single-figure">
-        <picture class="drawing">
-          <source media="(max-width: 640px)" srcset="assets/img/findings-m.png" width="1100" height="1000">
-          <img src="assets/img/findings.png" alt="Average rating per carrier: industry 2.59 with 40% recommending, Delta 2.49 and 29%, Spirit 1.59 and 12.1%, Frontier 1.43 and 5.7%, highlighted as the lowest" width="2000" height="1060" loading="lazy">
-        </picture>
-      <figcaption class="hand">what the dashboards found: Spirit and Frontier sit far below the industry</figcaption>
-    </figure>
-    <div class="cards" data-reveal-group>
-      <div class="card" data-sketch="box">
-        <img class="shot" src="assets/img/proj-skytrax.webp" alt="A hand-drawn dbt lineage: stg, int_cleaned, three dims, fct_review highlighted and tested one row per review_id, then agg_airlines and the Spirit dashboard" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/MarkPhamm/skytrax_reviews" target="_blank" rel="noopener">skytrax_reviews</a></h3>
-        <p class="aside">Mark + mentees</p>
-        <p>The shared pipeline: scraper, S3, Snowflake, a dbt star schema, Terraform and slim CI/CD.</p>
-      </div>
-      <div class="card" data-sketch="box">
-        <img class="shot" src="assets/img/proj-delta.webp" alt="A hand-drawn table of how each factor correlates with the average rating for Delta, economy against non-economy; ground service, 0.88 against 0.83, is the widest gap" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/alyssaqle/airline_customer_exp_analysis" target="_blank" rel="noopener">airline_customer_exp_analysis</a></h3>
-        <p class="aside">Alyssa Le</p>
-        <p>Delta: why Economy and Premium passengers are happy for different reasons.</p>
-      </div>
-      <div class="card" data-sketch="box">
-        <img class="shot" src="assets/img/proj-frontier.webp" alt="Hand-drawn bars of cabin staff and wifi scores by seat type; first class cabin staff is highest at 2.6" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/gwenniehub/frontier-reviews-dashboard" target="_blank" rel="noopener">frontier-reviews-dashboard</a></h3>
-        <p class="aside">Gwen Nguyen</p>
-        <p>Frontier against its ultra-low-cost peers.</p>
-      </div>
-      <div class="card" data-sketch="box">
-        <img class="shot" src="assets/img/proj-spirit.webp" alt="Hand-drawn bars of Spirit average rating by seat type: first 2.103, economy 1.577, premium economy 1.564, business 1.286" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/MiaTran1112/spirit_airlines_dashboard" target="_blank" rel="noopener">spirit_airlines_dashboard</a></h3>
-        <p class="aside">Mia Tran</p>
-        <p>Spirit: a deep dive into chronic dissatisfaction.</p>
-      </div>
-      <div class="card" data-sketch="box">
-        <img class="shot" src="assets/img/proj-local.webp" alt="A hand-drawn star schema: fct_airline_reviews in the middle, joined to dim_date, dim_airline, dim_cabin, dim_country and dim_traveller_type" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/tony071204/Skytrax-local-warehouse" target="_blank" rel="noopener">Skytrax-local-warehouse</a></h3>
-        <p class="aside">Tony Dam</p>
-        <p>The same reviews on one laptop: DuckDB, dbt and Streamlit, no cloud.</p>
-      </div>
-      <div class="card" data-sketch="box">
-        <img class="shot" src="assets/img/proj-explorer.webp" alt="A hand-drawn sketch of the Flightly explorer: a sidebar of sections, an airline picker, three metric cards and a rating-over-time chart" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/nguyentienTCU/skytrax_reviews_dashboard" target="_blank" rel="noopener">skytrax_reviews_dashboard</a></h3>
-        <p class="aside">Tien Nguyen</p>
-        <p>A Next.js explorer over the same data.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- the confusion -->
-  <section id="confused" class="section">
-    <h2 class="hand" data-reveal>sound familiar?</h2>
-    <p data-reveal>MySQL or Postgres? Power BI or Tableau? pip or uv? Everyone starting out freezes at the same tool choices — and none of them is the real question. The principles transfer; we pick one stack and move.</p>
-    <div class="drawing-row" data-reveal-group>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">which SQL? a query is a query</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/confused-bi.webp" alt="The BI tool changes every few years; the principles — accurate, clear, empowering, succinct — don't" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">Power BI or Tableau? wrong question</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/confused-pip.webp" alt="pip for quick scripts, Poetry for long-lived projects, uv for speed" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">pip, Poetry or uv? each has one job</figcaption>
-      </figure>
-    </div>
-    <!-- why the mentorship exists -->
-    <p data-reveal>I've been exactly here. I struggled hard, with no direction.</p>
-    <p class="pull hand" data-reveal><span data-sketch="highlight">I built this so you don't make the same mistake.</span></p>
-  </section>
-
-  <!-- who it's for -->
-  <section id="for" class="section">
-    <h2 class="hand" data-reveal>who it's for</h2>
-    <p data-reveal>Students and early-career people aiming at one of three tracks. You don't need experience: you need reps.</p>
-    <div class="cards" data-reveal-group>
-      <a class="card" data-sketch="box" href="for/data-analyst/">
-        <h3 class="hand">data analyst</h3>
-        <p>SQL, dashboards people actually use, and analysis that answers a business question nobody asked you to answer.</p>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_python" target="_blank" rel="noopener">
+        <h3 class="hand">learn Python</h3>
+        <p class="aside">9 stages, 37 exercises</p>
+        <p>From print to a tested script that loads API data into a database.</p>
       </a>
-      <a class="card" data-sketch="box" href="for/analytics-engineer/">
-        <h3 class="hand">analytics engineer</h3>
-        <p>dbt, warehouses, tested models, and pipelines that turn raw data into decisions.</p>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_data_modeling" target="_blank" rel="noopener">
+        <h3 class="hand">learn data modeling</h3>
+        <p class="aside">10 stages, 36 exercises</p>
+        <p>Turn a booking app's messy tables into a clean star schema.</p>
       </a>
-      <a class="card" data-sketch="box" href="for/data-engineer/">
-        <h3 class="hand">data engineer</h3>
-        <p>Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
+      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_ingestion" target="_blank" rel="noopener">
+        <h3 class="hand">learn ingestion</h3>
+        <p class="aside">9 stages, 37 exercises</p>
+        <p>Get data from an API, a sheet and daily files into a warehouse.</p>
       </a>
     </div>
-    <figure class="single-figure">
-      <a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">
-        <img class="drawing" src="assets/img/for-tracks.webp" alt="DE hunts and hauls the data in, AE cooks it, DA and DS run the dining room" width="1200" height="857" loading="lazy">
-      </a>
-      <figcaption class="hand">where each track sits in the kitchen</figcaption>
-    </figure>
+    <p class="more-link hand"><a href="https://marks-mentorships.github.io/learn-data/courses/" target="_blank" rel="noopener">see the full course catalogue</a></p>
   </section>
 
-  <!-- what we work on -->
-  <section id="work" class="section">
-    <h2 class="hand" data-reveal>what we work on</h2>
-    <p data-reveal>Everything comes back to two questions. The copy-paste test: could 1,000 other candidates paste this line unchanged? The only-me test: what is true about you that isn't true about them?</p>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/tests-m.webp" width="800" height="989">
-        <img src="assets/img/tests.webp" alt="Copy-paste test: passionate about data, strong team player, a line 1,000 candidates share. Only-me test: built github.com/an-sql/metro-dbt, a line only one person can write, highlighted" width="1200" height="615" loading="lazy">
-      </picture>
-    </figure>
-    <ul class="topics hand">
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality" target="_blank" rel="noopener">mentality</a></li>
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/linkedin" target="_blank" rel="noopener">LinkedIn profile</a></li>
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/github" target="_blank" rel="noopener">GitHub profile</a></li>
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/portfolio" target="_blank" rel="noopener">portfolio site</a></li>
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/resume" target="_blank" rel="noopener">resume</a></li>
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/data-stack" target="_blank" rel="noopener">the data stack</a></li>
-      <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/projects" target="_blank" rel="noopener">projects</a></li>
-    </ul>
-    <p class="aside">The whole playbook is public on GitHub. The mentorship is where we apply it to you.</p>
-    <h3 class="hand rules-title">rules you'll hear a lot</h3>
-    <ul class="rules hand">
-      <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/projects" target="_blank" rel="noopener">“a project is the only part of your application that isn't a claim.”</a></li>
-      <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/2-play-it-like-poker" target="_blank" rel="noopener">“could you defend this claim for 10 minutes while a senior engineer drills into it?”</a></li>
-      <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/0-apply-like-tinder" target="_blank" rel="noopener">“a Super Like on everything is the same as a Super Like on nothing.”</a></li>
-    </ul>
-  </section>
-
-  <!-- what i'll teach you -->
-  <section id="teach" class="section">
-    <h2 class="hand" data-reveal>what I'll teach you</h2>
-    <p data-reveal>From the fundamentals to Spark: the SQL that solves 80% of problems, dbt and the modern warehouse, ingestion pipelines with zero infrastructure, and Spark for when the data outgrows one machine. It's all written down in the handbook — the mentorship is applying it to your project.</p>
-    <div class="drawing-row" data-reveal-group>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/work-sql.webp" alt="SQL roadmap staircase from beginner to proficient; intermediate solves 80 percent of problems" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">sql 101: a roadmap, not a course list</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/teach-dbt.webp" alt="Raw data lands in the warehouse from Salesforce, HubSpot, Postgres; dbt is the T in ELT" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">dbt 100: the T in ELT</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">
-          <img class="drawing" src="assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">pipelines 101: zero infrastructure</figcaption>
-      </figure>
-    </div>
-    <h3 class="hand" data-reveal>hands-on courses you'll work through</h3>
-    <p data-reveal>Command-line courses: you write the code or run the commands, a checker grades it, and you fix it until it passes. dbt, Airflow and Spark are built with Vu Trinh: 92 exercises, from your first model to production patterns.</p>
-    <div class="drawing-row" data-reveal-group>
-      <figure>
-        <img class="drawing" src="assets/img/course-dbt.webp" alt="dbt lineage from raw csv through stg__orders and int_order_payments to fct_orders with 99 rows; the dbt-learn check fails, then passes after the fix" width="1200" height="675" loading="lazy">
-        <figcaption class="hand">learn dbt: 8 stages, 34 exercises</figcaption>
-      </figure>
-      <figure>
-        <img class="drawing" src="assets/img/course-airflow.webp" alt="Airflow DAG extract, transform, load; load retries twice with a 5 second delay and succeeds on try 3" width="1200" height="675" loading="lazy">
-        <figcaption class="hand">learn airflow: 32 exercises</figcaption>
-      </figure>
-      <figure>
-        <img class="drawing" src="assets/img/course-spark.webp" alt="Spark broadcast join: the small orders table is copied to three executors, each joins its own lineitem partition with no shuffle" width="1200" height="675" loading="lazy">
-        <figcaption class="hand">learn spark: 26 exercises</figcaption>
-      </figure>
-    </div>
-    <p data-reveal>Public on GitHub, plus a site to read:</p>
-    <div id="courses" class="cards" data-reveal-group>
-      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_terminal" target="_blank" rel="noopener">
-        <h3 class="hand">learn terminal</h3>
-        <p class="aside">8 stages, 24 exercises</p>
-        <p>The command line on Mac or Windows (WSL).</p>
-      </a>
-      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_git_github" target="_blank" rel="noopener">
-        <h3 class="hand">learn git and GitHub</h3>
-        <p class="aside">12 stages, 35 exercises</p>
-        <p>Commits, branches and pull requests, on Mac or Windows (WSL).</p>
-      </a>
-      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_snowflake" target="_blank" rel="noopener">
-        <h3 class="hand">learn snowflake</h3>
-        <p class="aside">18 stages, 59 exercises</p>
-        <p>SQL checked against your own Snowflake trial account.</p>
-      </a>
-      <a class="card" data-sketch="box" href="https://github.com/marks-mentorships/learn_ai_agents" target="_blank" rel="noopener">
-        <h3 class="hand">learn AI agents</h3>
-        <p class="aside">9 stages, 21 exercises</p>
-        <p>Build a Claude agent over Snowflake with the Anthropic SDK and MCP.</p>
-      </a>
-      <a class="card" data-sketch="box" href="https://marks-mentorships.github.io/learn-data/" target="_blank" rel="noopener">
-        <h3 class="hand">learn data</h3>
-        <p class="aside">comics and slide decks</p>
-        <p>The analytics stack explained in drawings. Read it in the browser.</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- everything I've written: hard-coded, one track per topic; add each new post's <li> by hand -->
-  <section id="posts" class="section">
-    <h2 class="hand" data-reveal>everything I've written</h2>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/handbook-m.webp" width="800" height="909">
-        <img src="assets/img/handbook.webp" alt="Written down, one post at a time: Mark points at the open AE Handbook, its contents sql, dbt, pipelines and spark, and a new post page, highlighted, that goes to your inbox" width="1200" height="615" loading="lazy">
-      </picture>
-    </figure>
-    <details class="more">
-      <summary class="hand">see every post, by track</summary>
-      <div class="drawing-row tracks">
-        <figure class="track">
-          <img class="drawing" src="assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
-          <figcaption class="hand">sql and leetcode</figcaption>
-          <ul>
-            <li><a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">SQL 101: the roadmap</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn" target="_blank" rel="noopener">I don't know what type of SQL to learn</a></li>
-            <li><a href="https://aehandbook.substack.com/p/leetcode-stratascratch-series-first" target="_blank" rel="noopener">first day retention rate</a></li>
-            <li><a href="https://aehandbook.substack.com/p/leetcode-series-analyze-organization" target="_blank" rel="noopener">analyze organization hierarchy</a></li>
-            <li><a href="https://aehandbook.substack.com/p/leetcode-series-gaps-and-islands" target="_blank" rel="noopener">gaps and islands 1: one framework</a></li>
-            <li><a href="https://aehandbook.substack.com/p/gaps-and-islands-part-2-the-scd2" target="_blank" rel="noopener">gaps and islands 2: the SCD2 table</a></li>
-            <li><a href="https://aehandbook.substack.com/p/gaps-and-islands-part-3-the-row-number" target="_blank" rel="noopener">gaps and islands 3: the row number way</a></li>
-          </ul>
-        </figure>
-        <figure class="track">
-          <img class="drawing" src="assets/img/teach-dbt-202.webp" alt="A table model rebuilds all rows every single run; an incremental model adds only new rows where updated_at is past the max" width="1200" height="857" loading="lazy">
-          <figcaption class="hand">dbt, 100 to 303</figcaption>
-          <ul>
-            <li><a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">dbt 100: the foundations</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-101-dbt-fundamental" target="_blank" rel="noopener">dbt 101: fundamentals</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-102-dbt-analyses-and-seeds" target="_blank" rel="noopener">dbt 102: analyses and seeds</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-201-dbt-materialization" target="_blank" rel="noopener">dbt 201: materializations</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-202-dbt-incremental-model" target="_blank" rel="noopener">dbt 202: incremental models</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-203-dbt-snapshots" target="_blank" rel="noopener">dbt 203: snapshots</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-302-dbt-jinja-and-macros" target="_blank" rel="noopener">dbt 302: Jinja and macros</a></li>
-            <li><a href="https://aehandbook.substack.com/p/dbt-303-dbt-exposures" target="_blank" rel="noopener">dbt 303: exposures</a></li>
-          </ul>
-        </figure>
-        <figure class="track">
-          <img class="drawing" src="assets/img/teach-spark.webp" alt="Spark execution hierarchy: application, job, stage, task; four 128MB partitions feed executor cores — 1 partition = 1 task" width="1200" height="857" loading="lazy">
-          <figcaption class="hand">spark</figcaption>
-          <ul>
-            <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener">TL;DR 1: the basics</a></li>
-            <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-2-rdd" target="_blank" rel="noopener">TL;DR 2: RDDs</a></li>
-            <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-3-deploys" target="_blank" rel="noopener">TL;DR 3: deploys, spark-submit, executors</a></li>
-            <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-4-dynamic" target="_blank" rel="noopener">TL;DR 4: dynamic allocation, Catalyst, caching</a></li>
-            <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-5-joins" target="_blank" rel="noopener">TL;DR 5: joins and aggregations</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-re-learn-spark-again-part-1" target="_blank" rel="noopener">I re-learn Spark (again), part 1</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-re-learn-spark-again-part-2" target="_blank" rel="noopener">I re-learn Spark (again), part 2</a></li>
-          </ul>
-        </figure>
-        <figure class="track">
-          <img class="drawing" src="assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy">
-          <figcaption class="hand">pipelines</figcaption>
-          <ul>
-            <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">zero-infra pipeline 1: WAL, Snowflake, Fivetran CDC</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-02e" target="_blank" rel="noopener">zero-infra pipeline 2: dbt, run by Fivetran</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-85c" target="_blank" rel="noopener">zero-infra pipeline 3: the two numbers that came out wrong</a></li>
-          </ul>
-        </figure>
-        <figure class="track">
-          <img class="drawing" src="assets/img/work-mac.webp" alt="Four laptops set up by hand, all different — versus one repo and four scripts, about 20 minutes" width="1200" height="857" loading="lazy">
-          <figcaption class="hand">tools and workflow</figcaption>
-          <ul>
-            <li><a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">pip, Poetry and uv</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-got-a-new-mac-and-refused-to-set" target="_blank" rel="noopener">a Mac that sets itself up</a></li>
-            <li><a href="https://aehandbook.substack.com/p/the-productivity-stack-i-actually" target="_blank" rel="noopener">my productivity stack</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-just-wanted-to-send-someone-an" target="_blank" rel="noopener">an ERD CLI and VS Code extension</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-let-a-coding-agent-build-my-dashboard" target="_blank" rel="noopener">a coding agent built my dashboard, not the math</a></li>
-          </ul>
-        </figure>
-        <figure class="track">
-          <img class="drawing" src="assets/img/work-resume.webp" alt="Resume files named final, final v2, final real, versus a clean git history" width="1200" height="857" loading="lazy">
-          <figcaption class="hand">projects and career</figcaption>
-          <ul>
-            <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project" target="_blank" rel="noopener">a technical data project, part 1</a></li>
-            <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project-59e" target="_blank" rel="noopener">a technical data project, part 2</a></li>
-            <li><a href="https://aehandbook.substack.com/p/people-version-control-everything" target="_blank" rel="noopener">version control your resume</a></li>
-            <li><a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">what an analytics engineer actually does</a></li>
-            <li><a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">Power BI or Tableau? wrong question</a></li>
-          </ul>
-        </figure>
+  <!-- the long pages. each card, and each link in it, keeps the id its section had when it was on this page -->
+  <section id="more" class="section">
+    <h2 class="hand" data-reveal>look closer</h2>
+    <div class="cards four" data-reveal-group>
+      <div id="projects" class="card" data-sketch="box">
+        <h3 class="hand"><a href="projects/">what my mentees built</a></h3>
+        <p>One pipeline over 117,000 airline reviews, then a dashboard from each mentee.</p>
       </div>
-    </details>
-  </section>
-
-  <!-- shipped tools and courses -->
-  <section id="built" class="section">
-    <h2 class="hand" data-reveal>things I built that you can use today</h2>
-    <p data-reveal>I don't only talk about projects nobody else has. These are mine, and they're free.</p>
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="assets/img/built-m.webp" width="800" height="1091">
-        <img src="assets/img/built.webp" alt="Built, shipped, and free: Mark points at four tools. qdbd, an ER diagram readable at 200+ tables; CTE Diff, both sides of a diff; dbt-Fundamental, the same models on DuckDB or Snowflake; dbt CI/CD, dev to ci to prod in 9 lessons. A highlighted tag says free" width="1200" height="630" loading="lazy">
-      </picture>
-    </figure>
-    <div class="cards" data-reveal-group>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://qdbd.dev/demo/" target="_blank" rel="noopener">qdbd</a></h3>
-        <p>Turns QuickDBD, DBML or a dbt project into an ER diagram that stays readable at 200+ tables. 40 releases, 21 live demos.</p>
+      <div id="work" class="card" data-sketch="box">
+        <h3 class="hand"><a href="work/">what we work on</a></h3>
+        <p>Your profile, projects and resume. See also <a id="confused" href="work/#confused">which tool to pick</a>, <a id="for" href="work/#for">who it's for</a> and <a id="teach" href="work/#teach">what I'll teach you</a>.</p>
       </div>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://ctediff.dev/playground/" target="_blank" rel="noopener">CTE Diff</a></h3>
-        <p>A VS Code extension: preview any dbt CTE and compare it on both sides of a diff. Try it in the browser playground.</p>
+      <div id="built" class="card" data-sketch="box">
+        <h3 class="hand"><a href="built/">what I built</a></h3>
+        <p>Four free tools you can use today: qdbd, CTE Diff, dbt-Fundamental and a dbt CI/CD course.</p>
       </div>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://github.com/MarkPhamm/dbt-Fundamental" target="_blank" rel="noopener">dbt-Fundamental</a></h3>
-        <p>A dbt project on DuckDB or Snowflake. Same models, sources, and tests — only the target changes. 40 stars, 12 forks.</p>
-      </div>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://github.com/MarkPhamm/dbt_duckdb_cicd_template" target="_blank" rel="noopener">dbt CI/CD course</a></h3>
-        <p>Nine hands-on lessons, each with a checkpoint. Build dev, ci, and prod, then slim CI on a real pull request.</p>
+      <div id="posts" class="card" data-sketch="box">
+        <h3 class="hand"><a href="posts/">everything I've written</a></h3>
+        <p>Every handbook post, by track: SQL, dbt, Spark, pipelines, tools and career.</p>
       </div>
     </div>
   </section>
@@ -608,34 +244,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- how it works -->
   <section id="how" class="section">
     <h2 class="hand" data-reveal>how it works</h2>
-    <ol class="steps" data-reveal-group>
-      <li data-sketch="circle"><span class="hand step-title">add me with a note</span><span>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</span></li>
-      <li data-sketch="circle"><span class="hand step-title">we talk</span><span>A 30-minute intro call. If we're a fit, you join the mentee Slack.</span></li>
-      <li data-sketch="circle"><span class="hand step-title">you do the reps</span><span>You work through the guides, build, and ship. Spotter, our Slack bot, posts a daily reminder to commit and a weekly summary of everyone's GitHub commits — the group sees your reps.</span></li>
-      <li data-sketch="circle"><span class="hand step-title">I review the hard parts</span><span>Send work only after the checklist passes. Sessions go to the hard parts, not typos.</span></li>
-    </ol>
-    <picture class="drawing">
-      <source media="(max-width: 640px)" srcset="assets/img/how-m.png" width="1100" height="980">
-      <img src="assets/img/how.png" alt="A commit timeline growing day by day into a chart trending up" width="2000" height="900" loading="lazy">
-    </picture>
-  </section>
-
-  <!-- about -->
-  <section id="about" class="section">
-    <h2 class="hand" data-reveal>about Mark</h2>
-    <div class="about-grid">
-      <div>
-        <p data-reveal>Senior Analytics Engineer at Infinite Lambda — the youngest L6 there — and ex-Insurify and Lazard. I did three internships in two countries before my senior year, and I've been mentoring since 2020: a small academy that helped 20 Vietnamese students apply to US universities, the AE Academy for new hires at Insurify, and Ace Mentorships. I moderate Xóm Data, Vietnam's largest data learning community (110,000+ members), and write The Analytics Engineer's Handbook on Substack. I mentor because teaching is how I learn.</p>
-        <ul class="links hand">
-          <li data-sketch="underline"><a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a></li>
-          <li data-sketch="underline"><a href="https://github.com/MarkPhamm" target="_blank" rel="noopener">github</a></li>
-          <li data-sketch="underline"><a href="https://minhbpham.com" target="_blank" rel="noopener">portfolio</a></li>
-          <li data-sketch="underline"><a href="https://www.facebook.com/groups/xomdata" target="_blank" rel="noopener">xóm data</a></li>
-        <li data-sketch="underline"><a href="https://leetcode.com/u/markphammm/" target="_blank" rel="noopener">leetcode</a></li>
-        <li data-sketch="underline"><a href="https://platform.stratascratch.com/user/SmartPersonality1862" target="_blank" rel="noopener">stratascratch</a></li>
-        </ul>
-      </div>
-      <img class="drawing" src="assets/img/portrait.png" alt="A sketched portrait in a frame, labelled mark" width="900" height="1050" loading="lazy">
+    <div class="split">
+      <ol class="steps" data-reveal-group>
+        <li data-sketch="circle"><span class="hand step-title">add me with a note</span><span>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</span></li>
+        <li data-sketch="circle"><span class="hand step-title">we talk</span><span>A 30-minute intro call. If we're a fit, you join the mentee Slack.</span></li>
+        <li data-sketch="circle"><span class="hand step-title">you do the reps</span><span>You work through the guides, build, and ship. Spotter, our Slack bot, posts a daily reminder to commit and a weekly summary of everyone's GitHub commits — the group sees your reps.</span></li>
+        <li data-sketch="circle"><span class="hand step-title">I review the hard parts</span><span>Send work only after the checklist passes. Sessions go to the hard parts, not typos.</span></li>
+      </ol>
+      <picture class="drawing">
+        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/how-m.png" width="1100" height="980">
+        <img src="assets/img/how.png" alt="A commit timeline growing day by day into a chart trending up" width="2000" height="900" loading="lazy">
+      </picture>
     </div>
   </section>
 
@@ -682,27 +301,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- final cta -->
   <section id="note" class="section cta-final">
     <h2 class="hand" data-reveal>the note is the application</h2>
-    <picture class="drawing">
-      <source media="(max-width: 640px)" srcset="assets/img/note-m.png" width="1100" height="960">
-      <img src="assets/img/note.png" alt="A LinkedIn connection note: who you are, target role, GitHub link, where you are stuck" width="2000" height="1000" loading="lazy">
-    </picture>
-    <p class="aside"><a href="quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
-    <form id="note-builder" class="note-builder" data-clarity-mask="True" hidden>
-      <p class="hand note-title">write yours here</p>
-      <label><span class="hand">who you are</span><input name="who" maxlength="80" autocomplete="off" data-prefix="Hi Mark - I'm " placeholder="An, junior at UEH"></label>
-      <label><span class="hand">the role you want</span><input name="aiming" maxlength="60" autocomplete="off" data-prefix="Aiming: " placeholder="analytics engineer"></label>
-      <label><span class="hand">something you built (a link)</span><input name="built" maxlength="80" autocomplete="off" data-prefix="Built: " placeholder="github.com/an-sql/metro-dbt"></label>
-      <label><span class="hand">where you are stuck</span><input name="stuck" maxlength="80" autocomplete="off" data-prefix="Stuck: " placeholder="nobody reviews my models"></label>
-      <p id="note-out" class="note-out" data-placeholder="Hi Mark - I'm An, junior at UEH&#10;Aiming: analytics engineer&#10;Built: github.com/an-sql/metro-dbt&#10;Stuck: nobody reviews my models"></p>
-      <p class="note-meta hand"><span id="note-count">0</span> / <span id="note-limit">200</span> <span>characters. LinkedIn allows 200 on a free account, 300 on Premium.</span> <strong id="note-over" hidden>over the free limit: cut it down.</strong></p>
-      <p class="note-actions">
-        <button id="note-copy" class="btn hand" type="button" data-sketch="box">copy the note</button>
-        <span id="note-copied" class="hand" role="status" hidden>copied. now add me and paste it.</span>
-      </p>
-    </form>
-    <p>
-      <a id="note-go" class="btn btn-big hand" data-sketch="box" href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">add me on LinkedIn with a note</a>
-    </p>
+    <div class="split">
+      <picture class="drawing">
+        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/note-m.png" width="1100" height="960">
+        <img src="assets/img/note.png" alt="A LinkedIn connection note: who you are, target role, GitHub link, where you are stuck" width="2000" height="1000" loading="lazy">
+      </picture>
+      <div>
+        <p class="aside"><a href="quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+        <form id="note-builder" class="note-builder" data-clarity-mask="True" hidden>
+          <p class="hand note-title">write yours here</p>
+          <label><span class="hand">who you are</span><input name="who" maxlength="80" autocomplete="off" data-prefix="Hi Mark - I'm " placeholder="An, junior at UEH"></label>
+          <label><span class="hand">the role you want</span><input name="aiming" maxlength="60" autocomplete="off" data-prefix="Aiming: " placeholder="analytics engineer"></label>
+          <label><span class="hand">something you built (a link)</span><input name="built" maxlength="80" autocomplete="off" data-prefix="Built: " placeholder="github.com/an-sql/metro-dbt"></label>
+          <label><span class="hand">where you are stuck</span><input name="stuck" maxlength="80" autocomplete="off" data-prefix="Stuck: " placeholder="nobody reviews my models"></label>
+          <p id="note-out" class="note-out" data-placeholder="Hi Mark - I'm An, junior at UEH&#10;Aiming: analytics engineer&#10;Built: github.com/an-sql/metro-dbt&#10;Stuck: nobody reviews my models"></p>
+          <p class="note-meta hand"><span id="note-count">0</span> / <span id="note-limit">200</span> <span>characters. LinkedIn allows 200 on a free account, 300 on Premium.</span> <strong id="note-over" hidden>over the free limit: cut it down.</strong></p>
+          <p class="note-actions">
+            <button id="note-copy" class="btn hand" type="button" data-sketch="box">copy the note</button>
+            <span id="note-copied" class="hand" role="status" hidden>copied. now add me and paste it.</span>
+          </p>
+        </form>
+        <p>
+          <a id="note-go" class="btn btn-big hand" data-sketch="box" href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">add me on LinkedIn with a note</a>
+        </p>
+      </div>
+    </div>
   </section>
 
 </main>
@@ -732,7 +355,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <script src="assets/vendor/rough.js" defer></script>
-<script src="assets/mentees.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

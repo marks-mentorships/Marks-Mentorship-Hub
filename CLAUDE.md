@@ -8,4 +8,7 @@ markmentorship.com: plain HTML/CSS/JS, no build step, GitHub Pages serves `main`
 - Name a mentee only after they have agreed to be named (`assets/mentees.js`, cards, copy).
 - A nightly workflow commits "Update live data" to `main`: run `git pull --rebase` before you push.
 - Never link a private course repo (`learn_dbt`, `learn_airflow`, `learn_spark`). Their course drawings stay unlinked.
-- Pages under `for/<track>/` repeat the head snippets, header and footer of the other pages: change them together.
+- Every page repeats the head snippets, header, sections menu and footer: `index.html`, the six subpages (`proof/`, `projects/`, `work/`, `built/`, `posts/`, `about/`) and `for/<track>/`. Change them together. `quiz.html` has no sections menu.
+- The home page stays short: new long material goes on a subpage, with a card or a link on the home page.
+- Old section ids (`#projects`, `#work`, `#confused`, `#for`, `#teach`, `#built`, `#posts`, `#about`, `#sql-proof`) stay on the home page, on the card or link that leads to the subpage.
+- Course counts appear on the home page and in `work/`. Read them from each repo's `curriculum.yaml`.

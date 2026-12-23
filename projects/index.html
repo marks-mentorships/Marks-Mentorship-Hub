@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What my mentees built | Mark Mentorship</title>
+<meta name="description" content="One real pipeline over 117,000 airline reviews, built together, then a dashboard from each mentee on top of it.">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<meta property="og:title" content="What my mentees built | Mark Mentorship">
+<meta property="og:description" content="One real pipeline over 117,000 airline reviews, built together, then a dashboard from each mentee on top of it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://markmentorship.com/projects/">
+<meta property="og:image" content="https://markmentorship.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://markmentorship.com/assets/img/og.png">
+<link rel="canonical" href="https://markmentorship.com/projects/">
+<!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
+<script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push(arguments);};
+(function () {
+  var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
+  var a = choice === 'yes' ? 'granted' : 'denied';
+  gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  addEventListener('storage', function (e) { // the choice changed in another tab
+    if (e.key !== 'consent') return;
+    var a = e.newValue === 'yes' ? 'granted' : 'denied';
+    gtag('consent', 'update', { analytics_storage: a });
+    clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
+  });
+})();
+</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KVM572XB');</script>
+<!-- End Google Tag Manager -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zevcpmfyfc");
+</script>
+</head>
+<body class="track-page">
+<a class="skip-link" href="#top">skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="../">
+    <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
+    <span class="hand">Mark Mentorship</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a class="nav-extra" href="../#why">why me</a>
+    <a href="../proof/">who I've taught</a>
+    <a href="./" aria-current="page">projects</a>
+    <a href="../work/">what we work on</a>
+    <a class="nav-extra" href="../#courses">courses</a>
+    <a href="../built/">what I built</a>
+    <a href="../posts/">posts</a>
+    <a href="../#how">how it works</a>
+    <a href="../about/">about</a>
+    <a class="nav-extra" href="../#faq">faq</a>
+    <a class="nav-extra" href="../#note">write your note</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" data-sketch="box" href="../#note">write your note</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <h1 class="hand">what my mentees built</h1>
+    <p class="hero-body">One real pipeline, built together: 117,000 airline reviews scraped from Skytrax, staged on S3, loaded into Snowflake and modelled in dbt, run by Airflow and shipped with Terraform. Then each mentee took one airline and shipped a dashboard on top of it.</p>
+  </section>
+
+  <section id="projects" class="section">
+    <figure class="single-figure wide">
+      <a href="https://markphamm.github.io/skytrax_reviews/" target="_blank" rel="noopener">
+        <picture class="drawing">
+          <source media="(max-width: 640px)" srcset="../assets/img/projects-m.png" width="1100" height="1930">
+          <img src="../assets/img/projects.png" alt="The skytrax_reviews pipeline: AirlineQuality reviews scraped and cleaned in Python, staged on S3, loaded into Snowflake with COPY INTO and a load audit, modelled in dbt, then four mentee dashboards on top, highlighted. Airflow runs it; Terraform, GitHub Actions and OIDC provision and deploy it" width="2400" height="1150" loading="lazy">
+        </picture>
+      </a>
+      <figcaption class="hand">skytrax_reviews: from scrape to dashboard</figcaption>
+    </figure>
+    <figure class="single-figure">
+        <picture class="drawing">
+          <source media="(max-width: 640px)" srcset="../assets/img/findings-m.png" width="1100" height="1000">
+          <img src="../assets/img/findings.png" alt="Average rating per carrier: industry 2.59 with 40% recommending, Delta 2.49 and 29%, Spirit 1.59 and 12.1%, Frontier 1.43 and 5.7%, highlighted as the lowest" width="2000" height="1060" loading="lazy">
+        </picture>
+      <figcaption class="hand">what the dashboards found: Spirit and Frontier sit far below the industry</figcaption>
+    </figure>
+    <h2 class="hand" data-reveal>every repo</h2>
+    <div class="cards" data-reveal-group>
+      <div class="card" data-sketch="box">
+        <img class="shot" src="../assets/img/proj-skytrax.webp" alt="A hand-drawn dbt lineage: stg, int_cleaned, three dims, fct_review highlighted and tested one row per review_id, then agg_airlines and the Spirit dashboard" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a href="https://github.com/MarkPhamm/skytrax_reviews" target="_blank" rel="noopener">skytrax_reviews</a></h3>
+        <p class="aside">Mark + mentees</p>
+        <p>The shared pipeline: scraper, S3, Snowflake, a dbt star schema, Terraform and slim CI/CD.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <img class="shot" src="../assets/img/proj-delta.webp" alt="A hand-drawn table of how each factor correlates with the average rating for Delta, economy against non-economy; ground service, 0.88 against 0.83, is the widest gap" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a href="https://github.com/alyssaqle/airline_customer_exp_analysis" target="_blank" rel="noopener">airline_customer_exp_analysis</a></h3>
+        <p class="aside">Alyssa Le</p>
+        <p>Delta: why Economy and Premium passengers are happy for different reasons.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <img class="shot" src="../assets/img/proj-frontier.webp" alt="Hand-drawn bars of cabin staff and wifi scores by seat type; first class cabin staff is highest at 2.6" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a href="https://github.com/gwenniehub/frontier-reviews-dashboard" target="_blank" rel="noopener">frontier-reviews-dashboard</a></h3>
+        <p class="aside">Gwen Nguyen</p>
+        <p>Frontier against its ultra-low-cost peers.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <img class="shot" src="../assets/img/proj-spirit.webp" alt="Hand-drawn bars of Spirit average rating by seat type: first 2.103, economy 1.577, premium economy 1.564, business 1.286" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a href="https://github.com/MiaTran1112/spirit_airlines_dashboard" target="_blank" rel="noopener">spirit_airlines_dashboard</a></h3>
+        <p class="aside">Mia Tran</p>
+        <p>Spirit: a deep dive into chronic dissatisfaction.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <img class="shot" src="../assets/img/proj-local.webp" alt="A hand-drawn star schema: fct_airline_reviews in the middle, joined to dim_date, dim_airline, dim_cabin, dim_country and dim_traveller_type" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a href="https://github.com/tony071204/Skytrax-local-warehouse" target="_blank" rel="noopener">Skytrax-local-warehouse</a></h3>
+        <p class="aside">Tony Dam</p>
+        <p>The same reviews on one laptop: DuckDB, dbt and Streamlit, no cloud.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <img class="shot" src="../assets/img/proj-explorer.webp" alt="A hand-drawn sketch of the Flightly explorer: a sidebar of sections, an airline picker, three metric cards and a rating-over-time chart" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a href="https://github.com/nguyentienTCU/skytrax_reviews_dashboard" target="_blank" rel="noopener">skytrax_reviews_dashboard</a></h3>
+        <p class="aside">Tien Nguyen</p>
+        <p>A Next.js explorer over the same data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing call: every page ends at the note -->
+  <section class="section cta-final">
+    <h2 class="hand" data-reveal>the note is the application</h2>
+    <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
+    <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
+    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+  </section>
+
+</main>
+
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="../">home</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, with cookies only if you say yes. Notes you type here are never recorded.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+
+<script src="../assets/vendor/rough.js" defer></script>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
