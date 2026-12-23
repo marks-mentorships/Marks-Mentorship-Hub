@@ -8,6 +8,7 @@ SIZES = {'hero': (2000, 760), 'how': (2000, 900), 'note': (2000, 1000), 'offer':
          'projects': (2400, 1150), 'projects-m': (1100, 1930), 'findings': (2000, 1060), 'findings-m': (1100, 1000), 'explorer': (1600, 900),
          'sql-ss': (1100, 1300), 'taught': (1600, 860), 'tests': (1600, 820), 'taught-m': (1100, 1250), 'ask': (1600, 920), 'handbook': (1600, 820), 'built': (1600, 840), 'built-m': (1100, 1500), 'handbook-m': (1100, 1250), 'ask-m': (1100, 1300), 'monday': (1600, 920), 'monday-m': (1100, 1350), 'tests-m': (1100, 1360), 'sql-lc': (1100, 1300), 'where': (1600, 920), 'where-m': (1100, 1400),
          **{n: (1200, 675) for n in ['course-dbt', 'course-airflow', 'course-spark', 'proj-skytrax', 'proj-delta', 'proj-frontier', 'proj-spirit', 'proj-local']}}
+SIZES.update({'card-' + n: (600, 340) for n in ['sql', 'python', 'modeling', 'ingestion', 'projects', 'work', 'built', 'posts']})  # small home-page card pictures
 W, H = SIZES[NAME]
 OUT = NAME + '.png'
 

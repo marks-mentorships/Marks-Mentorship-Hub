@@ -237,6 +237,7 @@ a.card { display: block; text-decoration: none; color: inherit; transition: tran
 #more .card > p a { position: relative; z-index: 3; } /* the links in the text stay above the card's own link */
 #more .card > p a:hover { color: var(--violet); }
 #projects .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
+.card .thumb { display: block; width: 100%; height: auto; margin-bottom: 12px; } /* small drawing on a home-page card */
 #projects .card .aside { margin: 0 0 6px; }
 #projects .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; } /* a picture from the mentee's own repo */
 
