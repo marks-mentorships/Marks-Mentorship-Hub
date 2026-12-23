@@ -17,7 +17,9 @@ The home page (`index.html`) holds the pitch: hero, quiz, why me, two quotes, co
 - `posts/`: every post, by track
 - `about/`: the bio and the SQL scoreboards
 
-There is no build step, so each page repeats the head, header, sections menu and footer. The home page keeps the old section ids on its cards and links, so old links such as `/#projects` still land. The course counts on the home page and in `work/` come from each course repo's `curriculum.yaml`.
+Courses, comics and the glossary live on the sister site, https://marklearndata.com/. The ecosystem bar, the footer and the `learn` nav link lead there; the quiz result links its course catalogue (topic to course: the list in `quiz.html`).
+
+There is no build step, so each page repeats the head, ecosystem bar, header, sections menu and footer. The home page keeps the old section ids on its cards and links, so old links such as `/#projects` still land. The course counts on the home page and in `work/` come from each course repo's `curriculum.yaml`.
 
 ## Edit the quiz
 
@@ -68,7 +70,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Analytics
 
-Google Tag Manager `GTM-KVM572XB` loads GA4 `G-QJ2R5R43M1`; Microsoft Clarity project `zevcpmfyfc`. Both snippets sit in the `<head>` of every page, after a consent script that denies cookies until the visitor says yes in the banner (`initConsent` in `assets/site.js`, choice kept in `localStorage.consent`). Copying a LinkedIn note sends a `note_copy` event to both. The note builder carries `data-clarity-mask` so typed notes never show in recordings.
+Google Tag Manager `GTM-KVM572XB` loads GA4 `G-QJ2R5R43M1`; Microsoft Clarity project `zevcpmfyfc`. Both snippets sit in the `<head>` of every page, after a consent script that denies cookies until the visitor says yes in the banner (`initConsent` in `assets/site.js`, choice kept in `localStorage.consent`). Copying a LinkedIn note sends a `note_copy` event to both, and clicking a link to marklearndata.com sends `course_click`. The head snippet sets the GA cross-domain linker for the two domains. The note builder carries `data-clarity-mask` so typed notes never show in recordings.
 
 ## Deploy
 

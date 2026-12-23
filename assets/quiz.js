@@ -28,6 +28,22 @@
     noteLink.href += '&stuck=' + encodeURIComponent(label + ' (' + worst + '/3 ' + suffix + ')') + '#note';
   }
 
+  // one course per topic under 3/3, weakest first; two topics can share a course
+  function showCourses(topics, scores) {
+    var box = result.querySelector('.take-courses');
+    var list = box.querySelector('ul');
+    var weak = topics.filter(function (t) { return scores[t] < 3; }).sort(function (a, b) { return scores[a] - scores[b]; });
+    Array.prototype.forEach.call(list.children, function (li) { li.hidden = true; });
+    weak.forEach(function (t) {
+      var li = list.querySelector('[data-for~="' + t + '"]');
+      if (!li.hidden) return;
+      li.hidden = false;
+      list.appendChild(li);
+    });
+    box.querySelector('[data-note="stats"]').hidden = weak.indexOf('stats') < 0;
+    box.hidden = !weak.length;
+  }
+
   function finish() {
     var topics = TRACKS[track];
     var list = result.querySelector('.scores');
@@ -48,6 +64,7 @@
     Array.prototype.forEach.call(result.querySelectorAll('[data-w], [data-read]'), function (el) {
       el.hidden = (el.getAttribute('data-w') || el.getAttribute('data-read')) !== weakest;
     });
+    showCourses(topics, scores);
     setNoteLink(); // before the link can be copied
     result.hidden = false;
     window.dispatchEvent(new Event('resize')); // site.js redraws the sketch boxes that just appeared

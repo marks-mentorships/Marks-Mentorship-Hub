@@ -71,6 +71,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   outline-offset: 2px;
 }
 
+/* shared with marklearndata.com (site.css there): the ecosystem bar above the header. it scrolls away; only the header sticks */
+.eco-bar { display: flex; justify-content: center; gap: 12px; padding: 0 16px; font-size: 15px; line-height: 26px; border-bottom: 1px solid rgba(17, 17, 17, 0.12); }
+.eco-bar a { padding: 0 8px; text-decoration: none; }
+.eco-bar a:hover { color: var(--violet); }
+.eco-bar a[aria-current] { background: rgba(124, 58, 237, 0.28); }
+
 /* header */
 .site-header {
   display: flex;
@@ -460,7 +466,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 @media (min-width: 1161px) {
   .site-header { flex-wrap: nowrap; gap: 12px; }
   .brand { flex-shrink: 0; }
-  .site-nav { flex-wrap: nowrap; gap: 0 14px; font-size: 17px; }
+  .site-nav { flex-wrap: nowrap; gap: 0 10px; font-size: 17px; }
   .site-nav a { white-space: nowrap; }
   .header-actions { flex-shrink: 0; }
 }
@@ -526,7 +532,11 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
     gap: 0;
     font-size: 18px;
     white-space: normal;
-    overflow: visible;
+    /* short phones: the drawer scrolls, or its last links would sit below the screen. 104px = eco bar + header */
+    max-height: calc(100vh - 104px);
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--bg);
     border-bottom: 2px solid var(--ink);
     box-shadow: 0 12px 24px rgba(17, 17, 17, 0.08);
@@ -603,7 +613,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* print: everything on the page, nothing mid-animation */
 @media print {
   .site-header { position: static; }
-  .consent { display: none; }
+  .consent, .eco-bar { display: none; }
   .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
   .hero > * { animation: none !important; }
   .js-reveal .hero .swipe > svg.sketch { clip-path: none; }
@@ -636,4 +646,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .quiz-result { margin-top: 56px; }
 .scores { list-style: none; padding: 0; margin: 0 0 16px; font-size: 22px; }
 .scores li { display: flex; justify-content: space-between; max-width: 320px; padding: 4px 0; border-bottom: 1px dashed var(--grey); }
+.take-courses ul { padding-left: 22px; margin: 0; }
+.take-courses li { padding: 2px 0; }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }

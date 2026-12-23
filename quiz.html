@@ -31,6 +31,7 @@ window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push
   var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
   var a = choice === 'yes' ? 'granted' : 'denied';
   gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', 'linker', { domains: ['markmentorship.com', 'marklearndata.com'] }); // one visitor across both sites
   clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
   addEventListener('storage', function (e) { // the choice changed in another tab
     if (e.key !== 'consent') return;
@@ -57,6 +58,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 <body>
 <a class="skip-link" href="#top">skip to content</a>
+
+<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
 
 <header class="site-header">
   <a class="brand" href="./">
@@ -326,6 +329,18 @@ vn.write.parquet("out/")</code></pre>
         <a data-read="spark" href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener" hidden>all things Spark TL;DR 1</a>
         <a data-read="stats" href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener" hidden>Simpson's paradox, on Wikipedia</a>
       </p>
+      <div class="take-courses">
+        <p>courses for your weak topics, weakest first:</p>
+        <ul>
+          <li data-for="sql" hidden><a href="https://marklearndata.com/courses/#sql" target="_blank" rel="noopener">SQL</a></li>
+          <li data-for="python" hidden><a href="https://marklearndata.com/courses/#python" target="_blank" rel="noopener">Python for data</a></li>
+          <li data-for="git" hidden><a href="https://marklearndata.com/courses/#git-github" target="_blank" rel="noopener">Git and GitHub</a></li>
+          <li data-for="dash stats" hidden><a href="https://marklearndata.com/courses/#dashboards" target="_blank" rel="noopener">Dashboards and metrics</a> <span data-note="stats" hidden>(there is no stats course; this is the closest)</span></li>
+          <li data-for="dbt" hidden><a href="https://marklearndata.com/courses/#dbt" target="_blank" rel="noopener">dbt</a> (private: ask Mark for access)</li>
+          <li data-for="model" hidden><a href="https://marklearndata.com/courses/#data-modeling" target="_blank" rel="noopener">Data modeling</a></li>
+          <li data-for="spark" hidden><a href="https://marklearndata.com/courses/#spark" target="_blank" rel="noopener">Spark</a> (private: ask Mark for access)</li>
+        </ul>
+      </div>
       <span id="quiz-suffix" hidden>on your quiz</span>
       <p class="quiz-actions">
         <a id="quiz-note" class="btn btn-big hand" data-sketch="box" href="./#note">use this as my stuck line</a>
@@ -338,6 +353,8 @@ vn.write.parquet("out/")</code></pre>
 <footer class="site-footer hand">
   <span>drawn by hand, like everything else here.</span>
   <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
     <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
     <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
     <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>

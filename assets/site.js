@@ -351,6 +351,14 @@
     openedForPrint = [];
   });
 
+  /* ---- clicks to the sister site ---- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="https://marklearndata.com"]');
+    if (!a) return;
+    gtag('event', 'course_click', { link_url: a.origin + a.pathname + a.hash });
+    clarity('event', 'course_click');
+  });
+
   /* ---- cookie choice ---- */
   // the <head> script already applied a stored choice; this asks once and lets the footer reopen it
   function initConsent() {

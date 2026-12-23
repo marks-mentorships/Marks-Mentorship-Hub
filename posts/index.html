@@ -31,6 +31,7 @@ window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push
   var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
   var a = choice === 'yes' ? 'granted' : 'denied';
   gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', 'linker', { domains: ['markmentorship.com', 'marklearndata.com'] }); // one visitor across both sites
   clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
   addEventListener('storage', function (e) { // the choice changed in another tab
     if (e.key !== 'consent') return;
@@ -58,6 +59,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
+<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+
 <header class="site-header">
   <a class="brand" href="../">
     <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
@@ -72,6 +75,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a class="nav-extra" href="../#courses">courses</a>
     <a href="../built/">what I built</a>
     <a href="./" aria-current="page">posts</a>
+    <a href="https://marklearndata.com/courses/">learn</a>
     <a href="../#how">how it works</a>
     <a href="../about/">about</a>
     <a class="nav-extra" href="../#faq">faq</a>
@@ -98,6 +102,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </picture>
     </figure>
     <h2 class="hand" data-reveal>see every post, by track</h2>
+    <p>Stuck on a word? Look it up in the <a href="https://marklearndata.com/glossary/" target="_blank" rel="noopener">glossary</a> on Learn Data.</p>
     <div class="drawing-row tracks">
       <figure class="track">
         <img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
@@ -186,7 +191,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <footer class="site-footer hand">
   <span>drawn by hand, like everything else here.</span>
   <nav aria-label="Links">
-    <a href="../">home</a>
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
     <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
     <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
     <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>

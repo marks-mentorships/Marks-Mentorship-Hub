@@ -25,6 +25,7 @@ window.clarity = window.clarity || function(){(clarity.q = clarity.q || []).push
   var choice; try { choice = localStorage.getItem('consent'); } catch (e) {}
   var a = choice === 'yes' ? 'granted' : 'denied';
   gtag('consent', 'default', { analytics_storage: a, ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', 'linker', { domains: ['markmentorship.com', 'marklearndata.com'] }); // one visitor across both sites
   clarity('consentv2', { analytics_Storage: a, ad_Storage: 'denied' });
   addEventListener('storage', function (e) { // the choice changed in another tab
     if (e.key !== 'consent') return;

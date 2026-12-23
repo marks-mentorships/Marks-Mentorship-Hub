@@ -2,6 +2,7 @@
 
 - **Mentee**: a student or early-career person Mark mentors 1:1 toward a data role.
 - **Track**: the role a mentee aims at — data analyst, analytics engineer, or data engineer.
+- **Ecosystem bar**: the thin line above the header that switches between Mark Mentorship (markmentorship.com) and Learn Data (marklearndata.com), with the current site highlighted.
 - **Playbook**: the public guides at github.com/marks-mentorships/Mentorships that mentees work through.
 - **Spotter**: the Slack bot that posts a daily reminder to commit and a weekly summary of each mentee's GitHub commits.
 - **Note**: the message sent with a LinkedIn connection request; it is the application to the mentorship.
