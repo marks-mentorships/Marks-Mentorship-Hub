@@ -29,6 +29,7 @@
 
   --section-pad: clamp(56px, 5vw, 64px);
 }
+@media (max-width: 640px) { :root { --section-pad: 40px; } } /* the same on every page */
 
 * { box-sizing: border-box; }
 /* several hidden elements also set display: grid, which would otherwise win over the attribute */
@@ -451,6 +452,7 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
   /* the button comes before the pitch, so it is on the first screen */
   .hero { display: flex; flex-direction: column; padding-top: 32px; }
   .hero-body { order: 1; margin: 22px auto 0; }
+  .hero > h1 + .hero-body { margin-top: 0; } /* no button between them: the space under the title is enough */
   .hero > .drawing { order: 2; }
   .hero:has(> .hero-proof) { display: block; } /* home: the page order is already the right one */
   .hero > .hero-cta { animation-delay: 140ms; }
@@ -609,9 +611,8 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .quotes .pull + footer { margin-bottom: 12px; color: var(--ink); }
 .quotes .pull ~ p:last-child { margin-bottom: 0; }
 
-/* home: on phones a card is a row, small picture left, and the sections sit closer, so "how it works" comes sooner */
+/* home: on phones a card is a row, small picture left, so "how it works" comes sooner */
 @media (max-width: 640px) {
-  #top:has(> .hero > .hero-proof) { --section-pad: 40px; }
   #quiz .drawing { max-width: 320px; }
   #more .cards { gap: 14px; margin-top: 16px; }
   #more .card > :not(svg) { z-index: auto; } /* grid items keep the sketch layer's z-index, which put the text above the card's link */
