@@ -643,7 +643,7 @@ a.card { display: block; text-decoration: none; color: inherit; }
 /* final cta */
 .cta-final { text-align: center; }
 .cta-final > p { margin-inline: auto; } /* p has a max-width, so without this the button sits left of centre */
-.cta-final > p, .hero h1, figcaption, .stats span, .lost .mark { text-wrap: balance; } /* no single word on the last line */
+.cta-final > p, .track-page .hero h1, figcaption, .stats span, .lost .mark { text-wrap: balance; } /* no single word on the last line */
 .cta-final .aside a { display: inline-block; } /* it wraps on phones: the tap area of .hit then covers both lines */
 .cta-final .btn { margin-top: 28px; }
 
