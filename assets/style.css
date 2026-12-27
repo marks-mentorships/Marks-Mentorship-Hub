@@ -701,9 +701,9 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
 /* desktop: keep brand · sections · CTA on one row (the longer "write your note" label needs a bit more room) */
 @media (min-width: 1161px) {
-  .site-header { flex-wrap: nowrap; gap: 12px; }
+  .site-header { flex-wrap: nowrap; gap: 20px; }
   .brand { flex-shrink: 0; }
-  .site-nav { flex-wrap: nowrap; gap: 0 10px; font-size: 17px; }
+  .site-nav { flex-wrap: nowrap; gap: 0 14px; font-size: 17px; }
   .site-nav a { white-space: nowrap; }
   .header-actions { flex-shrink: 0; }
 }
