@@ -39,6 +39,7 @@
   .worked .single-figure { grid-row: span 2; align-self: center; } /* beside the first two quotes */
 }
 .next-page { margin-top: var(--section-pad); }
+@media print { main summary { display: none; } } /* nothing to press on paper; the quotes it holds still print */
 </style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
