@@ -527,7 +527,6 @@ a.card { display: block; text-decoration: none; color: inherit; }
 #more .card > p a:hover { color: var(--violet); }
 #more .card > p a { padding-block: 4px; } /* tap area only, as in .rules a */
 .card .thumb { display: block; width: 100%; height: auto; margin-bottom: 12px; } /* small drawing on a home-page card */
-#projects .card .aside { margin: 0 0 6px; }
 #projects .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; } /* a picture from the mentee's own repo */
 
 /* topics */
