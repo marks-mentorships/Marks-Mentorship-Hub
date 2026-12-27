@@ -817,6 +817,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* one quote beside one project */
 .track-proof blockquote { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 20px 22px; font-size: 20px; }
 .track-proof blockquote p { margin: 0 0 12px; }
+@media (min-width: 901px) { .track-proof blockquote { font-size: 24px; line-height: 1.5; } } /* a pull quote, so it fills the height of the project card */
 .track-proof footer { color: var(--grey); font-size: 17px; }
 .track-proof .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
 .track-proof .card .aside { margin: 0 0 6px; }
