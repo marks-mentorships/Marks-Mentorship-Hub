@@ -767,7 +767,23 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .track-page .hero { text-align: left; }
 .track-page .hero h1, .track-page .hero-sub, .track-page .hero-body { text-align: left; margin-left: 0; }
 .track-page .hero:has(+ .section) { padding-bottom: 0; } /* the next section brings its own */
-.track-page .track-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: none; margin: 22px 0 0; }
+.track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn { background: linear-gradient(var(--hi), var(--hi)) center / calc(100% - 8px) calc(100% - 8px) no-repeat; } /* the one filled button of a screen; the fill stays inside the drawn box */
+/* for/<track>/: the pitch on the left, the drawing on the right; the last row takes the height the drawing has left over */
+@media (max-width: 640px) { .track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } } /* under the button, on its left edge */
+@media (min-width: 901px) {
+  .track-page .hero:has(> .drawing) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--sp-7); }
+  .track-page .hero > :not(.drawing) { grid-column: 1; }
+  .track-page .hero > .drawing { grid-column: 2; grid-row: 1 / -1; margin-top: 0; }
+}
+/* one quote beside one project */
+.track-proof blockquote { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 20px 22px; font-size: 20px; }
+.track-proof blockquote p { margin: 0 0 12px; }
+.track-proof footer { color: var(--grey); font-size: 17px; }
+.track-proof .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
+.track-proof .card .aside { margin: 0 0 6px; }
+.track-proof .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; }
+.track-proof + .more-link { display: flex; flex-wrap: wrap; gap: 0 26px; }
 .track-page .track-back { margin: 0 0 18px; font-size: 18px; }
 #note-builder { scroll-margin-top: 100px; }
 
@@ -803,7 +819,20 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .pick-prompt { font-size: 22px; margin: 24px 0 12px; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px; }
 .pick .btn[aria-pressed="true"] { border-color: var(--violet); background: #f5f3ff; }
-.q { border: 0; padding: 0; margin: 32px 0 0; min-width: 0; }
+.q-head, .q, .q-nav, .quiz-result { max-width: 760px; }
+.q-head { margin-top: 20px; scroll-margin-top: 88px; } /* just under the sticky header */
+.q-head p { display: flex; justify-content: space-between; align-items: center; max-width: none; margin: 0 0 4px; font-size: 20px; }
+.q-head .btn-quiet { margin-right: -8px; }
+.q-ticks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.q-ticks i { height: 8px; border-radius: 3px; background: var(--line); }
+.q-ticks .is-done { background: var(--ink); }
+.q-ticks .is-now { background: var(--violet); }
+.q-nav { display: flex; align-items: center; min-height: 56px; margin: 20px 0 0; scroll-margin-bottom: 24px; }
+.q-nav .btn-quiet { margin-left: -8px; }
+#quiz-next { margin-left: auto; }
+body:has(.consent:not([hidden])) .q-nav { scroll-margin-bottom: 170px; } /* above the cookie card */
+.q { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.q:focus, .quiz-result h2:focus { outline: none; } /* focused by quiz.js for screen readers; not controls */
 .q legend { font-size: 22px; padding: 0; margin-bottom: 12px; }
 .q pre { overflow-x: auto; max-width: 100%; margin: 0 0 12px; padding: 12px; background: #f5f3ff; border-left: 3px solid var(--violet); font-size: 14px; }
 .choice { display: block; width: 100%; min-height: 44px; margin: 0 0 8px; padding: 10px 14px; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; overflow-wrap: anywhere; }
@@ -811,10 +840,26 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .choice:disabled { cursor: default; }
 .choice.right { border-color: var(--violet); background: #f5f3ff; box-shadow: inset 4px 0 0 var(--violet); }
 .choice.wrong { color: var(--grey); text-decoration: line-through; border-style: dashed; border-color: var(--grey); }
-.why { margin: 4px 0 0; color: var(--grey); }
-.quiz-result { margin-top: 56px; }
+.why { margin: 4px 0 0; color: #555; }
+.why::before { font-family: var(--hand); font-size: 20px; color: var(--ink); }
+.q[data-done="right"] .why::before { content: "right. "; }
+.q[data-done="wrong"] .why::before { content: "not quite. "; }
+.quiz-result { margin-top: 32px; }
 .scores { list-style: none; padding: 0; margin: 0 0 16px; font-size: 22px; }
-.scores li { display: flex; justify-content: space-between; max-width: 320px; padding: 4px 0; border-bottom: 1px dashed var(--grey); }
+.scores li { display: flex; justify-content: space-between; max-width: 320px; padding: 4px 6px; border-bottom: 1px dashed var(--grey); }
+.scores .is-weakest { position: relative; isolation: isolate; }
+.scores .is-weakest::before { content: ""; position: absolute; inset: 2px 0; z-index: -1; background: var(--hi); transform-origin: left; }
 .take-courses ul { padding-left: 22px; margin: 0; }
-.take-courses li { padding: 2px 0; }
-.quiz-actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 24px; }
+.take-courses a { display: inline-flex; align-items: center; min-height: 44px; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 24px; }
+/* a step slides in from the side it comes from; the result rows follow each other, then the highlight wipes over the weakest */
+.q, .scores li { animation: fade-in var(--dur-base) var(--ease-out) backwards; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes q-next { from { opacity: 0; transform: translateX(16px); } }
+  @keyframes q-back { from { opacity: 0; transform: translateX(-16px); } }
+  @keyframes wipe-in { from { transform: scaleX(0); } }
+  .q { animation-name: q-next; }
+  .is-back .q { animation-name: q-back; }
+  .scores li { animation-name: rise-in; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+  .scores .is-weakest::before { animation: wipe-in 420ms var(--ease-in-out) 450ms backwards; }
+}
