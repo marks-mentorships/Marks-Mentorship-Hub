@@ -463,12 +463,13 @@ h3 { font-size: 24px; margin: 0 0 8px; }
 .drawing { display: block; margin: 24px auto 0; }
 picture.drawing img { display: block; margin: 0 auto; } /* phones get the -m cut of the drawing, with bigger labels */
 
-/* about: text left, the sketched portrait right; one column on phones */
+/* about: text left, the sketched portrait right; on phones the portrait comes first, as in the markup */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 40px; align-items: start; }
 .about-grid > .drawing { margin-top: 0; }
+@media (min-width: 641px) { .about-grid > div { grid-column: 1; grid-row: 1; } }
 @media (max-width: 640px) {
-  .about-grid { grid-template-columns: 1fr; gap: 8px; }
-  .about-grid > .drawing { max-width: 240px; }
+  .about-grid { grid-template-columns: 1fr; gap: 24px; }
+  .about-grid > .drawing { max-width: 200px; }
 }
 
 /* proof strip */
@@ -515,7 +516,6 @@ picture.drawing img { display: block; margin: 0 auto; } /* phones get the -m cut
 #for .card h3 { color: var(--violet); }
 a.card { display: block; text-decoration: none; color: inherit; }
 #more .card > p a:hover { color: var(--violet); }
-#projects .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
 .card .thumb { display: block; width: 100%; height: auto; margin-bottom: 12px; } /* small drawing on a home-page card */
 #projects .card .aside { margin: 0 0 6px; }
 #projects .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; } /* a picture from the mentee's own repo */
@@ -572,16 +572,6 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .quotes blockquote p { margin: 0 0 12px; }
 .quotes footer { color: var(--grey); font-size: 17px; }
 .rules-title, .single-figure + h2 { margin-top: 48px; }
-/* worked-with rows: a still row that scrolls sideways; site.js adds .is-looping to slide it */
-.marquee { overflow-x: auto; margin-top: 14px; }
-.marquee .track { display: flex; gap: 16px; width: max-content; padding: 4px 0; }
-.marquee blockquote { flex: 0 0 300px; margin: 0; padding: 14px 16px; }
-.marquee blockquote p { margin: 0 0 10px; font-size: 16px; }
-.marquee.is-looping { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
-.marquee.is-looping .track { animation: marquee 70s linear infinite; }
-.marquee.reverse.is-looping .track { animation-direction: reverse; }
-.marquee.is-looping:is(:hover, :focus-within) .track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-50% - 8px)); } } /* one copy plus one gap: seamless */
 
 /* about links */
 .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 26px; font-size: 22px; }
@@ -783,10 +773,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
 /* reduced motion: nothing moves, short fades stay */
 @media (prefers-reduced-motion: reduce) {
-  /* turned on mid-visit, after site.js started the loop: back to the still row */
-  .marquee.is-looping { overflow-x: auto; mask-image: none; }
-  .marquee.is-looping .track { animation: none; }
-  .marquee .track > [aria-hidden] { display: none; }
   html { scroll-behavior: auto; }
   .hero > h1, .hero > .hero-sub, .hero > .hero-body, .hero > .hero-cta, .hero > .drawing {
     animation-name: fade-in;
@@ -805,10 +791,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   .site-header { position: static; }
   .hero > * { animation: none !important; }
   .js-reveal .hero .swipe > svg.sketch { clip-path: none; }
-  /* worked-with rows: paper cannot scroll sideways, so wrap the cards and drop the loop's copies */
-  .marquee, .marquee.is-looping { overflow: visible; mask-image: none; }
-  .marquee .track, .marquee.is-looping .track { flex-wrap: wrap; width: auto; animation: none; }
-  .marquee .track > [aria-hidden] { display: none; }
 }
 .track ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 16px; line-height: 1.4; }
 .track li { margin: 6px 0; }

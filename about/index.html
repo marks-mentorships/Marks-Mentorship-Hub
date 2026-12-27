@@ -20,6 +20,12 @@
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
 <link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+.facts { display: grid; gap: 18px; max-width: 62ch; margin: 0 0 28px; }
+.facts dt { font-size: 22px; line-height: 1.3; }
+.facts dd { margin: 2px 0 0; }
+.next-page { margin-top: var(--section-pad); }
+</style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -86,25 +92,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="top">
   <section class="hero">
-    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <p class="track-back hand"><a class="hit" href="../">back to the home page</a></p>
     <h1 class="hand">about Mark</h1>
     <p class="hero-body">Where I work, who I teach, and the SQL practice behind the numbers.</p>
   </section>
 
   <section id="about" class="section">
     <div class="about-grid">
+      <img class="drawing" src="../assets/img/portrait.webp" alt="A sketched portrait in a frame, labelled mark" width="900" height="1050">
       <div>
-        <p data-reveal>Senior Analytics Engineer at Infinite Lambda — the youngest L6 there — and ex-Insurify and Lazard. I did three internships in two countries before my senior year, and I've been mentoring since 2020: a small academy that helped 20 Vietnamese students apply to US universities, the AE Academy for new hires at Insurify, and Ace Mentorships. I moderate Xóm Data, Vietnam's largest data learning community (110,000+ members), and write The Analytics Engineer's Handbook on Substack. I mentor because teaching is how I learn.</p>
+        <dl class="facts" data-reveal-group>
+          <div><dt class="hand">day job</dt><dd>Senior Analytics Engineer at Infinite Lambda, the youngest L6 there. Ex-Insurify and Lazard. I did three internships in two countries before my senior year.</dd></div>
+          <div><dt class="hand">mentoring since 2020</dt><dd>A small academy that helped 20 Vietnamese students apply to US universities, the AE Academy for new hires at Insurify, and Ace Mentorships.</dd></div>
+          <div><dt class="hand">community</dt><dd>I moderate Xóm Data, Vietnam's largest data learning community (110,000+ members), and write The Analytics Engineer's Handbook on Substack.</dd></div>
+          <div><dt class="hand">why I mentor</dt><dd>Because teaching is how I learn.</dd></div>
+        </dl>
         <ul class="links hand">
           <li data-sketch="underline"><a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a></li>
           <li data-sketch="underline"><a href="https://github.com/MarkPhamm" target="_blank" rel="noopener">github</a></li>
           <li data-sketch="underline"><a href="https://minhbpham.com" target="_blank" rel="noopener">portfolio</a></li>
           <li data-sketch="underline"><a href="https://www.facebook.com/groups/xomdata" target="_blank" rel="noopener">xóm data</a></li>
-        <li data-sketch="underline"><a href="https://leetcode.com/u/markphammm/" target="_blank" rel="noopener">leetcode</a></li>
-        <li data-sketch="underline"><a href="https://platform.stratascratch.com/user/SmartPersonality1862" target="_blank" rel="noopener">stratascratch</a></li>
+          <li data-sketch="underline"><a href="https://leetcode.com/u/markphammm/" target="_blank" rel="noopener">leetcode</a></li>
+          <li data-sketch="underline"><a href="https://platform.stratascratch.com/user/SmartPersonality1862" target="_blank" rel="noopener">stratascratch</a></li>
         </ul>
       </div>
-      <img class="drawing" src="../assets/img/portrait.webp" alt="A sketched portrait in a frame, labelled mark" width="900" height="1050" loading="lazy">
     </div>
   </section>
 
@@ -122,6 +133,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </a>
       <p class="hand sql-cap sql-more">plus HackerRank and other sites, not shown here.</p>
     </div>
+    <nav class="next-page hand" aria-label="More pages">
+      <a rel="prev" href="../posts/"><span>previous</span>posts</a>
+    </nav>
   </section>
 
   <!-- closing call: every page ends at the note -->
@@ -129,7 +143,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-reveal>the note is the application</h2>
     <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
     <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
-    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+    <p class="aside"><a class="hit" href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
   </section>
 
 </main>
