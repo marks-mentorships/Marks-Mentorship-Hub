@@ -18,9 +18,7 @@
 <link rel="canonical" href="https://markmentorship.com/work/">
 <!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -59,12 +57,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="../">
     <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -151,15 +150,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-reveal>who it's for</h2>
     <p data-reveal>Students and early-career people aiming at one of three tracks. You don't need experience: you need reps.</p>
     <div class="cards three" data-reveal-group>
-      <a class="card" data-sketch="box" href="../for/data-analyst/">
+      <a class="card lift" data-sketch="box" href="../for/data-analyst/">
         <h3 class="hand">data analyst</h3>
         <p>SQL, dashboards people actually use, and analysis that answers a business question nobody asked you to answer.</p>
       </a>
-      <a class="card" data-sketch="box" href="../for/analytics-engineer/">
+      <a class="card lift" data-sketch="box" href="../for/analytics-engineer/">
         <h3 class="hand">analytics engineer</h3>
         <p>dbt, warehouses, tested models, and pipelines that turn raw data into decisions.</p>
       </a>
-      <a class="card" data-sketch="box" href="../for/data-engineer/">
+      <a class="card lift" data-sketch="box" href="../for/data-engineer/">
         <h3 class="hand">data engineer</h3>
         <p>Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
       </a>
@@ -213,7 +212,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </figure>
     </div>
     <p id="courses" data-reveal>The 17 hands-on courses live on Learn Data, next to the comics and the cheat sheets.</p>
-    <p class="more-link hand"><a href="https://marklearndata.com/courses/" target="_blank" rel="noopener">see the courses on marklearndata.com</a></p>
+    <p class="more-link hand"><a href="https://marklearndata.com/courses/">see the courses on marklearndata.com</a></p>
   </section>
 
   <!-- closing call: every page ends at the note -->

@@ -18,9 +18,7 @@
 <link rel="canonical" href="https://markmentorship.com/built/">
 <!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -59,12 +57,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="../">
     <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -101,20 +100,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </figure>
     <h2 class="hand" data-reveal>try them</h2>
     <div class="cards four" data-reveal-group>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://qdbd.dev/demo/" target="_blank" rel="noopener">qdbd</a></h3>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://qdbd.dev/demo/" target="_blank" rel="noopener">qdbd</a></h3>
         <p>Turns QuickDBD, DBML or a dbt project into an ER diagram that stays readable at 200+ tables. 40 releases, 21 live demos.</p>
       </div>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://ctediff.dev/playground/" target="_blank" rel="noopener">CTE Diff</a></h3>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://ctediff.dev/playground/" target="_blank" rel="noopener">CTE Diff</a></h3>
         <p>A VS Code extension: preview any dbt CTE and compare it on both sides of a diff. Try it in the browser playground.</p>
       </div>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://github.com/MarkPhamm/dbt-Fundamental" target="_blank" rel="noopener">dbt-Fundamental</a></h3>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://github.com/MarkPhamm/dbt-Fundamental" target="_blank" rel="noopener">dbt-Fundamental</a></h3>
         <p>A dbt project on DuckDB or Snowflake. Same models, sources, and tests — only the target changes. 40 stars, 12 forks.</p>
       </div>
-      <div class="card" data-sketch="box">
-        <h3 class="hand"><a href="https://github.com/MarkPhamm/dbt_duckdb_cicd_template" target="_blank" rel="noopener">dbt CI/CD course</a></h3>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://github.com/MarkPhamm/dbt_duckdb_cicd_template" target="_blank" rel="noopener">dbt CI/CD course</a></h3>
         <p>Nine hands-on lessons, each with a checkpoint. Build dev, ci, and prod, then slim CI on a real pull request.</p>
       </div>
     </div>
