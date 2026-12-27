@@ -32,7 +32,7 @@
 @media (max-width: 640px) { .taught { margin-top: 0; } } /* the first quote fits on the first screen, above the cookie card */
 @media (max-width: 900px) { .taught { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 641px) { .worked { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 641px) and (max-width: 900px) { .worked .single-figure { grid-column: 1 / -1; order: -1; } } /* half the width is too small for its labels */
+@media (min-width: 641px) and (max-width: 900px) { .worked { grid-auto-flow: dense; } .worked .single-figure { grid-column: 1 / -1; } } /* half the width is too small for its labels; the second quote moves up beside the first */
 @media (min-width: 901px) {
   .taught { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; align-items: center; }
   .taught blockquote:nth-last-child(-n + 2) { align-self: stretch; }
