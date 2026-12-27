@@ -1,7 +1,7 @@
-import base64, sys
+import base64, subprocess, sys
 from playwright.sync_api import sync_playwright
 
-# usage: python3 make.py <name>  — renders <name>.js onto <name>.png
+# usage: python3 make.py <name>  — renders <name>.js onto <name>.png, and <name>.webp with the same pixels (needs cwebp: brew install webp)
 NAME = sys.argv[1]
 SIZES = {'hero': (2000, 760), 'how': (2000, 900), 'note': (2000, 1000), 'offer': (2000, 1000), 'og': (1200, 630), 'square': (1600, 1600),
          'hero-m': (1100, 720), 'offer-m': (1100, 1000), 'note-m': (1100, 960), 'how-m': (1100, 980), 'portrait': (900, 1050),
@@ -52,4 +52,6 @@ with sync_playwright() as p:
         sys.exit(1)
     pg.screenshot(path=OUT)
     b.close()
-print('saved', OUT)
+WEBP = NAME + '.webp'
+subprocess.run(['cwebp', '-quiet', '-lossless', '-z', '9', OUT, '-o', WEBP], check=True)
+print('saved', OUT, WEBP)

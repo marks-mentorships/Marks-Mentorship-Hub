@@ -45,10 +45,10 @@ Drawings are made with the `draw-like-me` style: rough.js + Architects Daughter,
 cd drawing
 npm i                                   # roughjs + font, first time only
 uv run --with playwright python3 make.py hero   # or: how, note, offer
-cp hero.png ../assets/img/
+cp hero.png ../assets/img/      # or hero.webp: check which one the page uses
 ```
 
-Each drawing is a small JS file (`drawing/hero.js`, `how.js`, `note.js`, `offer.js`) rendered by `make.py`. Each of those four has a phone cut (`hero-m.js` and so on, 1100px wide with bigger labels) that the page serves below 640px through `<picture>`; change both when you change one. `how-m`, `note-m` and `offer-m` also show from 901px up, where the drawing sits in a half column next to the text. `portrait.js` is the sketch in `about/`; `projects.js` (the skytrax pipeline) and `findings.js` (the dashboard KPIs, snapshot 2026-07-30 from the skytrax_reviews README) also have `-m` cuts. `sql-ss.js` and `sql-lc.js` are the StrataScratch and LeetCode scoreboards in `about/`, linked from the SQL stat. They share one layout and size, so change both together; each image on the page links to that profile. `where.js` (with a `where-m.js` phone cut) is the lost-in-question-marks sketch in the quiz section; its scorecard is an example, not real data. `explorer.js` is the sketch on Tien's project card, standing in for a screenshot until his live explorer loads data again. The other card pictures are hand-drawn from each mentee repo's real numbers (`drawing/proj-*.js`), rendered by `make.py` and saved as `assets/img/proj-*.webp`. The eight small pictures on the home-page cards are `drawing/card-*.js` (600x340), saved as `assets/img/card-*.webp` with `cwebp -q 90`; `card-sql.js` uses the real status counts from `learn_sql/data/bookings.csv`.
+Each drawing is a small JS file (`drawing/hero.js`, `how.js`, `note.js`, `offer.js`) rendered by `make.py`, which writes a PNG and a lossless WebP with the same pixels (`cwebp`, from `brew install webp`). New drawings go on the page as WebP. Each of those four has a phone cut (`hero-m.js` and so on, 1100px wide with bigger labels) that the page serves below 640px through `<picture>`; change both when you change one. `how-m`, `note-m` and `offer-m` also show from 901px up, where the drawing sits in a half column next to the text. `portrait.js` is the sketch in `about/`; `projects.js` (the skytrax pipeline) and `findings.js` (the dashboard KPIs, snapshot 2026-07-30 from the skytrax_reviews README) also have `-m` cuts. `sql-ss.js` and `sql-lc.js` are the StrataScratch and LeetCode scoreboards in `about/`, linked from the SQL stat. They share one layout and size, so change both together; each image on the page links to that profile. `where.js` (with a `where-m.js` phone cut) is the lost-in-question-marks sketch in the quiz section; its scorecard is an example, not real data. `explorer.js` is the sketch on Tien's project card, standing in for a screenshot until his live explorer loads data again. The other card pictures are hand-drawn from each mentee repo's real numbers (`drawing/proj-*.js`), rendered by `make.py` and saved as `assets/img/proj-*.webp`. The eight small pictures on the home-page cards are `drawing/card-*.js` (600x340), saved as `assets/img/card-*.webp` with `cwebp -q 90`; `card-sql.js` uses the real status counts from `learn_sql/data/bookings.csv`.
 
 ## Preview locally
 
@@ -64,7 +64,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 - `quiz.html`: the 10-minute check, linked from the note builder. Results deep-link to `/?aiming=&stuck=#note`.
 - `for/data-analyst/`, `for/analytics-engineer/`, `for/data-engineer/`: track SEO pages that feed the quiz and note builder.
-- `404.html`: GitHub Pages serves it for unknown paths.
+- `404.html`: GitHub Pages serves it for unknown paths, at any depth, so its links start with `/`.
 - `assets/img/og.png`: the social preview card (og:image, 1200x630).
 - `robots.txt`, `sitemap.xml`: SEO plumbing, nothing to maintain.
 
@@ -76,6 +76,6 @@ Google Tag Manager `GTM-KVM572XB` loads GA4 `G-QJ2R5R43M1`; Microsoft Clarity pr
 
 Push to `main`. GitHub Pages serves the repo root at https://markmentorship.com/ (`CNAME` sets the domain, `.nojekyll` disables Jekyll). The old https://markphamm.github.io/Marks-Mentorship-Hub/ address redirects there.
 
-The full URL is written out in every page (canonical, og and twitter tags; JSON-LD in `index.html`), `404.html` (`<base>`), `sitemap.xml` and `robots.txt`. Change all of them if the domain ever changes.
+The full URL is written out in every page (canonical, og and twitter tags; JSON-LD in `index.html`), `sitemap.xml` and `robots.txt`. Change all of them if the domain ever changes.
 
 `images/` holds the Substack drawing archive and is not referenced by the site; only copies in `assets/img/` ship.
