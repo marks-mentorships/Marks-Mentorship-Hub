@@ -416,8 +416,12 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
   padding: var(--section-pad) 16px;
 }
 .hero { text-align: center; padding-top: 56px; }
+/* home: the highlighted profile in the drawing is on the first screen, above the cookie card */
+.hero:has(> .hero-proof) { padding-top: 24px; }
+.hero:has(> .hero-proof) :is(h1, .hero-sub) { margin-bottom: 12px; }
 .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.2; margin: 0 0 18px; }
-.hero-sub { font-size: clamp(20px, 3vw, 26px); margin: 0 0 18px; }
+.hero-sub { font-size: clamp(20px, 3vw, 26px); margin: 0 0 18px; text-wrap: balance; }
+.hero-sub .ratio { font-family: var(--body); font-size: 0.9em; } /* the hand font draws "1:1" like three bars */
 .hero h1 .swipe { display: inline-block; padding: 0 10px; }
 .hero-body { margin: 0 auto 26px; }
 .hero-cta { margin-top: 0; margin-bottom: 0; }
@@ -425,6 +429,8 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 .quiz-pick { text-align: center; font-size: 24px; margin-bottom: 12px; }
 .quiz-tracks { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
 .hero .drawing { margin-top: 36px; }
+.hero:has(> .hero-proof) > .drawing { max-width: 900px; margin-top: 8px; }
+.hero > .drawing + .hero-body { margin-bottom: 0; }
 .hero p { margin-left: auto; margin-right: auto; }
 
 /* hero entrance: css only, so it starts at first paint instead of waiting for the deferred scripts */
@@ -437,25 +443,28 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 .hero > .hero-body { animation-delay: 140ms; }
 .hero > .hero-cta { animation-delay: 210ms; }
 .hero > .drawing { animation-delay: 280ms; }
+.hero:has(> .hero-proof) > .hero-cta { animation-delay: 140ms; }
+.hero:has(> .hero-proof) > .drawing { animation-delay: 210ms; }
+.hero:has(> .hero-proof) > .hero-body { animation-delay: 280ms; }
 
 @media (max-width: 640px) {
   /* the button comes before the pitch, so it is on the first screen */
   .hero { display: flex; flex-direction: column; padding-top: 32px; }
   .hero-body { order: 1; margin: 22px auto 0; }
   .hero > .drawing { order: 2; }
-  .hero-proof { order: 3; }
+  .hero:has(> .hero-proof) { display: block; } /* home: the page order is already the right one */
   .hero > .hero-cta { animation-delay: 140ms; }
   .hero > .hero-body { animation-delay: 210ms; }
 }
 
-/* hero highlight: held back until site.js has drawn it, then wiped in once (.is-wiped).
+/* highlights in the hero and in a .pull line: held back until site.js has drawn them, then each is wiped in once (.is-wiped).
    site.js sets .no-rough when the drawing library is missing, which brings the flat fallback back */
-.js-reveal:not(.no-rough) .hero .swipe:not(.sketched) { background: none; }
-.js-reveal .hero .swipe > svg.sketch {
+.js-reveal:not(.no-rough) :is(.hero .swipe, .pull [data-sketch="highlight"]):not(.sketched) { background: none; }
+.js-reveal :is(.hero .swipe, .pull [data-sketch="highlight"]) > svg.sketch {
   clip-path: inset(-8px 100% -8px -8px);
   transition: clip-path 420ms var(--ease-in-out) 150ms;
 }
-.js-reveal .hero .swipe.is-wiped > svg.sketch { clip-path: inset(-8px); }
+.js-reveal :is(.hero .swipe, .pull [data-sketch="highlight"]).is-wiped > svg.sketch { clip-path: inset(-8px); }
 
 h2 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 16px; }
 h3 { font-size: 24px; margin: 0 0 8px; }
@@ -516,6 +525,7 @@ picture.drawing img { display: block; margin: 0 auto; } /* phones get the -m cut
 #for .card h3 { color: var(--violet); }
 a.card { display: block; text-decoration: none; color: inherit; }
 #more .card > p a:hover { color: var(--violet); }
+#more .card > p a { padding-block: 4px; } /* tap area only, as in .rules a */
 .card .thumb { display: block; width: 100%; height: auto; margin-bottom: 12px; } /* small drawing on a home-page card */
 #projects .card .aside { margin: 0 0 6px; }
 #projects .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; } /* a picture from the mentee's own repo */
@@ -580,7 +590,7 @@ a.card { display: block; text-decoration: none; color: inherit; }
 
 /* faq */
 .faq { max-width: 640px; margin-top: 8px; }
-@media (min-width: 901px) { .faq { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; } }
+@media (min-width: 901px) { .faq { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; align-items: start; } } /* two separate columns: an open answer leaves no hole beside it */
 .faq details { border-bottom: 2px solid rgba(17, 17, 17, 0.12); }
 .faq summary { justify-content: space-between; font-size: 22px; padding: 8px 0; }
 .faq details > p { margin: 0 0 18px; }
@@ -594,6 +604,22 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .more-link { font-size: 20px; margin: 24px 0 0; }
 .more-link a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 4px; }
 .more-link a:hover, .sql-cap a:hover { color: var(--violet); }
+
+/* home: a quote opens with its phrase, then who said it, then all of it */
+.quotes .pull { margin: 0 0 8px; font-size: 24px; line-height: 1.35; }
+.quotes .pull + footer { margin-bottom: 12px; color: var(--ink); }
+.quotes .pull ~ p:last-child { margin-bottom: 0; }
+
+/* home: on phones a card is a row, small picture left, and the sections sit closer, so "how it works" comes sooner */
+@media (max-width: 640px) {
+  #top:has(> .hero > .hero-proof) { --section-pad: 40px; }
+  #quiz .drawing { max-width: 320px; }
+  #more .cards { gap: 14px; margin-top: 16px; }
+  #more .card { display: grid; grid-template: auto 1fr / 110px minmax(0, 1fr); column-gap: 14px; padding: 14px; }
+  #more .thumb { grid-row: 1 / 3; margin: 4px 0 0; }
+  #more .card h3 { margin-bottom: 4px; font-size: 20px; line-height: 1.25; }
+  #more .card > p { font-size: 15px; line-height: 1.5; }
+}
 
 /* text beside its drawing; stacked below 901px */
 @media (min-width: 901px) {
@@ -614,12 +640,24 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .cta-final > p { margin-inline: auto; } /* p has a max-width, so without this the button sits left of centre */
 .cta-final .btn { margin-top: 28px; }
 
+/* home: the form is first in the page. wide screens: example | form, then what happens in LinkedIn | its button. narrow: form, button, LinkedIn, example */
+.note-write > p { margin: 12px -8px 0; text-align: left; } /* -8px: the quiet button's own padding, so its text lines up with the form */
+.cta-final .note-send { max-width: none; margin: 8px 0 0; }
+@media (max-width: 900px) { .note-write { max-width: 560px; margin-inline: auto; } }
+@media (min-width: 901px) {
+  .note-split { grid-template-areas: "example write" "paste send"; }
+  .note-write { grid-area: write; }
+  .note-example { grid-area: example; }
+  .note-split > .note-send { grid-area: send; margin: 0; }
+  #note-paste { grid-area: paste; }
+}
+
 /* note builder: site.js unhides it and assembles the note */
 .note-builder { max-width: 560px; margin: 32px auto 0; text-align: left; display: grid; gap: 14px; }
 .note-builder p { margin: 0; }
 .note-title { font-size: 24px; }
 .note-builder label { display: grid; gap: 2px; font-size: 18px; }
-.note-builder input { font: 17px var(--body); color: var(--ink); padding: 8px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; transition: border-color var(--dur-fast) var(--ease-out); }
+.note-builder input { min-height: 44px; font: 17px var(--body); color: var(--ink); padding: 8px 2px; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; background: none; transition: border-color var(--dur-fast) var(--ease-out); }
 .note-builder input:focus { border-bottom-color: var(--violet); }
 .note-out { white-space: pre-line; min-height: 7.4em; padding: 12px 14px; background: rgba(124, 58, 237, 0.1); overflow-wrap: anywhere; }
 .note-out:empty::before { content: attr(data-placeholder); color: var(--grey); } /* the example, until they type */
@@ -795,7 +833,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
     animation-duration: 150ms;
     animation-delay: 0s;
   }
-  .js-reveal .hero .swipe > svg.sketch { clip-path: none; transition: none; }
+  .js-reveal :is(.hero .swipe, .pull [data-sketch="highlight"]) > svg.sketch { clip-path: none; transition: none; }
   .btn:hover, .btn:active, a:hover > .drawing { transform: none; }
   .site-nav { transition: none; }
   #note-copied { animation-name: fade-in; animation-duration: 150ms; }
@@ -806,7 +844,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 @media print {
   .site-header { position: static; }
   .hero > * { animation: none !important; }
-  .js-reveal .hero .swipe > svg.sketch { clip-path: none; }
+  .js-reveal :is(.hero .swipe, .pull [data-sketch="highlight"]) > svg.sketch { clip-path: none; }
 }
 .track ul { list-style: none; padding: 0; margin: 10px 0 0; font-size: 16px; line-height: 1.4; }
 .track li { margin: 6px 0; }

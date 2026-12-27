@@ -57,13 +57,22 @@
     if (e.target.open && e.target.querySelector('[data-sketch]')) drawSketches();
   }, true);
 
-  // the hero highlight wipes in once. style.css keeps its svg clipped until .is-wiped is set, and
-  // only transitions an svg that was already on the page, so later redraws show it without replaying
-  function wipeHighlight() {
-    var swipe = document.querySelector('.hero .swipe');
-    if (!swipe || swipe.classList.contains('is-wiped')) return;
-    void swipe.offsetWidth; // commit the clipped state first, or there is nothing to transition from
-    swipe.classList.add('is-wiped');
+  // the hero highlight, and each .pull highlight as it scrolls in, wipes in once. style.css keeps the svg clipped
+  // until .is-wiped is set, and only transitions an svg that was already on the page, so later redraws show it without replaying
+  var wiping = false;
+  function wipeHighlights() {
+    if (wiping || !root.classList.contains('js-reveal')) return; // without .js-reveal nothing is clipped
+    wiping = true;
+    // it runs from far above the page, as in initReveal: a jump past a highlight does not leave it blank
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        void entry.target.offsetWidth; // commit the clipped state first, or there is nothing to transition from
+        entry.target.classList.add('is-wiped');
+      });
+    }, { rootMargin: '99999px 0px -15% 0px' });
+    document.querySelectorAll('.hero .swipe, .pull [data-sketch="highlight"]').forEach(function (el) { io.observe(el); });
   }
 
   /* ---- mentee wall ---- */
@@ -133,12 +142,15 @@
     scroller.appendChild(svg);
     fig.hidden = false;
     scroller.scrollLeft = scroller.scrollWidth; // narrow screens open on the most recent weeks
+    arriveAtNote(); // the graph pushed the note section down
   }
 
   /* ---- note builder ---- */
-  // one line per field, in the order of the drawing above it
+  // one line per field, in the order of the drawing beside it
   var NOTE_LINES = ['who', 'aiming', 'built', 'stuck'];
   var NOTE_FREE_LIMIT = 200; // LinkedIn: 200 characters on a free account, 300 on Premium
+
+  var arriveAtNote = function () {}; // initNoteBuilder sets it when the address ends in #note
 
   function initNoteBuilder() {
     var form = document.getElementById('note-builder');
@@ -175,6 +187,9 @@
       copied.hidden = true;
       void copied.offsetWidth; // a second click replays the pop
       copied.hidden = false;
+      // the next step is in LinkedIn: show what to press there
+      var paste = document.getElementById('note-paste');
+      if (paste) paste.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
     }
     // no clipboard access (plain http, or the browser said no): select the note so it can be copied by hand
     function recordCopy() {
@@ -225,22 +240,18 @@
     var search = params.toString();
     history.replaceState(null, '', location.pathname + (search ? '?' + search : '') + location.hash);
     build();
-    if (filled) {
-      // land on the form itself (the sketch above it pushed the fields below the fold) and leave the stuck line ready to edit
-      var stuck = form.elements.stuck;
-      var goToForm = function () {
-        form.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-        if (stuck) stuck.focus({ preventScroll: true });
+    if (location.hash === '#note') {
+      var busy = false; // the reader is already scrolling, clicking or typing: leave them there
+      ['wheel', 'pointerdown', 'keydown'].forEach(function (type) {
+        window.addEventListener(type, function () { busy = true; }, { once: true, passive: true });
+      });
+      arriveAtNote = function () {
+        if (busy) return;
+        document.getElementById('note').scrollIntoView({ behavior: 'instant', block: 'start' });
+        if (filled) form.elements.stuck.focus({ preventScroll: true }); // from the quiz or a track page: the stuck line is next to edit
       };
-      if (location.hash === '#note') {
-        // the browser repeats its own hash jump until the page has loaded, so go to the form after that
-        if (document.readyState === 'complete') goToForm();
-        else window.addEventListener('load', function () {
-          setTimeout(function () {
-            if (!form.contains(document.activeElement)) goToForm(); // already typing on a slow connection: leave them there
-          }, 0);
-        });
-      }
+      // the browser repeats its own hash jump until the page has loaded, so go there after that
+      window.addEventListener('load', function () { setTimeout(arriveAtNote, 0); });
     }
   }
 
@@ -395,9 +406,9 @@
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
       drawSketches();
-      wipeHighlight(); // sizes are final now, so the wipe will not be cut off by another redraw
+      wipeHighlights(); // sizes are final now, so the wipe will not be cut off by another redraw
     });
   }
   drawSketches();
-  setTimeout(wipeHighlight, 1500); // fonts that never settle must not leave the highlight hidden
+  setTimeout(wipeHighlights, 1500); // fonts that never settle must not leave a highlight hidden
 })();
