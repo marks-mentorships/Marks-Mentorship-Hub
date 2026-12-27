@@ -29,6 +29,7 @@
 
   --section-pad: clamp(56px, 5vw, 64px);
 }
+@media (max-width: 640px) { :root { --section-pad: 40px; } } /* the same on every page */
 
 * { box-sizing: border-box; }
 /* several hidden elements also set display: grid, which would otherwise win over the attribute */
@@ -421,7 +422,8 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 .hero:has(> .hero-proof) :is(h1, .hero-sub) { margin-bottom: 12px; }
 .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.2; margin: 0 0 18px; }
 .hero-sub { font-size: clamp(20px, 3vw, 26px); margin: 0 0 18px; text-wrap: balance; }
-.hero-sub .ratio { font-family: var(--body); font-size: 0.9em; } /* the hand font draws "1:1" like three bars */
+.ratio { font-family: var(--body); font-size: 0.9em; } /* the hand font draws "1:1" like three bars */
+.hero h1 .ratio { font-weight: 500; } /* the hand font has no real bold, so 700 beside it looks too heavy */
 .hero h1 .swipe { display: inline-block; padding: 0 10px; }
 .hero-body { margin: 0 auto 26px; }
 .hero-cta { margin-top: 0; margin-bottom: 0; }
@@ -451,6 +453,7 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
   /* the button comes before the pitch, so it is on the first screen */
   .hero { display: flex; flex-direction: column; padding-top: 32px; }
   .hero-body { order: 1; margin: 22px auto 0; }
+  .hero > h1 + .hero-body { margin-top: 0; } /* no button between them: the space under the title is enough */
   .hero > .drawing { order: 2; }
   .hero:has(> .hero-proof) { display: block; } /* home: the page order is already the right one */
   .hero > .hero-cta { animation-delay: 140ms; }
@@ -527,7 +530,6 @@ a.card { display: block; text-decoration: none; color: inherit; }
 #more .card > p a:hover { color: var(--violet); }
 #more .card > p a { padding-block: 4px; } /* tap area only, as in .rules a */
 .card .thumb { display: block; width: 100%; height: auto; margin-bottom: 12px; } /* small drawing on a home-page card */
-#projects .card .aside { margin: 0 0 6px; }
 #projects .card .shot { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; border: 2px solid var(--ink); border-radius: 2px; } /* a picture from the mentee's own repo */
 
 /* topics */
@@ -610,15 +612,15 @@ a.card { display: block; text-decoration: none; color: inherit; }
 .quotes .pull + footer { margin-bottom: 12px; color: var(--ink); }
 .quotes .pull ~ p:last-child { margin-bottom: 0; }
 
-/* home: on phones a card is a row, small picture left, and the sections sit closer, so "how it works" comes sooner */
+/* home: on phones a card is a row, small picture left, so "how it works" comes sooner */
 @media (max-width: 640px) {
-  #top:has(> .hero > .hero-proof) { --section-pad: 40px; }
   #quiz .drawing { max-width: 320px; }
   #more .cards { gap: 14px; margin-top: 16px; }
+  #more .card > :not(svg) { z-index: auto; } /* grid items keep the sketch layer's z-index, which put the text above the card's link */
   #more .card { display: grid; grid-template: auto 1fr / 110px minmax(0, 1fr); column-gap: 14px; padding: 14px; }
   #more .thumb { grid-row: 1 / 3; margin: 4px 0 0; }
   #more .card h3 { margin-bottom: 4px; font-size: 20px; line-height: 1.25; }
-  #more .card > p { font-size: 15px; line-height: 1.5; }
+  #more .card > p { font-size: 15px; line-height: 1.6; } /* 24px: the links in it wrap, so a line is a tap target */
 }
 
 /* text beside its drawing; stacked below 901px */
@@ -630,6 +632,10 @@ a.card { display: block; text-decoration: none; color: inherit; }
   .split .quiz-tracks { justify-content: flex-start; gap: 12px; }
   .split .quiz-tracks .btn { font-size: 19px; padding: 12px 16px; } /* the three tracks fit one row */
 }
+@media (min-width: 641px) and (max-width: 900px) { /* one row here too */
+  .quiz-tracks { gap: 12px; }
+  .quiz-tracks .btn { font-size: 19px; padding: 12px 16px; }
+}
 @media (min-width: 901px) and (max-width: 1160px) {
   .split .quiz-tracks { gap: 8px; }
   .split .quiz-tracks .btn { font-size: 16px; padding: 12px 8px; }
@@ -638,6 +644,8 @@ a.card { display: block; text-decoration: none; color: inherit; }
 /* final cta */
 .cta-final { text-align: center; }
 .cta-final > p { margin-inline: auto; } /* p has a max-width, so without this the button sits left of centre */
+.cta-final > p, .track-page .hero h1, figcaption, .stats span, .lost .mark { text-wrap: balance; } /* no single word on the last line */
+.cta-final .aside a { display: inline-block; } /* it wraps on phones: the tap area of .hit then covers both lines */
 .cta-final .btn { margin-top: 28px; }
 
 /* home: the form is first in the page. wide screens: example | form, then what happens in LinkedIn | its button. narrow: form, button, LinkedIn, example */
@@ -651,6 +659,9 @@ a.card { display: block; text-decoration: none; color: inherit; }
   .note-split > .note-send { grid-area: send; margin: 0; }
   #note-paste { grid-area: paste; }
 }
+
+/* "copy the note" scrolls to this drawing: stop above the cookie card */
+body:has(.consent:not([hidden])) #note-paste { scroll-margin-bottom: 170px; }
 
 /* note builder: site.js unhides it and assembles the note */
 .note-builder { max-width: 560px; margin: 32px auto 0; text-align: left; display: grid; gap: 14px; }
@@ -694,9 +705,9 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 
 /* desktop: keep brand · sections · CTA on one row (the longer "write your note" label needs a bit more room) */
 @media (min-width: 1161px) {
-  .site-header { flex-wrap: nowrap; gap: 12px; }
+  .site-header { flex-wrap: nowrap; gap: 20px; }
   .brand { flex-shrink: 0; }
-  .site-nav { flex-wrap: nowrap; gap: 0 10px; font-size: 17px; }
+  .site-nav { flex-wrap: nowrap; gap: 0 14px; font-size: 17px; }
   .site-nav a { white-space: nowrap; }
   .header-actions { flex-shrink: 0; }
 }
@@ -805,10 +816,10 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .track-page .hero { text-align: left; }
 .track-page .hero h1, .track-page .hero-sub, .track-page .hero-body { text-align: left; margin-left: 0; }
 .track-page .hero:has(+ .section) { padding-bottom: 0; } /* the next section brings its own */
-.track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: none; margin: 22px 0 0; }
+.track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: none; margin: 22px 0 0; }
 .track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn { background: linear-gradient(var(--hi), var(--hi)) center / calc(100% - 8px) calc(100% - 8px) no-repeat; } /* the one filled button of a screen; the fill stays inside the drawn box */
 /* for/<track>/: the pitch on the left, the drawing on the right; the last row takes the height the drawing has left over */
-@media (max-width: 640px) { .track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } } /* under the button, on its left edge */
+.track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } /* when it wraps under the button, on its left edge */
 @media (min-width: 901px) {
   .track-page .hero:has(> .drawing) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--sp-7); }
   .track-page .hero > :not(.drawing) { grid-column: 1; }
@@ -817,6 +828,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* one quote beside one project */
 .track-proof blockquote { display: flex; flex-direction: column; justify-content: center; margin: 0; padding: 20px 22px; font-size: 20px; }
 .track-proof blockquote p { margin: 0 0 12px; }
+@media (min-width: 901px) { .track-proof blockquote { font-size: clamp(24px, 2.6vw, 28px); line-height: 1.5; } } /* a pull quote, so it fills the height of the project card */
 .track-proof footer { color: var(--grey); font-size: 17px; }
 .track-proof .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
 .track-proof .card .aside { margin: 0 0 6px; }
@@ -843,6 +855,9 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* print: everything on the page, nothing mid-animation */
 @media print {
   .site-header { position: static; }
+  .site-nav, .nav-toggle, .header-actions, .btn, .btn-quiet, .quiz-pick, .pick-prompt, .note-actions, .track-back, #consent-open { display: none !important; } /* nothing to press on paper */
+  .card, blockquote, figure, .stats > *, .steps > * { break-inside: avoid; } /* no box is cut by the end of a sheet */
+  h1, h2, h3 { break-after: avoid; }
   .hero > * { animation: none !important; }
   .js-reveal :is(.hero .swipe, .pull [data-sketch="highlight"]) > svg.sketch { clip-path: none; }
 }
@@ -853,9 +868,10 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .tracks { align-items: start; }
 
 /* quiz page (quiz.html) */
-.quiz h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 12px; }
+.quiz h1 { font-size: clamp(34px, 6vw, 56px); margin: 0 0 12px; }
 .pick-prompt { font-size: 22px; margin: 24px 0 12px; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 540px) { .pick, .quiz-tracks { display: grid; width: max-content; } .quiz-tracks { margin-inline: auto; } :is(.pick, .quiz-tracks) .btn { text-align: center; } } /* three equal buttons, not two and one */
 .pick .btn[aria-pressed="true"] { border-color: var(--violet); background: #f5f3ff; }
 .q-head, .q, .q-nav, .quiz-result { max-width: 760px; }
 .q-head { margin-top: 20px; scroll-margin-top: 88px; } /* just under the sticky header */
@@ -888,8 +904,8 @@ body:has(.consent:not([hidden])) .q-nav { scroll-margin-bottom: 170px; } /* abov
 .scores .is-weakest { position: relative; isolation: isolate; }
 .scores .is-weakest::before { content: ""; position: absolute; inset: 2px 0; z-index: -1; background: var(--hi); transform-origin: left; }
 .take-courses ul { padding-left: 22px; margin: 0; }
-.take-courses a { display: inline-flex; align-items: center; min-height: 44px; }
-.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 24px; }
+.take-courses a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 24px; }
 /* a step slides in from the side it comes from; the result rows follow each other, then the highlight wipes over the weakest */
 .q, .scores li { animation: fade-in var(--dur-base) var(--ease-out) backwards; }
 @media (prefers-reduced-motion: no-preference) {

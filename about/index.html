@@ -24,6 +24,12 @@
 .facts { display: grid; gap: 18px; max-width: 62ch; margin: 0 0 28px; }
 .facts dt { font-size: 22px; line-height: 1.3; }
 .facts dd { margin: 2px 0 0; }
+@media (min-width: 641px) and (max-width: 900px) { /* the text runs around the portrait, so no empty column is left under it */
+  .about-grid { display: block; }
+  .about-grid > .drawing { float: right; width: 260px; margin: 0 0 16px 32px; }
+  .facts { display: block; max-width: none; }
+  .facts > div + div { margin-top: 18px; }
+}
 .next-page { margin-top: var(--section-pad); }
 </style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->

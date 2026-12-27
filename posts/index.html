@@ -36,6 +36,7 @@
   .cards.three { margin-top: 12px; }
   .cards .card h3 { font-size: 21px; text-wrap: balance; }
   nav.chips { margin-top: 32px; }
+  @media (min-width: 641px) { nav.chips { flex-wrap: wrap; } }
   .tracks { gap: 40px 24px; margin-top: 20px; }
   .track { min-width: 0; scroll-margin-top: 100px; }
   .track > summary h2 { font-size: 24px; }
@@ -46,8 +47,8 @@
   @media (min-width: 641px) {
     .track .thumb { display: none; }
   }
+  @media (min-width: 641px) and (max-width: 900px) { .handbook h2 { margin-top: 28px; } } /* it stands under the drawing here */
   @media (max-width: 640px) {
-    :root { --section-pad: 32px; }
     .handbook { text-align: center; }
     .handbook .single-figure { margin-top: 0; }
     .handbook .drawing { max-width: 210px; }
@@ -60,7 +61,7 @@
     .track { border-bottom: 2px solid var(--line); }
     .track > summary { min-height: 60px; }
     .track > summary h2 { flex: 1; }
-    .track .thumb { flex: none; width: 72px; height: auto; }
+    .track .thumb { order: -1; flex: none; width: 72px; height: auto; } /* after the heading in the page, so a screen reader says the name first */
     .track .cover { display: none; } /* the small one in the row above stands in for it */
     .track ul { margin: 0 0 12px; }
     .track li:last-child { border-bottom: 0; }
@@ -179,7 +180,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </nav>
     <div class="drawing-row tracks">
       <details class="track fold" id="sql" open>
-        <summary><img class="thumb" src="../assets/img/confused-sql.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">sql and leetcode</h2></summary>
+        <summary><h2 class="hand">sql and leetcode</h2><img class="thumb" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy"></summary>
         <a class="cover" href="https://aehandbook.substack.com/p/sql-101-the-roadmap" title="read: SQL 101: the roadmap" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">SQL 101: the roadmap</a></li>
@@ -192,7 +193,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </ul>
       </details>
       <details class="track fold" id="dbt" open>
-        <summary><img class="thumb" src="../assets/img/teach-dbt-202.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">dbt, 100 to 303</h2></summary>
+        <summary><h2 class="hand">dbt, 100 to 303</h2><img class="thumb" src="../assets/img/teach-dbt-202.webp" alt="A table model rebuilds all rows every single run; an incremental model adds only new rows where updated_at is past the max" width="1200" height="857" loading="lazy"></summary>
         <a class="cover" href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" title="read: dbt 100: the foundations" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/teach-dbt-202.webp" alt="A table model rebuilds all rows every single run; an incremental model adds only new rows where updated_at is past the max" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">dbt 100: the foundations</a></li>
@@ -206,7 +207,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </ul>
       </details>
       <details class="track fold" id="spark" open>
-        <summary><img class="thumb" src="../assets/img/teach-spark.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">spark</h2></summary>
+        <summary><h2 class="hand">spark</h2><img class="thumb" src="../assets/img/teach-spark.webp" alt="Spark execution hierarchy: application, job, stage, task; four 128MB partitions feed executor cores — 1 partition = 1 task" width="1200" height="857" loading="lazy"></summary>
         <a class="cover" href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" title="read: TL;DR 1: the basics" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/teach-spark.webp" alt="Spark execution hierarchy: application, job, stage, task; four 128MB partitions feed executor cores — 1 partition = 1 task" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener">TL;DR 1: the basics</a></li>
@@ -219,7 +220,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </ul>
       </details>
       <details class="track fold" id="pipelines" open>
-        <summary><img class="thumb" src="../assets/img/teach-pipeline.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">pipelines</h2></summary>
+        <summary><h2 class="hand">pipelines</h2><img class="thumb" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy"></summary>
         <a class="cover" href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" title="read: zero-infra pipeline 1" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">zero-infra pipeline 1: WAL, Snowflake, Fivetran CDC</a></li>
@@ -228,7 +229,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </ul>
       </details>
       <details class="track fold" id="tools" open>
-        <summary><img class="thumb" src="../assets/img/work-mac.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">tools and workflow</h2></summary>
+        <summary><h2 class="hand">tools and workflow</h2><img class="thumb" src="../assets/img/work-mac.webp" alt="Four laptops set up by hand, all different — versus one repo and four scripts, about 20 minutes" width="1200" height="857" loading="lazy"></summary>
         <a class="cover" href="https://aehandbook.substack.com/p/i-got-a-new-mac-and-refused-to-set" title="read: a Mac that sets itself up" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/work-mac.webp" alt="Four laptops set up by hand, all different — versus one repo and four scripts, about 20 minutes" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">pip, Poetry and uv</a></li>
@@ -239,7 +240,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </ul>
       </details>
       <details class="track fold" id="career" open>
-        <summary><img class="thumb" src="../assets/img/work-resume.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">projects and career</h2></summary>
+        <summary><h2 class="hand">projects and career</h2><img class="thumb" src="../assets/img/work-resume.webp" alt="Resume files named final, final v2, final real, versus a clean git history" width="1200" height="857" loading="lazy"></summary>
         <a class="cover" href="https://aehandbook.substack.com/p/people-version-control-everything" title="read: version control your resume" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/work-resume.webp" alt="Resume files named final, final v2, final real, versus a clean git history" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project" target="_blank" rel="noopener">a technical data project, part 1</a></li>
@@ -289,7 +290,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-reveal>the note is the application</h2>
     <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
     <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
-    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+    <p class="aside"><a class="hit" href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
   </section>
 
 </main>
