@@ -1,3 +1,17 @@
+/* the hand font, served from here: no request to Google */
+@font-face {
+  font-family: 'Architects Daughter';
+  font-display: swap;
+  src: url(fonts/architects-daughter-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Architects Daughter';
+  font-display: swap;
+  src: url(fonts/architects-daughter-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
   --ink: #111;
   --violet: #7c3aed;
@@ -7,15 +21,11 @@
   --hand: 'Architects Daughter', cursive;
   --body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  /* motion: every transition and animation on the site uses these */
+  /* motion: every transition and animation on the site uses these, and the ones in the base block below */
   --dur-instant: 100ms; /* press */
   --dur-fast: 150ms;    /* hover, colour */
   --dur-base: 220ms;    /* disclosure, lift */
-  --dur-reveal: 480ms;  /* one-off hero and scroll reveals */
-  --stagger: 50ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);    /* entering */
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving on screen */
-  --reveal-distance: 16px;
 
   --section-pad: clamp(56px, 5vw, 64px);
 }
@@ -71,11 +81,275 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   outline-offset: 2px;
 }
 
-/* shared with marklearndata.com (site.css there): the ecosystem bar above the header. it scrolls away; only the header sticks */
-.eco-bar { display: flex; justify-content: center; gap: 12px; padding: 0 16px; font-size: 15px; line-height: 26px; border-bottom: 1px solid rgba(17, 17, 17, 0.12); }
-.eco-bar a { padding: 0 8px; text-decoration: none; }
+/* base:start */
+/* Shared by markmentorship.com (assets/style.css) and marklearndata.com (site.css): keep this block byte-identical in both.
+   It sits before the page rules, so a later rule of the same weight overrides it.
+   Movement is written inside prefers-reduced-motion: no-preference, so there is nothing to undo for the readers who turn it off. */
+:root {
+  --hi: rgba(124, 58, 237, 0.28);  /* the highlighter */
+  --tint: #f5f3ff;
+  --line: rgba(17, 17, 17, 0.12);
+  --soft: 6px 14px 8px 12px;       /* a hand-drawn corner */
+  --lift: translateY(-3px) rotate(-0.4deg);
+
+  --dur-reveal: 480ms;
+  --dur-slow: 320ms;
+  --stagger: 50ms;
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);     /* leaving */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving on screen */
+  --reveal-distance: 16px;
+
+  --fs-small: 15px;
+  --fs-body: 17px;
+  --fs-ui: 18px;
+  --fs-lead: 22px;
+  --fs-h3: 24px;
+  --fs-h2: clamp(28px, 4vw, 40px);
+  --fs-h1: clamp(34px, 6vw, 56px);
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --z-header: 10;
+  --z-drawer: 11;
+  --z-consent: 20;
+  --z-skip: 30;
+}
+
+@keyframes base-fade { from { opacity: 0; } }
+@keyframes base-rise { from { opacity: 0; transform: translateY(4px); } }
+
+/* .hit: on a short text link. An invisible overlay makes it at least 44px to tap, and nothing on the page moves */
+.hit { position: relative; }
+.hit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* .stretched: on the one main link of a .card, .lift or li. The whole box becomes the link; other links and buttons in it stay on top */
+:is(.card, .lift, li):has(a.stretched) { position: relative; }
+[data-sketch]:has(a.stretched) > :not(svg) { position: static; } /* the sketch layer positions these, and the overlay must measure from the box */
+.stretched::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.stretched:focus-visible { outline: none; }
+.stretched:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 2px; }
+:is(.card, .lift, li):has(a.stretched) :is(a, button):not(.stretched) { position: relative; z-index: 3; }
+
+/* .btn-quiet: the second action, beside or under a .btn */
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-ui);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.btn-quiet:hover { color: var(--violet); }
+
+/* .chips: one row of short links or buttons that scrolls sideways. On a list, a nav or a div */
+.chips {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: 100%;
+  margin: 0 -5px;
+  padding: 5px; /* room for the focus ring, which the scroll box would cut */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.chips > * { flex: none; }
+.chips > li { margin: 0; }
+.chips :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 2px solid var(--line);
+  border-radius: var(--soft);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips :is(a, button):hover { border-color: var(--violet); }
+.chips :is([aria-current], [aria-pressed="true"], [aria-selected="true"]) { border-color: var(--ink); background: var(--hi); }
+
+/* .next-page: <nav class="next-page hand"> with a[rel=prev] and a[rel=next], each <span>label</span> then the page name */
+.next-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 2px solid var(--line);
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+}
+.next-page a { min-height: 44px; text-decoration: none; }
+.next-page a:hover { color: var(--violet); }
+.next-page a[rel="next"] { grid-column: 2; text-align: right; }
+.next-page span { display: block; color: var(--grey); font-size: var(--fs-small); }
+
+/* disclosure: native details, so it works without JS */
+summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover { color: var(--violet); }
+/* the arrow: two borders of a small square, turned to point down, flipped when open */
+summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-out); }
+
+/* reveal on scroll: nothing is hidden until a script sets .js-reveal on <html>. The script adds .is-visible once, and --i for the stagger */
+.js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 0; }
+.js-reveal [data-reveal] { transition: opacity var(--dur-fast) var(--ease-out); }
+.js-reveal [data-reveal].is-visible { opacity: 1; }
+
+/* the page you are on: a highlighter swipe behind the word. The text is ink, because violet on the highlighter is too faint to read */
+.site-header .site-nav a[aria-current] {
+  margin-inline: -6px;
+  padding-inline: 6px;
+  color: var(--ink);
+  background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%) center / 100% 1.5em no-repeat;
+}
+@media (max-width: 640px) { /* in the phone menu the mark is a whole row, so it lines up with the other rows and starts under the word */
+  .site-header .site-nav a[aria-current] { margin-inline: 0; padding-inline: 4px; background-image: linear-gradient(var(--hi), var(--hi)); }
+}
+
+/* .brand-short: a second, short name in .brand, shown on phones only, where the full name is for screen readers (aria-hidden on the short one) */
+.brand .brand-short { display: none; }
+@media (min-width: 380px) and (max-width: 640px) { /* below 380px it would push the header's button off the row */
+  .brand .brand-short { display: inline; position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}
+
+/* the eco bar: a switch between the two sites, above the header. It scrolls away; only the header sticks.
+   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · 1:1</span></a> */
+.eco-bar {
+  position: relative;
+  z-index: calc(var(--z-header) + 1); /* its tap overlay reaches into the header's top padding */
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--hand);
+  font-size: var(--fs-small);
+  line-height: 26px;
+  white-space: nowrap;
+}
+.eco-bar a { padding: 0 8px; border-radius: var(--soft); color: var(--ink); text-decoration: none; }
 .eco-bar a:hover { color: var(--violet); }
-.eco-bar a[aria-current] { background: rgba(124, 58, 237, 0.28); }
+.eco-bar a[aria-current] { background: var(--hi); color: var(--ink); }
+.eco-bar .eco-what { color: #555; font-family: var(--body); font-size: 13px; line-height: 1; } /* in the handwriting font "1:1" reads like "11"; --grey is too faint on the highlight */
+.eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
+
+@media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
+@media (max-width: 359px) { .eco-bar .eco-what { display: none; } }
+
+/* cookie choice: a low strip in the corner, never a wall in front of the page */
+.consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: var(--z-consent);
+  max-width: 420px;
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--soft);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.4;
+  animation: base-fade var(--dur-base) var(--ease-out);
+}
+.consent p { margin: 0; }
+.consent .consent-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.consent .btn { min-height: 44px; padding: 4px 14px; border: 2px solid var(--ink); border-radius: var(--soft); font-size: 16px; }
+@media (min-width: 701px) {
+  .consent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); max-width: 640px; }
+  .consent .consent-actions { flex-wrap: nowrap; margin-top: 0; }
+}
+
+/* movement */
+@media (prefers-reduced-motion: no-preference) {
+  /* one page fades into the next, and the two bars at the top stay where they are */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .eco-bar { view-transition-name: eco-bar; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--dur-fast); }
+  ::view-transition-group(site-header), ::view-transition-group(eco-bar) { animation: none; }
+
+  /* .lift: a linked box rises under the pointer. hover: hover keeps it from sticking after a tap on a phone */
+  .lift, :where(a.card, .card:has(a.stretched)) { transition: transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .lift:hover { transform: var(--lift); } }
+
+  /* press: small targets shrink a little more than wide ones. The colour fades are the ones these links already had */
+  .btn-quiet, .chips :is(a, button), .next-page a, .site-header .site-nav a, .site-header .nav-toggle, .choice, details > summary, .pager a {
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  :is(.btn-quiet, .chips a, .chips button, .site-nav a, .nav-toggle):active { transform: scale(0.97); transition-duration: var(--dur-instant); }
+  .choice:active:not(:disabled), details > summary:active, .pager a:active, .next-page a:active,
+  a[href]:is(.card, .lift):active, :is(.card, .lift):has(a.stretched:active) { transform: scale(0.985); transition-duration: var(--dur-instant); }
+
+  details > summary::after { transition: transform var(--dur-base) var(--ease-in-out); }
+  details[open] > :not(summary) { animation: base-rise var(--dur-base) var(--ease-out); }
+
+  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { transform: translateY(var(--reveal-distance)); }
+  .js-reveal [data-reveal] {
+    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  .js-reveal [data-reveal] + [data-reveal] { --i: 1; } /* heading first, its intro a beat later */
+  .js-reveal [data-reveal].is-visible { transform: none; }
+}
+
+/* print: everything on the page, nothing mid-animation, no controls */
+@media print {
+  .eco-bar, .consent, .chips, .next-page { display: none !important; }
+  .hit::after, .stretched::after, summary::after { content: none; }
+  .btn-quiet { min-height: 0; padding: 0; }
+  .lift { transform: none !important; }
+  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
+  .js-reveal [data-reveal] { transition: none; } /* shown at once: the paper does not wait for a fade */
+  details[open] > :not(summary) { animation: none; }
+  details::details-content { content-visibility: visible; block-size: auto; } /* closed answers, when no script opened them */
+}
+/* base:end */
 
 /* header */
 .site-header {
@@ -98,8 +372,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .site-nav { display: flex; gap: 0 12px; flex-wrap: wrap; font-size: 18px; }
 /* links are 44px tall to tap; the text stays the same size */
 .site-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-/* site.js sets aria-current on the link of the section being read */
-.site-nav a:hover, .site-nav a[aria-current] { color: var(--violet); }
+/* site.js sets aria-current on the link of the section being read; the base block draws its mark */
+.site-nav a:hover { color: var(--violet); }
 .nav-toggle {
   display: none;
   font-size: 17px;
@@ -109,7 +383,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   border-radius: 6px;
   padding: 2px 10px;
   cursor: pointer;
-  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
 }
 .nav-toggle:hover { color: var(--violet); border-color: var(--violet); }
 .nav-toggle[aria-expanded="true"] { color: var(--violet); border-color: var(--violet); }
@@ -127,11 +400,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 }
 .btn-big { font-size: 24px; padding: 12px 28px; }
 
-/* linked things lift under the pointer. hover: hover keeps the lift from sticking after a tap on a phone */
-:is(#built, #projects, #more) .card, .stats li, a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
+/* linked drawings lift with their link, like .lift in the base block. hover: hover keeps the lift from sticking after a tap on a phone */
+a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 @media (hover: hover) {
   .btn:hover { transform: translateY(-2px) rotate(-1deg); }
-  :is(#built, #projects, #more) .card:hover, .stats li:hover, a:hover > .drawing { transform: translateY(-3px) rotate(-0.4deg); }
+  a:hover > .drawing { transform: var(--lift); }
 }
 /* after :hover, so the press wins while the pointer is still over the button */
 .btn:active { transform: scale(0.97); transition-duration: var(--dur-instant); }
@@ -164,6 +437,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 .hero > .hero-body { animation-delay: 140ms; }
 .hero > .hero-cta { animation-delay: 210ms; }
 .hero > .drawing { animation-delay: 280ms; }
+
+@media (max-width: 640px) {
+  /* the button comes before the pitch, so it is on the first screen */
+  .hero { display: flex; flex-direction: column; padding-top: 32px; }
+  .hero-body { order: 1; margin: 22px auto 0; }
+  .hero > .drawing { order: 2; }
+  .hero-proof { order: 3; }
+  .hero > .hero-cta { animation-delay: 140ms; }
+  .hero > .hero-body { animation-delay: 210ms; }
+}
 
 /* hero highlight: held back until site.js has drawn it, then wiped in once (.is-wiped).
    site.js sets .no-rough when the drawing library is missing, which brings the flat fallback back */
@@ -230,17 +513,7 @@ picture.drawing img { display: block; margin: 0 auto; } /* phones get the -m cut
 .card { padding: 20px 22px; }
 .card p { margin: 0; }
 #for .card h3 { color: var(--violet); }
-a.card { display: block; text-decoration: none; color: inherit; transition: transform var(--dur-base) var(--ease-out); }
-@media (hover: hover) {
-  a.card:hover { transform: translateY(-3px) rotate(-0.4deg); }
-}
-/* things I built, mentee projects, the home page's "look closer": the whole card is the link. the heading goes static so the overlay measures from the card */
-:is(#built, #projects, #more) .card > h3 { position: static; }
-:is(#built, #projects, #more) .card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
-:is(#built, #projects, #more) .card h3 a:focus-visible { outline: none; }
-:is(#built, #projects, #more) .card h3 a:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 2px; }
-#more .card > p { position: static; }
-#more .card > p a { position: relative; z-index: 3; } /* the links in the text stay above the card's own link */
+a.card { display: block; text-decoration: none; color: inherit; }
 #more .card > p a:hover { color: var(--violet); }
 #projects .card h3 { font-size: 21px; overflow-wrap: anywhere; } /* repo names are one long word */
 .card .thumb { display: block; width: 100%; height: auto; margin-bottom: 12px; } /* small drawing on a home-page card */
@@ -314,43 +587,6 @@ a.card { display: block; text-decoration: none; color: inherit; transition: tran
 .links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 26px; font-size: 22px; }
 .links a { text-decoration: none; }
 .links a:hover { color: var(--violet); }
-
-/* disclosure: the faq, and the extra curriculum drawings. native details, so it works without JS */
-summary {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 44px;
-  cursor: pointer;
-  list-style: none;
-  transition: color var(--dur-fast) var(--ease-out);
-}
-summary::-webkit-details-marker { display: none; }
-summary:hover { color: var(--violet); }
-/* the arrow: two borders of a small square, turned to point down, flipped when open */
-summary::after {
-  content: "";
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-3px) rotate(45deg);
-  transition: transform var(--dur-base) var(--ease-in-out);
-}
-details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-/* the panel fades up in every browser; where the browser can animate to height: auto it also slides open */
-@keyframes details-in { from { opacity: 0; transform: translateY(4px); } }
-details[open] > :not(summary) { animation: details-in var(--dur-base) var(--ease-out); }
-@supports (interpolate-size: allow-keywords) {
-  details { interpolate-size: allow-keywords; }
-  details::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition: block-size var(--dur-base) var(--ease-in-out), content-visibility var(--dur-base) allow-discrete;
-  }
-  details[open]::details-content { block-size: auto; }
-}
 
 /* faq */
 .faq { max-width: 640px; margin-top: 8px; }
@@ -427,40 +663,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .privacy a { text-decoration: underline; }
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; cursor: pointer; }
 .linklike:hover { color: var(--violet); }
-
-/* cookie choice: a small card in the corner, never a wall in front of the page */
-.consent {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  left: 16px;
-  max-width: 420px;
-  margin-left: auto;
-  z-index: 20;
-  background: var(--bg);
-  border: 2px solid var(--ink);
-  padding: 14px 16px;
-  font-size: 15px;
-  animation: pop var(--dur-base) var(--ease-out);
-}
-.consent p { margin: 0; }
-.consent .consent-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-.consent .btn { border: 2px solid var(--ink); }
-
-/* reveal on scroll. nothing is hidden unless the script in <head> has set .js-reveal.
-   site.js adds .is-visible once per element, then removes data-reveal so hover owns the transform again */
-.js-reveal [data-reveal],
-.js-reveal [data-reveal-group] > * {
-  opacity: 0;
-  transform: translateY(var(--reveal-distance));
-}
-.js-reveal [data-reveal] {
-  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
-  transition-delay: calc(var(--i, 0) * var(--stagger));
-}
-.js-reveal [data-reveal] + [data-reveal] { --i: 1; } /* heading first, its intro a beat later */
-.js-reveal [data-reveal].is-visible { opacity: 1; transform: none; }
-
 
 /* desktop: keep brand · sections · CTA on one row (the longer "write your note" label needs a bit more room) */
 @media (min-width: 1161px) {
@@ -569,13 +771,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   .header-actions { gap: 8px; flex-shrink: 0; }
   .header-actions .btn { padding: 8px 12px; }
   .btn-big { font-size: 20px; padding: 12px 18px; } /* one line at 360px */
-  /* the button comes before the pitch, so it is on the first screen */
-  .hero { display: flex; flex-direction: column; padding-top: 32px; }
-  .hero-body { order: 1; margin: 22px auto 0; }
-  .hero > .drawing { order: 2; }
-  .hero-proof { order: 3; }
-  .hero > .hero-cta { animation-delay: 140ms; }
-  .hero > .hero-body { animation-delay: 210ms; }
 }
 
 /* track landing pages: short sketch-branded pitch that feeds the quiz + note */
@@ -599,13 +794,8 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
     animation-delay: 0s;
   }
   .js-reveal .hero .swipe > svg.sketch { clip-path: none; transition: none; }
-  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { transform: none; }
-  .js-reveal [data-reveal] { transition: opacity 150ms linear; }
-  .btn:hover, .btn:active, :is(#built, #projects, #more) .card:hover, a.card:hover, .stats li:hover, a:hover > .drawing { transform: none; }
+  .btn:hover, .btn:active, a:hover > .drawing { transform: none; }
   .site-nav { transition: none; }
-  summary::after { transition: none; }
-  details[open] > :not(summary) { animation-name: fade-in; animation-duration: 150ms; }
-  details::details-content { transition: none; }
   #note-copied { animation-name: fade-in; animation-duration: 150ms; }
   .shake { animation: none; }
 }
@@ -613,11 +803,8 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* print: everything on the page, nothing mid-animation */
 @media print {
   .site-header { position: static; }
-  .consent, .eco-bar { display: none; }
-  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
   .hero > * { animation: none !important; }
   .js-reveal .hero .swipe > svg.sketch { clip-path: none; }
-  details::details-content { content-visibility: visible; block-size: auto; } /* closed answers, when site.js could not open them */
   /* worked-with rows: paper cannot scroll sideways, so wrap the cards and drop the loop's copies */
   .marquee, .marquee.is-looping { overflow: visible; mask-image: none; }
   .marquee .track, .marquee.is-looping .track { flex-wrap: wrap; width: auto; animation: none; }

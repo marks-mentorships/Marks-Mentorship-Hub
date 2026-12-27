@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>not found — Mark Mentorship</title>
 <meta name="robots" content="noindex">
-<base href="https://markmentorship.com/">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<!-- GitHub Pages serves this page at any depth, so every address here starts at the root -->
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preload" href="/assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
 <style>
   .lost { text-align: center; padding: 96px 16px; }
   .lost h1 { font-size: clamp(40px, 8vw, 72px); margin: 0 0 10px; }
-  .lost .mark { display: inline-block; background: rgba(124, 58, 237, 0.28); padding: 2px 10px; }
+  .lost p { margin-inline: auto; }
+  .lost-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; }
+  .lost .mark { display: inline-block; background: var(--hi); padding: 2px 10px; }
 </style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -51,12 +51,71 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 </head>
 <body>
-<main class="lost">
-  <img src="assets/img/logo.png" alt="" width="72" height="72">
+<a class="skip-link" href="#top">skip to content</a>
+
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
+
+<header class="site-header">
+  <a class="brand" href="/">
+    <img src="/assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
+    <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
+  </a>
+  <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
+  <nav id="site-nav" class="site-nav hand" aria-label="Sections">
+    <a class="nav-extra" href="/#why">why me</a>
+    <a href="/proof/">feedback</a>
+    <a href="/projects/">projects</a>
+    <a href="/work/">mentoring</a>
+    <a href="/built/">tools</a>
+    <a href="/posts/">posts</a>
+    <a href="/#how">process</a>
+    <a href="/about/">about</a>
+    <a href="https://marklearndata.com/">learn</a>
+    <a class="nav-extra" href="/#faq">faq</a>
+    <a class="nav-extra" href="/#note">write your note</a>
+  </nav>
+  <div class="header-actions">
+    <a class="btn hand" data-sketch="box" href="/#note">write your note</a>
+  </div>
+</header>
+
+<main id="top" class="lost">
+  <img src="/assets/img/logo.png" alt="" width="72" height="72">
   <h1 class="hand">404</h1>
   <p class="hand" style="font-size:26px"><span class="mark">this page fails the copy-paste test</span></p>
   <p>It doesn't exist here. Try the home page, the quiz, or a track page.</p>
-  <p><a class="btn hand" style="border:2px solid var(--ink)" href="./">back home</a></p>
+  <p><a class="btn hand" data-sketch="box" href="/">back home</a></p>
+  <p class="lost-links"><a class="btn-quiet" href="/quiz.html">the quiz</a> <a class="btn-quiet" href="/for/data-analyst/">data analyst</a> <a class="btn-quiet" href="/for/analytics-engineer/">analytics engineer</a> <a class="btn-quiet" href="/for/data-engineer/">data engineer</a></p>
 </main>
+
+<footer class="site-footer hand">
+  <span>drawn by hand, like everything else here.</span>
+  <nav aria-label="Links">
+    <a href="https://markmentorship.com/">mark mentorship</a>
+    <a href="https://marklearndata.com/">learn data</a>
+    <a href="https://aehandbook.substack.com/" target="_blank" rel="noopener">substack</a>
+    <a href="https://github.com/marks-mentorships/Mentorships" target="_blank" rel="noopener">the playbook</a>
+    <a href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">linkedin</a>
+    <a href="https://minhbpham.com" target="_blank" rel="noopener">minhbpham.com</a>
+  </nav>
+  <p class="privacy">
+    <span>Google Analytics and Microsoft Clarity count visits and record clicks and scrolling, with cookies only if you say yes. Notes you type here are never recorded.</span>
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">google's policy</a>
+    <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">microsoft's privacy statement</a>
+    <button type="button" id="consent-open" class="linklike hand">cookie choice</button>
+  </p>
+</footer>
+
+<div id="consent" class="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>Can I count your visit? Google Analytics and Microsoft Clarity show me which parts of this page help. They set cookies only if you say yes.</p>
+  <p class="consent-actions">
+    <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
+    <button type="button" class="btn hand" data-consent="no">no thanks</button>
+  </p>
+</div>
+
+<script src="/assets/vendor/rough.js" defer></script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>

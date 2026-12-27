@@ -1,7 +1,7 @@
-import base64, sys
+import base64, subprocess, sys
 from playwright.sync_api import sync_playwright
 
-# usage: python3 make.py <name>  — renders <name>.js onto <name>.png
+# usage: python3 make.py <name>  — renders <name>.js onto <name>.png, and <name>.webp with the same pixels (needs cwebp: brew install webp)
 NAME = sys.argv[1]
 SIZES = {'hero': (2000, 760), 'how': (2000, 900), 'note': (2000, 1000), 'offer': (2000, 1000), 'og': (1200, 630), 'square': (1600, 1600),
          'hero-m': (1100, 720), 'offer-m': (1100, 1000), 'note-m': (1100, 960), 'how-m': (1100, 980), 'portrait': (900, 1050),
@@ -9,6 +9,8 @@ SIZES = {'hero': (2000, 760), 'how': (2000, 900), 'note': (2000, 1000), 'offer':
          'sql-ss': (1100, 1300), 'taught': (1600, 860), 'tests': (1600, 820), 'taught-m': (1100, 1250), 'ask': (1600, 920), 'handbook': (1600, 820), 'built': (1600, 840), 'built-m': (1100, 1500), 'handbook-m': (1100, 1250), 'ask-m': (1100, 1300), 'monday': (1600, 920), 'monday-m': (1100, 1350), 'tests-m': (1100, 1360), 'sql-lc': (1100, 1300), 'where': (1600, 920), 'where-m': (1100, 1400),
          **{n: (1200, 675) for n in ['course-dbt', 'course-airflow', 'course-spark', 'proj-skytrax', 'proj-delta', 'proj-frontier', 'proj-spirit', 'proj-local']}}
 SIZES.update({'card-' + n: (600, 340) for n in ['sql', 'python', 'modeling', 'ingestion', 'projects', 'work', 'built', 'posts']})  # small home-page card pictures
+SIZES.update({'paste': (1600, 760), 'paste-m': (1100, 1240), 'sites': (1600, 780), 'sites-m': (1100, 1130)})
+SIZES.update({'track-' + t + c: s for t in ['da', 'ae', 'de'] for c, s in [('', (1600, 820)), ('-m', (1100, 1420))]})
 W, H = SIZES[NAME]
 OUT = NAME + '.png'
 
@@ -52,4 +54,6 @@ with sync_playwright() as p:
         sys.exit(1)
     pg.screenshot(path=OUT)
     b.close()
-print('saved', OUT)
+WEBP = NAME + '.webp'
+subprocess.run(['cwebp', '-quiet', '-lossless', '-z', '9', OUT, '-o', WEBP], check=True)
+print('saved', OUT, WEBP)

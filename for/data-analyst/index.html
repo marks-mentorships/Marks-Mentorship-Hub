@@ -16,9 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://markmentorship.com/assets/img/og.png">
 <link rel="canonical" href="https://markmentorship.com/for/data-analyst/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -55,12 +53,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
