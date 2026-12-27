@@ -71,6 +71,271 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   outline-offset: 2px;
 }
 
+/* base:start */
+/* Shared by markmentorship.com (assets/style.css) and marklearndata.com (site.css): keep this block byte-identical in both.
+   It sits before the page rules, so a later rule of the same weight overrides it.
+   Movement is written inside prefers-reduced-motion: no-preference, so there is nothing to undo for the readers who turn it off. */
+:root {
+  --hi: rgba(124, 58, 237, 0.28);  /* the highlighter */
+  --tint: #f5f3ff;
+  --line: rgba(17, 17, 17, 0.12);
+  --soft: 6px 14px 8px 12px;       /* a hand-drawn corner */
+  --lift: translateY(-3px) rotate(-0.4deg);
+
+  --dur-reveal: 480ms;
+  --dur-slow: 320ms;
+  --stagger: 50ms;
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);     /* leaving */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving on screen */
+  --reveal-distance: 16px;
+
+  --fs-small: 15px;
+  --fs-body: 17px;
+  --fs-ui: 18px;
+  --fs-lead: 22px;
+  --fs-h3: 24px;
+  --fs-h2: clamp(28px, 4vw, 40px);
+  --fs-h1: clamp(34px, 6vw, 56px);
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  --z-header: 10;
+  --z-drawer: 11;
+  --z-consent: 20;
+  --z-skip: 30;
+}
+
+@keyframes base-fade { from { opacity: 0; } }
+@keyframes base-rise { from { opacity: 0; transform: translateY(4px); } }
+
+/* .hit: on a short text link. An invisible overlay makes it at least 44px to tap, and nothing on the page moves */
+.hit { position: relative; }
+.hit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/* .stretched: on the one main link of a .card, .lift or li. The whole box becomes the link; other links and buttons in it stay on top */
+:is(.card, .lift, li):has(a.stretched) { position: relative; }
+[data-sketch]:has(a.stretched) > :not(svg) { position: static; } /* the sketch layer positions these, and the overlay must measure from the box */
+.stretched::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+.stretched:focus-visible { outline: none; }
+.stretched:focus-visible::after { outline: 3px solid var(--violet); outline-offset: 2px; }
+:is(.card, .lift, li):has(a.stretched) :is(a, button):not(.stretched) { position: relative; z-index: 3; }
+
+/* .btn-quiet: the second action, beside or under a .btn */
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-ui);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.btn-quiet:hover { color: var(--violet); }
+
+/* .chips: one row of short links or buttons that scrolls sideways. On a list, a nav or a div */
+.chips {
+  display: flex;
+  gap: var(--sp-2);
+  max-width: 100%;
+  margin: 0 -5px;
+  padding: 5px; /* room for the focus ring, which the scroll box would cut */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.chips > * { flex: none; }
+.chips > li { margin: 0; }
+.chips :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 2px solid var(--line);
+  border-radius: var(--soft);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--hand);
+  font-size: var(--fs-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chips :is(a, button):hover { border-color: var(--violet); }
+.chips :is([aria-current], [aria-pressed="true"], [aria-selected="true"]) { border-color: var(--ink); background: var(--hi); }
+
+/* .next-page: <nav class="next-page hand"> with a[rel=prev] and a[rel=next], each <span>label</span> then the page name */
+.next-page {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  padding-top: var(--sp-4);
+  border-top: 2px solid var(--line);
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+}
+.next-page a { min-height: 44px; text-decoration: none; }
+.next-page a:hover { color: var(--violet); }
+.next-page a[rel="next"] { grid-column: 2; text-align: right; }
+.next-page span { display: block; color: var(--grey); font-size: var(--fs-small); }
+
+/* disclosure: native details, so it works without JS */
+summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover { color: var(--violet); }
+/* the arrow: two borders of a small square, turned to point down, flipped when open */
+summary::after {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+}
+details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-out); }
+
+/* reveal on scroll: nothing is hidden until a script sets .js-reveal on <html>. The script adds .is-visible once, and --i for the stagger */
+.js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 0; }
+.js-reveal [data-reveal] { transition: opacity var(--dur-fast) var(--ease-out); }
+.js-reveal [data-reveal].is-visible { opacity: 1; }
+
+/* the page you are on: a highlighter swipe behind the word. The text is ink, because violet on the highlighter is too faint to read */
+.site-header .site-nav a[aria-current] {
+  margin-inline: -6px;
+  padding-inline: 6px;
+  color: var(--ink);
+  background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%) center / 100% 1.5em no-repeat;
+}
+
+/* .brand-short: a second, short name in .brand, shown on phones only, where the full name is for screen readers (aria-hidden on the short one) */
+.brand .brand-short { display: none; }
+@media (min-width: 380px) and (max-width: 640px) { /* below 380px it would push the header's button off the row */
+  .brand .brand-short { display: inline; position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; }
+}
+
+/* the eco bar: a switch between the two sites, above the header. It scrolls away; only the header sticks.
+   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · 1:1</span></a> */
+.eco-bar {
+  position: relative;
+  z-index: calc(var(--z-header) + 1); /* its tap overlay reaches into the header's top padding */
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--hand);
+  font-size: var(--fs-small);
+  line-height: 26px;
+  white-space: nowrap;
+}
+.eco-bar a { padding: 0 8px; border-radius: var(--soft); color: var(--ink); text-decoration: none; }
+.eco-bar a:hover { color: var(--violet); }
+.eco-bar a[aria-current] { background: var(--hi); color: var(--ink); }
+.eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
+
+@media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
+@media (max-width: 359px) { .eco-bar .eco-what { display: none; } }
+
+/* cookie choice: a low strip in the corner, never a wall in front of the page */
+.consent {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  z-index: var(--z-consent);
+  max-width: 420px;
+  margin-left: auto;
+  padding: 10px 14px;
+  border: 2px solid var(--ink);
+  border-radius: var(--soft);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.4;
+  animation: base-fade var(--dur-base) var(--ease-out);
+}
+.consent p { margin: 0; }
+.consent .consent-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
+.consent .btn { min-height: 44px; padding: 4px 14px; border: 2px solid var(--ink); border-radius: var(--soft); font-size: 16px; }
+@media (min-width: 701px) {
+  .consent { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--sp-4); max-width: 640px; }
+  .consent .consent-actions { flex-wrap: nowrap; margin-top: 0; }
+}
+
+/* movement */
+@media (prefers-reduced-motion: no-preference) {
+  /* one page fades into the next, and the two bars at the top stay where they are */
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  .eco-bar { view-transition-name: eco-bar; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--dur-fast); }
+  ::view-transition-group(site-header), ::view-transition-group(eco-bar) { animation: none; }
+
+  /* .lift: a linked box rises under the pointer. hover: hover keeps it from sticking after a tap on a phone */
+  .lift, :where(a.card, .card:has(a.stretched)) { transition: transform var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .lift:hover { transform: var(--lift); } }
+
+  /* press: small targets shrink a little more than wide ones. The colour fades are the ones these links already had */
+  .btn-quiet, .chips :is(a, button), .next-page a, .site-header .site-nav a, .site-header .nav-toggle, .choice, details > summary, .pager a {
+    transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  :is(.btn-quiet, .chips a, .chips button, .site-nav a, .nav-toggle):active { transform: scale(0.97); transition-duration: var(--dur-instant); }
+  .choice:active:not(:disabled), details > summary:active, .pager a:active, .next-page a:active,
+  a[href]:is(.card, .lift):active, :is(.card, .lift):has(a.stretched:active) { transform: scale(0.985); transition-duration: var(--dur-instant); }
+
+  details > summary::after { transition: transform var(--dur-base) var(--ease-in-out); }
+  details[open] > :not(summary) { animation: base-rise var(--dur-base) var(--ease-out); }
+
+  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { transform: translateY(var(--reveal-distance)); }
+  .js-reveal [data-reveal] {
+    transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  .js-reveal [data-reveal] + [data-reveal] { --i: 1; } /* heading first, its intro a beat later */
+  .js-reveal [data-reveal].is-visible { transform: none; }
+}
+
+/* print: everything on the page, nothing mid-animation, no controls */
+@media print {
+  .eco-bar, .consent, .chips, .next-page { display: none !important; }
+  .hit::after, .stretched::after, summary::after { content: none; }
+  .btn-quiet { min-height: 0; padding: 0; }
+  .lift { transform: none !important; }
+  .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
+  details[open] > :not(summary) { animation: none; }
+  details::details-content { content-visibility: visible; block-size: auto; } /* closed answers, when no script opened them */
+}
+/* base:end */
+
 /* shared with marklearndata.com (site.css there): the ecosystem bar above the header. it scrolls away; only the header sticks */
 .eco-bar { display: flex; justify-content: center; gap: 12px; padding: 0 16px; font-size: 15px; line-height: 26px; border-bottom: 1px solid rgba(17, 17, 17, 0.12); }
 .eco-bar a { padding: 0 8px; text-decoration: none; }
