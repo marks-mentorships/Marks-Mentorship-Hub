@@ -73,12 +73,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <main id="top">
   <section class="section quiz">
     <h1 class="hand">where are you?</h1>
-    <p>Pick a track and get 12 short questions on its four topics. About 10 minutes. It's a mirror, not an exam: nothing is stored, and no score keeps you from anything.</p>
+    <p>Pick a track and get 12 short questions on its four topics. About 10 minutes. It's a mirror, not an exam: this tab remembers your answers until you close it, and no score keeps you from anything.</p>
     <p class="pick-prompt hand">pick the job you want</p>
     <div class="pick" role="group" aria-label="pick the job you want">
       <button type="button" class="btn hand" data-sketch="box" data-track="da" aria-pressed="false">data analyst</button>
       <button type="button" class="btn hand" data-sketch="box" data-track="ae" aria-pressed="false">analytics engineer</button>
       <button type="button" class="btn hand" data-sketch="box" data-track="de" aria-pressed="false">data engineer</button>
+    </div>
+    <div class="q-head" hidden>
+      <p class="hand"><span id="quiz-count"></span> <button id="quiz-change" class="btn-quiet" type="button">change track</button></p>
+      <div class="q-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <fieldset class="q" data-topic="sql" data-tracks="da ae de">
       <legend class="hand">table b has a row where a_id is NULL. what does this return?</legend>
@@ -303,8 +307,13 @@ vn.write.parquet("out/")</code></pre>
       <p class="why" hidden>a join sends each key to one task. Filter or split out the NULLs, salt the hot key, or broadcast the small side.</p>
     </fieldset>
 
+    <p class="q-nav" hidden>
+      <button id="quiz-back" class="btn-quiet" type="button">back</button>
+      <button id="quiz-next" class="btn btn-big hand" type="button" data-sketch="box"><span>next</span></button>
+    </p>
+
     <div id="quiz-result" class="quiz-result" hidden>
-      <h2 class="hand">here's where you are</h2>
+      <h2 class="hand" tabindex="-1">here's where you are</h2>
       <ul class="scores hand">
         <li data-topic="sql"><span>sql</span> <strong>0/3</strong></li>
         <li data-topic="python"><span>python</span> <strong>0/3</strong></li>
@@ -319,14 +328,14 @@ vn.write.parquet("out/")</code></pre>
       <p class="weakest"><span>your weakest spot right now:</span> <strong class="hand">
         <span data-w="sql" hidden>sql</span><span data-w="python" hidden>python</span><span data-w="git" hidden>git</span><span data-w="stats" hidden>stats</span><span data-w="dash" hidden>metrics &amp; dashboards</span><span data-w="dbt" hidden>dbt</span><span data-w="model" hidden>data modeling</span><span data-w="spark" hidden>pipelines &amp; spark</span></strong></p>
       <p class="read-next"><span>read next:</span>
-        <a data-read="sql" href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener" hidden>SQL 101: the roadmap</a>
-        <a data-read="python" href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener" hidden>pip, Poetry and uv</a>
-        <a data-read="git" href="https://github.com/marks-mentorships/Mentorships/tree/main/github" target="_blank" rel="noopener" hidden>the GitHub chapter of the playbook</a>
-        <a data-read="dash" href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener" hidden>Power BI or Tableau? wrong question</a>
-        <a data-read="dbt" href="https://aehandbook.substack.com/p/dbt-101-dbt-fundamental" target="_blank" rel="noopener" hidden>dbt 101: fundamentals</a>
-        <a data-read="model" href="https://aehandbook.substack.com/p/dbt-203-dbt-snapshots" target="_blank" rel="noopener" hidden>dbt 203: snapshots</a>
-        <a data-read="spark" href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener" hidden>all things Spark TL;DR 1</a>
-        <a data-read="stats" href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener" hidden>Simpson's paradox, on Wikipedia</a>
+        <a class="hit" data-read="sql" href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener" hidden>SQL 101: the roadmap</a>
+        <a class="hit" data-read="python" href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener" hidden>pip, Poetry and uv</a>
+        <a class="hit" data-read="git" href="https://github.com/marks-mentorships/Mentorships/tree/main/github" target="_blank" rel="noopener" hidden>the GitHub chapter of the playbook</a>
+        <a class="hit" data-read="dash" href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener" hidden>Power BI or Tableau? wrong question</a>
+        <a class="hit" data-read="dbt" href="https://aehandbook.substack.com/p/dbt-101-dbt-fundamental" target="_blank" rel="noopener" hidden>dbt 101: fundamentals</a>
+        <a class="hit" data-read="model" href="https://aehandbook.substack.com/p/dbt-203-dbt-snapshots" target="_blank" rel="noopener" hidden>dbt 203: snapshots</a>
+        <a class="hit" data-read="spark" href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener" hidden>all things Spark TL;DR 1</a>
+        <a class="hit" data-read="stats" href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener" hidden>Simpson's paradox, on Wikipedia</a>
       </p>
       <div class="take-courses">
         <p>courses for your weak topics, weakest first:</p>
@@ -343,7 +352,8 @@ vn.write.parquet("out/")</code></pre>
       <span id="quiz-suffix" hidden>on your quiz</span>
       <p class="quiz-actions">
         <a id="quiz-note" class="btn btn-big hand" data-sketch="box" href="./#note">use this as my stuck line</a>
-        <button id="quiz-retake" class="btn hand" type="button" data-sketch="box">retake</button>
+        <button id="quiz-review" class="btn-quiet" type="button">see my answers</button>
+        <button id="quiz-retake" class="btn-quiet" type="button">retake</button>
       </p>
     </div>
   </section>
@@ -373,6 +383,7 @@ vn.write.parquet("out/")</code></pre>
     <button type="button" class="btn hand" data-consent="yes">yes, count me</button>
     <button type="button" class="btn hand" data-consent="no">no thanks</button>
   </p>
+</div>
 
 <script src="assets/vendor/rough.js" defer></script>
 <script src="assets/site.js" defer></script>
