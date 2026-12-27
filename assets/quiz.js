@@ -21,7 +21,7 @@
   var back = document.getElementById('quiz-back');
   var next = document.getElementById('quiz-next');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var KEY = 'quiz';
+  var KEY = 'quiz-';
   var run = [];     // the questions of this track, in page order
   var answers = []; // per question of run: the number of the picked choice
   var at = 0;       // the question on screen; run.length is the result
@@ -32,12 +32,12 @@
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
-  // this tab only, so Back from a course link and a reload land where the visitor was; storage can be blocked
+  // one entry per track, so a change of track loses nothing. this tab only, so Back from a course link and a reload land where the visitor was; storage can be blocked
   function save() {
-    try { sessionStorage.setItem(KEY, JSON.stringify({ track: track, answers: answers, at: at, sent: sent })); } catch (e) {}
+    try { sessionStorage.setItem(KEY + track, JSON.stringify({ answers: answers, at: at, sent: sent })); } catch (e) {}
   }
-  function saved() {
-    try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  function saved(t) {
+    try { return JSON.parse(sessionStorage.getItem(KEY + t)) || {}; } catch (e) { return {}; }
   }
 
   function setNoteLink() {
@@ -162,11 +162,11 @@
   }
 
   function pick(t) {
-    var old = saved();
+    var old = saved(t);
     track = t;
     run = Array.prototype.filter.call(qs, function (q) { return q.getAttribute('data-tracks').split(' ').indexOf(t) >= 0; });
     reset();
-    if (old.track === t && Array.isArray(old.answers)) {
+    if (Array.isArray(old.answers)) {
       old.answers.slice(0, run.length).every(function (n, i) {
         if (!run[i].querySelectorAll('.choice')[n]) return false; // the page changed since: go on from here
         lock(run[i], n);
@@ -178,12 +178,12 @@
     var params = new URLSearchParams(location.search);
     params.set('track', t);
     history.replaceState(null, '', location.pathname + '?' + params + location.hash);
-    at = Math.max(0, Math.min(old.track === t && old.at || 0, answers.length));
+    at = Math.max(0, Math.min(old.at || 0, answers.length));
   }
 
   each(picks, function (b) {
     b.addEventListener('click', function () {
-      pick(b.getAttribute('data-track')); // the track in progress goes on where it was
+      pick(b.getAttribute('data-track')); // a track already started goes on where it was
       go(at);
     });
   });
