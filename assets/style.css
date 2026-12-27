@@ -46,7 +46,7 @@ body {
 .hand { font-family: var(--hand); }
 img { max-width: 100%; height: auto; }
 a { color: var(--ink); transition: color var(--dur-fast) var(--ease-out); }
-p { max-width: 62ch; text-wrap: pretty; }
+p { max-width: 62ch; }
 
 /* sketch layer: site.js puts a rough.js svg inside each [data-sketch] */
 [data-sketch] { position: relative; }
@@ -423,6 +423,7 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 .hero h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.2; margin: 0 0 18px; }
 .hero-sub { font-size: clamp(20px, 3vw, 26px); margin: 0 0 18px; text-wrap: balance; }
 .ratio { font-family: var(--body); font-size: 0.9em; } /* the hand font draws "1:1" like three bars */
+.hero h1 .ratio { font-weight: 500; } /* the hand font has no real bold, so 700 beside it looks too heavy */
 .hero h1 .swipe { display: inline-block; padding: 0 10px; }
 .hero-body { margin: 0 auto 26px; }
 .hero-cta { margin-top: 0; margin-bottom: 0; }
