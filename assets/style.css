@@ -838,7 +838,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px; }
 .pick .btn[aria-pressed="true"] { border-color: var(--violet); background: #f5f3ff; }
 .q-head, .q, .q-nav, .quiz-result { max-width: 760px; }
-.q-head { margin-top: 20px; }
+.q-head { margin-top: 20px; scroll-margin-top: 88px; } /* just under the sticky header */
 .q-head p { display: flex; justify-content: space-between; align-items: center; max-width: none; margin: 0 0 4px; font-size: 20px; }
 .q-head .btn-quiet { margin-right: -8px; }
 .q-ticks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }

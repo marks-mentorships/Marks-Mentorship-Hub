@@ -158,7 +158,7 @@
     show(n);
     var to = at === run.length ? result.querySelector('h2') : run[at];
     to.focus({ preventScroll: true });
-    quiz.scrollIntoView({ behavior: 'instant', block: 'start' });
+    head.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   function pick(t) {
