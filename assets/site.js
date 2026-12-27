@@ -7,19 +7,6 @@
   var root = document.documentElement;
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---- worked-with rows: copy each row once so the slide loops without a gap ---- */
-  if (!reducedMotion.matches) {
-    document.querySelectorAll('.marquee .track').forEach(function (track) {
-      Array.prototype.slice.call(track.children).forEach(function (q) {
-        var copy = q.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; });
-        track.appendChild(copy);
-      });
-      track.parentNode.classList.add('is-looping');
-    });
-  }
-
   /* ---- sketch layer ---- */
   function drawSketches() {
     if (typeof rough === 'undefined') return;
@@ -65,6 +52,10 @@
     clearTimeout(redrawTimer);
     redrawTimer = setTimeout(drawSketches, 150);
   });
+  // boxes in a closed <details> may have no size yet: draw them when it opens (toggle does not bubble)
+  document.addEventListener('toggle', function (e) {
+    if (e.target.open && e.target.querySelector('[data-sketch]')) drawSketches();
+  }, true);
 
   // the hero highlight, and each .pull highlight as it scrolls in, wipes in once. style.css keeps the svg clipped
   // until .is-wiped is set, and only transitions an svg that was already on the page, so later redraws show it without replaying
