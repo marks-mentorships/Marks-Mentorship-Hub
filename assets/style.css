@@ -45,7 +45,7 @@ body {
 .hand { font-family: var(--hand); }
 img { max-width: 100%; height: auto; }
 a { color: var(--ink); transition: color var(--dur-fast) var(--ease-out); }
-p { max-width: 62ch; }
+p { max-width: 62ch; text-wrap: pretty; }
 
 /* sketch layer: site.js puts a rough.js svg inside each [data-sketch] */
 [data-sketch] { position: relative; }
@@ -638,6 +638,8 @@ a.card { display: block; text-decoration: none; color: inherit; }
 /* final cta */
 .cta-final { text-align: center; }
 .cta-final > p { margin-inline: auto; } /* p has a max-width, so without this the button sits left of centre */
+.cta-final > p, .hero h1, figcaption, .stats span, .lost .mark { text-wrap: balance; } /* no single word on the last line */
+.cta-final .aside a { display: inline-block; } /* it wraps on phones: the tap area of .hit then covers both lines */
 .cta-final .btn { margin-top: 28px; }
 
 /* home: the form is first in the page. wide screens: example | form, then what happens in LinkedIn | its button. narrow: form, button, LinkedIn, example */
