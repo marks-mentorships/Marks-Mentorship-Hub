@@ -854,6 +854,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 /* print: everything on the page, nothing mid-animation */
 @media print {
   .site-header { position: static; }
+  .site-nav, .nav-toggle, .header-actions, .btn, .note-actions, .track-back, #consent-open { display: none !important; } /* nothing to press on paper */
   .hero > * { animation: none !important; }
   .js-reveal :is(.hero .swipe, .pull [data-sketch="highlight"]) > svg.sketch { clip-path: none; }
 }
