@@ -257,7 +257,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 }
 
 /* the eco bar: a switch between the two sites, above the header. It scrolls away; only the header sticks.
-   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · one-on-one</span></a> */
+   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · 1:1</span></a> */
 .eco-bar {
   position: relative;
   z-index: calc(var(--z-header) + 1); /* its tap overlay reaches into the header's top padding */
@@ -274,10 +274,11 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 .eco-bar a { padding: 0 8px; border-radius: var(--soft); color: var(--ink); text-decoration: none; }
 .eco-bar a:hover { color: var(--violet); }
 .eco-bar a[aria-current] { background: var(--hi); color: var(--ink); }
+.eco-bar .eco-what { color: #555; font-family: var(--body); font-size: 13px; line-height: 1; } /* in the handwriting font "1:1" reads like "11"; --grey is too faint on the highlight */
 .eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
 
 @media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
-@media (max-width: 439px) { .eco-bar .eco-what { display: none; } } /* both descriptors need 425px */
+@media (max-width: 359px) { .eco-bar .eco-what { display: none; } }
 
 /* cookie choice: a low strip in the corner, never a wall in front of the page */
 .consent {
