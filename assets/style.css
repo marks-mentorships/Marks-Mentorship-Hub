@@ -868,7 +868,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .tracks { align-items: start; }
 
 /* quiz page (quiz.html) */
-.quiz h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 12px; }
+.quiz h1 { font-size: clamp(34px, 6vw, 56px); margin: 0 0 12px; }
 .pick-prompt { font-size: 22px; margin: 24px 0 12px; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px; }
 @media (max-width: 540px) { .pick { display: grid; width: max-content; } .pick .btn { text-align: center; } } /* three equal buttons, not two and one */
