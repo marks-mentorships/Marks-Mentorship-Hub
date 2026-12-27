@@ -871,7 +871,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .quiz h1 { font-size: clamp(34px, 6vw, 56px); margin: 0 0 12px; }
 .pick-prompt { font-size: 22px; margin: 24px 0 12px; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px; }
-@media (max-width: 540px) { .pick { display: grid; width: max-content; } .pick .btn { text-align: center; } } /* three equal buttons, not two and one */
+@media (max-width: 540px) { .pick, .quiz-tracks { display: grid; width: max-content; } .quiz-tracks { margin-inline: auto; } :is(.pick, .quiz-tracks) .btn { text-align: center; } } /* three equal buttons, not two and one */
 .pick .btn[aria-pressed="true"] { border-color: var(--violet); background: #f5f3ff; }
 .q-head, .q, .q-nav, .quiz-result { max-width: 760px; }
 .q-head { margin-top: 20px; scroll-margin-top: 88px; } /* just under the sticky header */
