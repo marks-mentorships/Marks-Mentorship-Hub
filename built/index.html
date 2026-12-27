@@ -20,6 +20,9 @@
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
 <link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+  .next-page { margin-top: var(--section-pad); }
+</style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -86,7 +89,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="top">
   <section class="hero">
-    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <p class="track-back hand"><a class="hit" href="../">back to the home page</a></p>
     <h1 class="hand">things I built that you can use today</h1>
     <p class="hero-body">I don't only talk about projects nobody else has. These are mine, and they're free.</p>
   </section>
@@ -117,6 +120,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p>Nine hands-on lessons, each with a checkpoint. Build dev, ci, and prod, then slim CI on a real pull request.</p>
       </div>
     </div>
+    <nav class="next-page hand" aria-label="More pages">
+      <a rel="prev" href="../work/"><span>previous</span>mentoring</a>
+      <a rel="next" href="../posts/"><span>next</span>posts</a>
+    </nav>
   </section>
 
   <!-- closing call: every page ends at the note -->
