@@ -20,6 +20,54 @@
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
 <link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* .fold: shut on a phone, a plain block from 641px up. It ships open, and the script at its end shuts it, so without JS all of it shows */
+  .fold > summary :is(h2, h3) { margin: 0; }
+  @media (min-width: 641px) {
+    .fold > summary { cursor: default; }
+    .fold > summary:hover { color: inherit; }
+    .fold > summary:active { transform: none; }
+    .fold > summary::after { content: none; }
+    .fold[open] > :not(summary) { animation: none; } /* it never opens or shuts here */
+  }
+  .handbook .drawing { margin-top: 0; }
+  .handbook .btn { margin-block: 8px; }
+  .start-title { margin-top: 48px; }
+  .cards.three { margin-top: 12px; }
+  .cards .card h3 { font-size: 21px; text-wrap: balance; }
+  nav.chips { margin-top: 32px; }
+  .tracks { gap: 40px 24px; margin-top: 20px; }
+  .track { min-width: 0; scroll-margin-top: 100px; }
+  .track > summary h2 { font-size: 24px; }
+  .track .cover { display: block; }
+  .track .drawing { margin-top: 0; }
+  .track li { margin: 0; border-bottom: 1px solid var(--line); }
+  .track li a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; }
+  @media (min-width: 641px) {
+    .track .thumb { display: none; }
+  }
+  @media (max-width: 640px) {
+    :root { --section-pad: 32px; }
+    .handbook { text-align: center; }
+    .handbook .single-figure { margin-top: 0; }
+    .handbook .drawing { max-width: 210px; }
+    .handbook h2 { margin-top: 16px; }
+    .cards.three { grid-template-columns: 1fr; gap: 12px; }
+    .cards .card { padding: 12px 16px; }
+    .start-title { margin-top: 32px; }
+    nav.chips { margin-top: 20px; }
+    .tracks { display: block; margin-top: 8px; }
+    .track { border-bottom: 2px solid var(--line); }
+    .track > summary { min-height: 60px; }
+    .track > summary h2 { flex: 1; }
+    .track .thumb { flex: none; width: 72px; height: auto; }
+    .track .cover { display: none; } /* the small one in the row above stands in for it */
+    .track ul { margin: 0 0 12px; }
+    .track li:last-child { border-bottom: 0; }
+  }
+  @media print { .track .cover { display: block; } .track .thumb { display: none; } }
+  .next-page { margin-top: var(--section-pad); }
+</style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -86,25 +134,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="top">
   <section class="hero">
-    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <p class="track-back hand"><a class="hit" href="../">back to the home page</a></p>
     <h1 class="hand">everything I've written</h1>
     <p class="hero-body">The Analytics Engineer's Handbook on Substack, sorted by track.</p>
   </section>
 
   <!-- hard-coded, one track per topic; add each new post's <li> by hand -->
   <section id="posts" class="section">
-    <figure class="single-figure">
-      <picture class="drawing">
-        <source media="(max-width: 640px)" srcset="../assets/img/handbook-m.webp" width="800" height="909">
-        <img src="../assets/img/handbook.webp" alt="Written down, one post at a time: Mark points at the open AE Handbook, its contents sql, dbt, pipelines and spark, and a new post page, highlighted, that goes to your inbox" width="1200" height="615" loading="lazy">
-      </picture>
-    </figure>
-    <h2 class="hand" data-reveal>see every post, by track</h2>
-    <p>Stuck on a word? Look it up in the <a href="https://marklearndata.com/glossary/">glossary</a> on Learn Data.</p>
+    <div class="split handbook">
+      <figure class="single-figure">
+        <picture class="drawing">
+          <source media="(max-width: 640px)" srcset="../assets/img/handbook-m.webp" width="800" height="909">
+          <img src="../assets/img/handbook.webp" alt="Written down, one post at a time: Mark points at the open AE Handbook, its contents sql, dbt, pipelines and spark, and a new post page, highlighted, that goes to your inbox" width="1200" height="615" loading="lazy">
+        </picture>
+      </figure>
+      <div>
+        <h2 class="hand">the next post, in your inbox</h2>
+        <p><a class="btn hand" data-sketch="box" href="https://aehandbook.substack.com/" target="_blank" rel="noopener">subscribe on Substack, free</a></p>
+        <p>Stuck on a word? Look it up in the <a class="hit" href="https://marklearndata.com/glossary/">glossary</a> on Learn Data.</p>
+      </div>
+    </div>
+    <h2 class="hand start-title" data-reveal>start here</h2>
+    <div class="cards three" data-reveal-group>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">what an analytics engineer actually does</a></h3>
+        <p>The job, and no, not Account Executive.</p>
+      </div>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">SQL 101: the roadmap</a></h3>
+        <p>How I would learn SQL from the start.</p>
+      </div>
+      <div class="card lift" data-sketch="box">
+        <h3 class="hand"><a class="stretched" href="https://aehandbook.substack.com/p/component-of-a-technical-data-project" target="_blank" rel="noopener">a technical data project, part&nbsp;1</a></h3>
+        <p>From messy notebooks to clean projects.</p>
+      </div>
+    </div>
+    <nav class="chips" aria-label="Tracks">
+      <a href="#sql">sql and leetcode</a>
+      <a href="#dbt">dbt, 100 to 303</a>
+      <a href="#spark">spark</a>
+      <a href="#pipelines">pipelines</a>
+      <a href="#tools">tools and workflow</a>
+      <a href="#career">projects and career</a>
+    </nav>
     <div class="drawing-row tracks">
-      <figure class="track">
-        <img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
-        <figcaption class="hand">sql and leetcode</figcaption>
+      <details class="track fold" id="sql" open>
+        <summary><img class="thumb" src="../assets/img/confused-sql.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">sql and leetcode</h2></summary>
+        <a class="cover" href="https://aehandbook.substack.com/p/sql-101-the-roadmap" title="read: SQL 101: the roadmap" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">SQL 101: the roadmap</a></li>
           <li><a href="https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn" target="_blank" rel="noopener">I don't know what type of SQL to learn</a></li>
@@ -114,10 +190,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="https://aehandbook.substack.com/p/gaps-and-islands-part-2-the-scd2" target="_blank" rel="noopener">gaps and islands 2: the SCD2 table</a></li>
           <li><a href="https://aehandbook.substack.com/p/gaps-and-islands-part-3-the-row-number" target="_blank" rel="noopener">gaps and islands 3: the row number way</a></li>
         </ul>
-      </figure>
-      <figure class="track">
-        <img class="drawing" src="../assets/img/teach-dbt-202.webp" alt="A table model rebuilds all rows every single run; an incremental model adds only new rows where updated_at is past the max" width="1200" height="857" loading="lazy">
-        <figcaption class="hand">dbt, 100 to 303</figcaption>
+      </details>
+      <details class="track fold" id="dbt" open>
+        <summary><img class="thumb" src="../assets/img/teach-dbt-202.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">dbt, 100 to 303</h2></summary>
+        <a class="cover" href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" title="read: dbt 100: the foundations" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/teach-dbt-202.webp" alt="A table model rebuilds all rows every single run; an incremental model adds only new rows where updated_at is past the max" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">dbt 100: the foundations</a></li>
           <li><a href="https://aehandbook.substack.com/p/dbt-101-dbt-fundamental" target="_blank" rel="noopener">dbt 101: fundamentals</a></li>
@@ -128,10 +204,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="https://aehandbook.substack.com/p/dbt-302-dbt-jinja-and-macros" target="_blank" rel="noopener">dbt 302: Jinja and macros</a></li>
           <li><a href="https://aehandbook.substack.com/p/dbt-303-dbt-exposures" target="_blank" rel="noopener">dbt 303: exposures</a></li>
         </ul>
-      </figure>
-      <figure class="track">
-        <img class="drawing" src="../assets/img/teach-spark.webp" alt="Spark execution hierarchy: application, job, stage, task; four 128MB partitions feed executor cores — 1 partition = 1 task" width="1200" height="857" loading="lazy">
-        <figcaption class="hand">spark</figcaption>
+      </details>
+      <details class="track fold" id="spark" open>
+        <summary><img class="thumb" src="../assets/img/teach-spark.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">spark</h2></summary>
+        <a class="cover" href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" title="read: TL;DR 1: the basics" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/teach-spark.webp" alt="Spark execution hierarchy: application, job, stage, task; four 128MB partitions feed executor cores — 1 partition = 1 task" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-1" target="_blank" rel="noopener">TL;DR 1: the basics</a></li>
           <li><a href="https://aehandbook.substack.com/p/all-things-spark-tldr-part-2-rdd" target="_blank" rel="noopener">TL;DR 2: RDDs</a></li>
@@ -141,19 +217,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="https://aehandbook.substack.com/p/i-re-learn-spark-again-part-1" target="_blank" rel="noopener">I re-learn Spark (again), part 1</a></li>
           <li><a href="https://aehandbook.substack.com/p/i-re-learn-spark-again-part-2" target="_blank" rel="noopener">I re-learn Spark (again), part 2</a></li>
         </ul>
-      </figure>
-      <figure class="track">
-        <img class="drawing" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy">
-        <figcaption class="hand">pipelines</figcaption>
+      </details>
+      <details class="track fold" id="pipelines" open>
+        <summary><img class="thumb" src="../assets/img/teach-pipeline.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">pipelines</h2></summary>
+        <a class="cover" href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" title="read: zero-infra pipeline 1" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">zero-infra pipeline 1: WAL, Snowflake, Fivetran CDC</a></li>
           <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-02e" target="_blank" rel="noopener">zero-infra pipeline 2: dbt, run by Fivetran</a></li>
           <li><a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with-85c" target="_blank" rel="noopener">zero-infra pipeline 3: the two numbers that came out wrong</a></li>
         </ul>
-      </figure>
-      <figure class="track">
-        <img class="drawing" src="../assets/img/work-mac.webp" alt="Four laptops set up by hand, all different — versus one repo and four scripts, about 20 minutes" width="1200" height="857" loading="lazy">
-        <figcaption class="hand">tools and workflow</figcaption>
+      </details>
+      <details class="track fold" id="tools" open>
+        <summary><img class="thumb" src="../assets/img/work-mac.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">tools and workflow</h2></summary>
+        <a class="cover" href="https://aehandbook.substack.com/p/i-got-a-new-mac-and-refused-to-set" title="read: a Mac that sets itself up" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/work-mac.webp" alt="Four laptops set up by hand, all different — versus one repo and four scripts, about 20 minutes" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">pip, Poetry and uv</a></li>
           <li><a href="https://aehandbook.substack.com/p/i-got-a-new-mac-and-refused-to-set" target="_blank" rel="noopener">a Mac that sets itself up</a></li>
@@ -161,10 +237,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="https://aehandbook.substack.com/p/i-just-wanted-to-send-someone-an" target="_blank" rel="noopener">an ERD CLI and VS Code extension</a></li>
           <li><a href="https://aehandbook.substack.com/p/i-let-a-coding-agent-build-my-dashboard" target="_blank" rel="noopener">a coding agent built my dashboard, not the math</a></li>
         </ul>
-      </figure>
-      <figure class="track">
-        <img class="drawing" src="../assets/img/work-resume.webp" alt="Resume files named final, final v2, final real, versus a clean git history" width="1200" height="857" loading="lazy">
-        <figcaption class="hand">projects and career</figcaption>
+      </details>
+      <details class="track fold" id="career" open>
+        <summary><img class="thumb" src="../assets/img/work-resume.webp" alt="" width="1200" height="857" loading="lazy"><h2 class="hand">projects and career</h2></summary>
+        <a class="cover" href="https://aehandbook.substack.com/p/people-version-control-everything" title="read: version control your resume" target="_blank" rel="noopener"><img class="drawing" src="../assets/img/work-resume.webp" alt="Resume files named final, final v2, final real, versus a clean git history" width="1200" height="857" loading="lazy"></a>
         <ul>
           <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project" target="_blank" rel="noopener">a technical data project, part 1</a></li>
           <li><a href="https://aehandbook.substack.com/p/component-of-a-technical-data-project-59e" target="_blank" rel="noopener">a technical data project, part 2</a></li>
@@ -172,9 +248,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">what an analytics engineer actually does</a></li>
           <li><a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">Power BI or Tableau? wrong question</a></li>
         </ul>
-      </figure>
+      </details>
     </div>
+    <nav class="next-page hand" aria-label="More pages">
+      <a rel="prev" href="../built/"><span>previous</span>tools</a>
+      <a rel="next" href="../about/"><span>next</span>about</a>
+    </nav>
   </section>
+
+  <script>
+    (function () {
+      var phone = matchMedia('(max-width: 640px)');
+      var folds = Array.prototype.slice.call(document.querySelectorAll('.fold'));
+      function sync() {
+        folds.forEach(function (d, i) {
+          d.open = !phone.matches || i === 0;
+          d.firstElementChild.tabIndex = phone.matches ? 0 : -1;
+        });
+      }
+      folds.forEach(function (d) {
+        d.firstElementChild.addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); });
+      });
+      sync();
+      phone.addEventListener('change', sync);
+      // a link to a track opens it first, so the jump lands on its posts
+      function openTarget(hash) {
+        var d = hash && document.getElementById(hash.slice(1));
+        if (d && d.classList.contains('fold')) d.open = true;
+      }
+      document.querySelectorAll('.chips a').forEach(function (a) {
+        a.addEventListener('click', function () { openTarget(a.hash); });
+      });
+      addEventListener('hashchange', function () { openTarget(location.hash); });
+      openTarget(location.hash);
+    })();
+  </script>
 
   <!-- closing call: every page ends at the note -->
   <section class="section cta-final">
