@@ -816,10 +816,10 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .track-page .hero { text-align: left; }
 .track-page .hero h1, .track-page .hero-sub, .track-page .hero-body { text-align: left; margin-left: 0; }
 .track-page .hero:has(+ .section) { padding-bottom: 0; } /* the next section brings its own */
-.track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: none; margin: 22px 0 0; }
+.track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: none; margin: 22px 0 0; }
 .track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn { background: linear-gradient(var(--hi), var(--hi)) center / calc(100% - 8px) calc(100% - 8px) no-repeat; } /* the one filled button of a screen; the fill stays inside the drawn box */
 /* for/<track>/: the pitch on the left, the drawing on the right; the last row takes the height the drawing has left over */
-@media (max-width: 640px) { .track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } } /* under the button, on its left edge */
+.track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } /* when it wraps under the button, on its left edge */
 @media (min-width: 901px) {
   .track-page .hero:has(> .drawing) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--sp-7); }
   .track-page .hero > :not(.drawing) { grid-column: 1; }
@@ -903,7 +903,7 @@ body:has(.consent:not([hidden])) .q-nav { scroll-margin-bottom: 170px; } /* abov
 .scores .is-weakest::before { content: ""; position: absolute; inset: 2px 0; z-index: -1; background: var(--hi); transform-origin: left; }
 .take-courses ul { padding-left: 22px; margin: 0; }
 .take-courses a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
-.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 24px; }
+.quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-top: 24px; }
 /* a step slides in from the side it comes from; the result rows follow each other, then the highlight wipes over the weakest */
 .q, .scores li { animation: fade-in var(--dur-base) var(--ease-out) backwards; }
 @media (prefers-reduced-motion: no-preference) {
