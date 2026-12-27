@@ -631,6 +631,10 @@ a.card { display: block; text-decoration: none; color: inherit; }
   .split .quiz-tracks { justify-content: flex-start; gap: 12px; }
   .split .quiz-tracks .btn { font-size: 19px; padding: 12px 16px; } /* the three tracks fit one row */
 }
+@media (min-width: 641px) and (max-width: 900px) { /* one row here too */
+  .quiz-tracks { gap: 12px; }
+  .quiz-tracks .btn { font-size: 19px; padding: 12px 16px; }
+}
 @media (min-width: 901px) and (max-width: 1160px) {
   .split .quiz-tracks { gap: 8px; }
   .split .quiz-tracks .btn { font-size: 16px; padding: 12px 8px; }
@@ -860,6 +864,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .quiz h1 { font-size: clamp(32px, 6vw, 48px); margin: 0 0 12px; }
 .pick-prompt { font-size: 22px; margin: 24px 0 12px; }
 .pick { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 540px) { .pick { display: grid; width: max-content; } .pick .btn { text-align: center; } } /* three equal buttons, not two and one */
 .pick .btn[aria-pressed="true"] { border-color: var(--violet); background: #f5f3ff; }
 .q-head, .q, .q-nav, .quiz-result { max-width: 760px; }
 .q-head { margin-top: 20px; scroll-margin-top: 88px; } /* just under the sticky header */
@@ -892,7 +897,7 @@ body:has(.consent:not([hidden])) .q-nav { scroll-margin-bottom: 170px; } /* abov
 .scores .is-weakest { position: relative; isolation: isolate; }
 .scores .is-weakest::before { content: ""; position: absolute; inset: 2px 0; z-index: -1; background: var(--hi); transform-origin: left; }
 .take-courses ul { padding-left: 22px; margin: 0; }
-.take-courses a { display: inline-flex; align-items: center; min-height: 44px; }
+.take-courses a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 24px; }
 /* a step slides in from the side it comes from; the result rows follow each other, then the highlight wipes over the weakest */
 .q, .scores li { animation: fade-in var(--dur-base) var(--ease-out) backwards; }
