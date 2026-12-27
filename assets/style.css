@@ -246,6 +246,9 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
   color: var(--ink);
   background: linear-gradient(100deg, transparent 2%, var(--hi) 4%, var(--hi) 96%, transparent 98%) center / 100% 1.5em no-repeat;
 }
+@media (max-width: 640px) { /* in the phone menu the mark is a whole row, so it lines up with the other rows and starts under the word */
+  .site-header .site-nav a[aria-current] { margin-inline: 0; padding-inline: 4px; background-image: linear-gradient(var(--hi), var(--hi)); }
+}
 
 /* .brand-short: a second, short name in .brand, shown on phones only, where the full name is for screen readers (aria-hidden on the short one) */
 .brand .brand-short { display: none; }
@@ -254,7 +257,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 }
 
 /* the eco bar: a switch between the two sites, above the header. It scrolls away; only the header sticks.
-   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · 1:1</span></a> */
+   <a class="hit" href="…">Mark Mentorship<span class="eco-what"> · one-on-one</span></a> */
 .eco-bar {
   position: relative;
   z-index: calc(var(--z-header) + 1); /* its tap overlay reaches into the header's top padding */
@@ -274,7 +277,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
 .eco-bar .hit::after { inset: 0 0 -18px; width: auto; height: auto; transform: none; } /* 26 + 18: above the bar there is no screen to tap */
 
 @media (max-width: 640px) { .eco-bar { gap: 4px; padding: 0 4px; } .eco-bar a { padding: 0 6px; } }
-@media (max-width: 359px) { .eco-bar .eco-what { display: none; } }
+@media (max-width: 439px) { .eco-bar .eco-what { display: none; } } /* both descriptors need 425px */
 
 /* cookie choice: a low strip in the corner, never a wall in front of the page */
 .consent {
@@ -341,6 +344,7 @@ details[open] > :not(summary) { animation: base-fade var(--dur-fast) var(--ease-
   .btn-quiet { min-height: 0; padding: 0; }
   .lift { transform: none !important; }
   .js-reveal [data-reveal], .js-reveal [data-reveal-group] > * { opacity: 1 !important; transform: none !important; }
+  .js-reveal [data-reveal] { transition: none; } /* shown at once: the paper does not wait for a fade */
   details[open] > :not(summary) { animation: none; }
   details::details-content { content-visibility: visible; block-size: auto; } /* closed answers, when no script opened them */
 }
@@ -758,8 +762,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
     border-bottom: 1px solid rgba(17, 17, 17, 0.12);
   }
   .site-nav a:last-child { border-bottom: none; }
-  /* in the drawer the mark is a whole row, so it lines up with the other rows and starts under the word */
-  .site-header .site-nav a[aria-current] { margin-inline: 0; padding-inline: 4px; background-image: linear-gradient(var(--hi), var(--hi)); }
   .site-nav a:focus-visible { outline-offset: 2px; }
   [id] { scroll-margin-top: calc(100px - var(--section-pad)); }
   .brand { font-size: 18px; gap: 8px; min-width: 0; }
