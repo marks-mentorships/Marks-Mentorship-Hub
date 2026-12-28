@@ -32,7 +32,26 @@
   }
   .handbook .drawing { margin-top: 0; }
   .handbook .btn { margin-block: 8px; }
-  .start-title { margin-top: 48px; }
+  .start-title { margin-top: 0; }
+  /* start here: three numbered cards */
+  .cards.three { counter-reset: start; }
+  .cards.three .card { counter-increment: start; }
+  .cards.three .card h3::before { content: counter(start); display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; margin-right: 0.4em; border-radius: 50%; background: var(--hi); line-height: 1; }
+  /* the six tracks: a paper card each, on a band */
+  #posts > .shelves { margin: var(--section-pad) 0 0; padding-block: 40px var(--section-pad); }
+  .shelves nav.chips { margin-top: 0; }
+  .shelves .chips a { background: var(--bg); }
+  .track { padding: 16px 18px 10px; border: 2px solid var(--ink); border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); }
+  .track ul { margin: 8px -8px 0; }
+  .track li:last-child { border-bottom: 0; }
+  .track li a { justify-content: space-between; gap: 12px; padding: 6px 8px; border-radius: 6px; text-decoration: none; }
+  .track li a::after { content: "\2192"; flex: none; color: var(--blue); opacity: 0; }
+  .track li a:hover, .track li a:focus-visible { background: var(--tint); color: var(--ink); }
+  .track li a:hover::after, .track li a:focus-visible::after { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) { .track { transition: box-shadow var(--dur-base) var(--ease-out); } .track:hover { box-shadow: var(--paper-up); } .track li a::after { transition: opacity var(--dur-fast) var(--ease-out); } }
+  @media print { .track { box-shadow: none; } }
+  .tracks { align-items: stretch; }
+  .track img.drawing { padding: 0; border-radius: 0; box-shadow: none; rotate: none; } /* the card is the paper: its drawing lies flat in it */
   .cards.three { margin-top: 12px; }
   .cards .card h3 { font-size: 21px; text-wrap: balance; }
   nav.chips { margin-top: 32px; }
@@ -43,7 +62,7 @@
   .track .cover { display: block; }
   .track .drawing { margin-top: 0; }
   .track li { margin: 0; border-bottom: 1px solid var(--line); }
-  .track li a { display: flex; align-items: center; min-height: 44px; padding: 6px 0; }
+  .track li a { display: flex; align-items: center; min-height: 44px; }
   @media (min-width: 641px) {
     .track .thumb { display: none; }
   }
@@ -68,6 +87,7 @@
   }
   @media print { .track .cover { display: block; } .track .thumb { display: none; } }
   .next-page { margin-top: var(--section-pad); }
+  @media (max-width: 640px) { .tracks { gap: 12px; } .track { padding: 4px 14px; } .track[open] { padding-bottom: 10px; } }
 </style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -152,7 +172,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </figure>
       <div>
         <h2 class="hand">the next post, in your inbox</h2>
-        <p><a class="btn hand" data-sketch="box" href="https://aehandbook.substack.com/" target="_blank" rel="noopener">subscribe on Substack, free</a></p>
+        <p><a class="btn hand btn-fill" data-sketch="box" href="https://aehandbook.substack.com/" target="_blank" rel="noopener">subscribe on Substack, free</a></p>
         <p>Stuck on a word? Look it up in the <a class="hit" href="https://marklearndata.com/glossary/">glossary</a> on Learn Data.</p>
       </div>
     </div>
@@ -172,6 +192,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <p>From messy notebooks to clean projects.</p>
       </div>
     </div>
+    <div class="band shelves">
     <nav class="chips" aria-label="Tracks">
       <a href="#sql">sql and leetcode</a>
       <a href="#dbt">dbt, 100 to 303</a>
@@ -252,6 +273,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li><a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">Power BI or Tableau? wrong question</a></li>
         </ul>
       </details>
+    </div>
     </div>
     <nav class="next-page hand" aria-label="More pages">
       <a rel="prev" href="../built/"><span>previous</span>tools</a>
