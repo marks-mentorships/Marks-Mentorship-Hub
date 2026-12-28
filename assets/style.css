@@ -693,6 +693,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 }
 /* a band: the tint runs to both edges of the window, the content stays in the column. The closing block of every page is one */
 .band, .cta-final { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
+@media (min-width: 1100px) { #projects .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* six repos: 3 + 3, not 4 + 2 */
 /* a band inside a section (the first part of a subpage): it starts where the section does */
 .section > .band { margin: calc(-1 * var(--section-pad)) 0 var(--section-pad); padding-block: var(--section-pad); }
 /* the filled button: ink, and the ink stays inside the drawn box */
@@ -700,12 +701,14 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   background: linear-gradient(var(--ink), var(--ink)) center / calc(100% - 6px) calc(100% - 6px) no-repeat;
   color: var(--bg);
 }
+.quiz button.btn-big { background-size: calc(100% - 4px) calc(100% - 4px); } /* its drawn box is 2px wider than the button */
 :is(.btn-fill, .cta-final .btn-big, .track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn):not(.sketched) { background-size: 100% 100%; }
 :is(.btn-fill, .cta-final .btn-big, .track-actions .btn-big, .quiz-actions .btn):hover { color: var(--bg); }
 /* paper: a box is white and casts a soft shadow; a drawing on a band is a sheet laid down by hand */
 .card, .quotes blockquote, .stats li { background: var(--bg); box-shadow: var(--paper); }
-:is(.band, .cta-final) .drawing img { padding: 12px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); rotate: -1deg; }
-@media (max-width: 640px) { :is(.band, .cta-final) .drawing img { padding: 8px; } }
+:is(.band, .cta-final) :is(.drawing img, img.drawing) { padding: 12px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); rotate: -1deg; }
+@media (max-width: 640px) { :is(.band, .cta-final) :is(.drawing img, img.drawing) { padding: 8px; } }
+@media (max-width: 640px) { :is(.band, .cta-final) img.drawing { rotate: none; } } /* as wide as the phone: a turned sheet would stick out and the page would scroll sideways */
 
 /* home: the proof is a band inside the first section; the note form is a card */
 .home > .hero { padding-bottom: 0; }
@@ -727,8 +730,8 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 }
 @media print {
   .band, .cta-final { background: none; box-shadow: none; clip-path: none; }
-  .card, .quotes blockquote, .stats li, .home .contrib, :is(.band, .cta-final) .drawing img, .home .note-builder { box-shadow: none; }
-  :is(.band, .cta-final) .drawing img { rotate: none; }
+  .card, .quotes blockquote, .stats li, .home .contrib, :is(.band, .cta-final) :is(.drawing img, img.drawing), .home .note-builder { box-shadow: none; }
+  :is(.band, .cta-final) :is(.drawing img, img.drawing) { rotate: none; }
 }
 
 /* footer */
@@ -862,6 +865,8 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .track-page .hero { text-align: left; }
 .track-page .hero h1, .track-page .hero-sub, .track-page .hero-body { text-align: left; margin-left: 0; }
 .track-page .hero:has(+ .section) { padding-bottom: 0; } /* the next section brings its own */
+.track-page .hero:has(.track-actions):has(+ .band) { padding-bottom: 32px; } /* a band is tinted from its first pixel: the room has to come from here */
+@media (max-width: 640px) { .track-page .hero:not(:has(.track-actions)):is(:has(+ .band), :has(+ .section > .band:first-child)) { padding-bottom: 24px; } }
 .track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: none; margin: 22px 0 0; }
 /* for/<track>/: the pitch on the left, the drawing on the right; the last row takes the height the drawing has left over */
 .track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } /* when it wraps under the button, on its left edge */
