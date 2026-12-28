@@ -3,4 +3,5 @@ drawing/package-lock.json
 .DS_Store
 images/
 drawing/*.png
+drawing/*.webp
 assets/*.tmp

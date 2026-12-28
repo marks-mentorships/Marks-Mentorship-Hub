@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://markmentorship.com/assets/img/og.png">
 <link rel="canonical" href="https://markmentorship.com/for/data-engineer/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Patrick+Hand&display=swap" rel="stylesheet">
+<!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
+<script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
+<link rel="preload" href="../../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css">
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -55,12 +55,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="../../">
     <img src="../../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -83,15 +84,68 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="top">
   <section class="hero">
-    <p class="track-back hand"><a href="../../">back to the home page</a></p>
-    <h1 class="hand">1:1 mentorship for data engineers</h1>
+    <p class="track-back hand"><a class="hit" href="../../">back to the home page</a></p>
+    <h1 class="hand"><span class="ratio">1:1</span> mentorship for data engineers</h1>
     <p class="hero-sub hand">Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
     <p class="hero-body">If you're aiming at data engineer: I help you practice pipelines and infrastructure, build a GitHub that proves your resume, and write a LinkedIn note that names where you're stuck. Start with the 10-minute check, then carry the result into your note.</p>
     <p class="track-actions">
       <a class="btn btn-big hand" data-sketch="box" href="../../quiz.html?track=de">take the 10-minute check</a>
-      <a class="btn btn-big hand" data-sketch="box" href="../../?aiming=data%20engineer#note">build your LinkedIn note</a>
+      <a class="btn-quiet" href="../../?aiming=data%20engineer#note">build your LinkedIn note</a>
     </p>
+    <picture class="drawing">
+      <source media="(max-width: 640px), (min-width: 901px)" srcset="../../assets/img/track-de-m.webp" width="1100" height="1420">
+      <img src="../../assets/img/track-de.webp" alt="A stick figure, stuck on the bank of a river, and four stepping stones to cross it: sql, python, pipelines and spark and git. The last arrow points to data engineer, highlighted" width="1600" height="820">
+    </picture>
   </section>
+
+  <section class="section band">
+    <h2 class="hand" data-reveal>the four topics</h2>
+    <p data-reveal>The check asks three questions on each one, then names your weakest.</p>
+    <div class="cards four" data-reveal-group>
+      <div class="card" data-sketch="box">
+        <h3 class="hand">sql</h3>
+        <p>Joins, NULLs and window functions: where a query runs fine and still gives the wrong number.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <h3 class="hand">python</h3>
+        <p>Lists, generators and lambdas: read a script and know what it prints before you run it.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <h3 class="hand">pipelines &amp; spark</h3>
+        <p>Lazy plans, skewed joins and safe reruns: load a day twice and still get the same table.</p>
+      </div>
+      <div class="card" data-sketch="box">
+        <h3 class="hand">git</h3>
+        <p>Rebase, reset and .gitignore: fix a mistake without losing anyone's work.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="hand" data-reveal>people I've taught, and what they built</h2>
+    <div class="cards track-proof" data-reveal-group>
+      <blockquote data-sketch="box">
+        <p>“Mark is the kind of mentor that will push you forward and is very critical of your work — he will not let you look back on failures without lessons attached. I believe working with Mark is the fastest way to level up your skills in a corporate setting.”</p>
+        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/gwennienguyen/" target="_blank" rel="noopener">Gwen Nguyen</a> — Cloud &amp; Data Engineer Intern @ Arch Insurance</footer>
+      </blockquote>
+      <div class="card lift" data-sketch="box">
+        <img class="shot" src="../../assets/img/proj-skytrax.webp" alt="A hand-drawn dbt lineage: stg, int_cleaned, three dims, fct_review highlighted and tested one row per review_id, then agg_airlines and the Spirit dashboard" width="800" height="450" loading="lazy">
+        <h3 class="hand"><a class="stretched" href="https://github.com/MarkPhamm/skytrax_reviews" target="_blank" rel="noopener">skytrax_reviews</a></h3>
+        <p class="aside">Mark + mentees</p>
+        <p>The shared pipeline: scraper, S3, Snowflake, a dbt star schema, Terraform and slim CI/CD.</p>
+      </div>
+    </div>
+    <p class="more-link hand"><a href="../../proof/">read all the feedback</a> <a href="../../projects/">see every project</a></p>
+  </section>
+
+  <!-- closing call: every page ends at the note -->
+  <section class="section cta-final">
+    <h2 class="hand" data-reveal>the note is the application</h2>
+    <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
+    <p><a class="btn btn-big hand" data-sketch="box" href="../../?aiming=data%20engineer#note">write your note</a></p>
+    <p class="aside"><a class="hit" href="../../quiz.html?track=de">not sure where you're stuck? take the 10-minute check</a></p>
+  </section>
+
 </main>
 
 <footer class="site-footer hand">

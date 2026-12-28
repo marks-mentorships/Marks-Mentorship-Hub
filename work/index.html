@@ -18,10 +18,64 @@
 <link rel="canonical" href="https://markmentorship.com/work/">
 <!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+  /* .trio: three drawings in one place, picked by the tabs the script adds. Without JS it stays a row of three */
+  .trio.is-tabs { align-items: center; gap: 8px; }
+  .trio.is-tabs > figure { grid-row: 2; grid-column: 1 / -1; opacity: 0; visibility: hidden; transition: opacity var(--dur-fast) var(--ease-out), visibility var(--dur-fast); }
+  .trio.is-tabs > figure.is-shown { opacity: 1; visibility: visible; }
+  .trio.is-tabs > .chips { grid-column: 1 / -1; }
+  .trio.is-tabs .drawing { margin-top: 0; }
+  @media (min-width: 901px) { /* the text and the tabs on the left, the drawing on the right */
+    .pick-one:has(.is-tabs) { display: grid; grid-template-columns: 340px minmax(0, 1fr); grid-template-rows: repeat(5, auto) 1fr; column-gap: 48px; }
+    .pick-one:has(.is-tabs) > * { grid-column: 1; }
+    .trio.is-tabs { display: contents; }
+    .trio.is-tabs > .chips { grid-column: 1; flex-direction: column; margin-block: 8px 16px; }
+    .trio.is-tabs > figure { grid-row: 1 / -1; grid-column: 2; align-self: center; }
+    .kitchen .drawing { max-width: 600px; }
+  }
+  /* .fold: shut on a phone, a plain block from 641px up. It ships open, and the script at its end shuts it, so without JS all of it shows */
+  .fold > summary :is(h2, h3) { margin: 0; }
+  @media (min-width: 641px) {
+    .fold > summary { cursor: default; }
+    .fold > summary:hover { color: inherit; }
+    .fold > summary:active { transform: none; }
+    .fold > summary::after { content: none; }
+    .fold[open] > :not(summary) { animation: none; } /* it never opens or shuts here */
+  }
+  .rules-fold { margin-top: 40px; }
+  .kitchen { margin-top: 32px; }
+  .courses-fold { margin-top: 48px; }
+  #courses { margin-top: 24px; scroll-margin-top: 100px; }
+  @media (min-width: 641px) {
+    .kitchen > summary { justify-content: center; }
+    .kitchen .single-figure { margin-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .hero .chips { order: 2; margin-top: 18px; }
+    #work .single-figure, #work .drawing { margin-top: 0; }
+    #for .cards { grid-template-columns: 1fr; gap: 14px; margin-top: 20px; }
+    #for .card { padding: 14px 18px; }
+    .topics { gap: 14px 22px; margin-top: 12px; } /* the tap areas are 47px tall: the rows keep clear of each other */
+    .rules-fold, .kitchen, .courses-fold { margin-top: 16px; }
+    .fold > summary h3 { font-size: 19px; } /* one line at 390px */
+    .more-link { margin-top: 12px; font-size: 19px; }
+    #work .drawing { max-width: 310px; }
+    .kitchen .single-figure, .kitchen .drawing { margin-top: 0; }
+    /* three equal tabs over a drawing that runs edge to edge */
+    .trio.is-tabs { grid-template-columns: minmax(0, 1fr); }
+    .trio.is-tabs > .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .trio.is-tabs > .chips button { justify-content: center; padding: 4px 6px; font-size: 17px; line-height: 1.2; white-space: normal; }
+    .trio.is-tabs .drawing { width: calc(100% + 32px); max-width: none; margin-inline: -16px; }
+  }
+  @media print {
+    .trio.is-tabs { display: block; }
+    .trio.is-tabs > figure { opacity: 1; visibility: visible; break-inside: avoid; }
+    .pick-one:has(.is-tabs) { display: block; }
+  }
+  .next-page { margin-top: var(--section-pad); }
+</style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -59,12 +113,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="../">
     <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -87,9 +142,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="top">
   <section class="hero">
-    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <p class="track-back hand"><a class="hit" href="../">back to the home page</a></p>
     <h1 class="hand">what we work on</h1>
     <p class="hero-body">Everything comes back to two questions. The copy-paste test: could 1,000 other candidates paste this line unchanged? The only-me test: what is true about you that isn't true about them?</p>
+    <nav class="chips" aria-label="On this page">
+      <a href="#work">the two tests</a>
+      <a href="#for">who it's for</a>
+      <a href="#playbook">the playbook</a>
+      <a href="#teach">what you learn</a>
+    </nav>
   </section>
 
   <section id="work" class="section">
@@ -99,6 +160,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <img src="../assets/img/tests.webp" alt="Copy-paste test: passionate about data, strong team player, a line 1,000 candidates share. Only-me test: built github.com/an-sql/metro-dbt, a line only one person can write, highlighted" width="1200" height="615" loading="lazy">
       </picture>
     </figure>
+  </section>
+
+  <!-- who it's for -->
+  <section id="for" class="section band">
+    <h2 class="hand" data-reveal>who it's for</h2>
+    <p data-reveal>Students and early-career people aiming at one of three tracks. You don't need experience: you need reps.</p>
+    <div class="cards three" data-reveal-group>
+      <a class="card lift" data-sketch="box" href="../for/data-analyst/">
+        <h3 class="hand">data analyst</h3>
+        <p>SQL, dashboards people actually use, and analysis that answers a business question nobody asked you to answer.</p>
+      </a>
+      <a class="card lift" data-sketch="box" href="../for/analytics-engineer/">
+        <h3 class="hand">analytics engineer</h3>
+        <p>dbt, warehouses, tested models, and pipelines that turn raw data into decisions.</p>
+      </a>
+      <a class="card lift" data-sketch="box" href="../for/data-engineer/">
+        <h3 class="hand">data engineer</h3>
+        <p>Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
+      </a>
+    </div>
+    <details class="fold kitchen" open>
+      <summary><h3 class="hand">where each track sits in the kitchen</h3></summary>
+      <figure class="single-figure">
+        <a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">
+          <img class="drawing" src="../assets/img/for-tracks.webp" alt="DE hunts and hauls the data in, AE cooks it, DA and DS run the dining room" width="1200" height="857" loading="lazy">
+        </a>
+      </figure>
+    </details>
+  </section>
+
+  <!-- the playbook -->
+  <section id="playbook" class="section">
+    <h2 class="hand" data-reveal>the playbook</h2>
     <ul class="topics hand">
       <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality" target="_blank" rel="noopener">mentality</a></li>
       <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/linkedin" target="_blank" rel="noopener">LinkedIn profile</a></li>
@@ -109,119 +203,149 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <li data-sketch="underline"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/projects" target="_blank" rel="noopener">projects</a></li>
     </ul>
     <p class="aside">The whole playbook is public on GitHub. The mentorship is where we apply it to you.</p>
-    <h2 class="hand rules-title">rules you'll hear a lot</h2>
-    <ul class="rules hand">
-      <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/projects" target="_blank" rel="noopener">“a project is the only part of your application that isn't a claim.”</a></li>
-      <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/2-play-it-like-poker" target="_blank" rel="noopener">“could you defend this claim for 10 minutes while a senior engineer drills into it?”</a></li>
-      <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/0-apply-like-tinder" target="_blank" rel="noopener">“a Super Like on everything is the same as a Super Like on nothing.”</a></li>
-    </ul>
+    <details class="fold rules-fold" open>
+      <summary><h2 class="hand">rules you'll hear a lot</h2></summary>
+      <ul class="rules hand">
+        <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/projects" target="_blank" rel="noopener">“a project is the only part of your application that isn't a claim.”</a></li>
+        <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/2-play-it-like-poker" target="_blank" rel="noopener">“could you defend this claim for 10 minutes while a senior engineer drills into it?”</a></li>
+        <li><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/0-apply-like-tinder" target="_blank" rel="noopener">“a Super Like on everything is the same as a Super Like on nothing.”</a></li>
+      </ul>
+    </details>
   </section>
 
   <!-- the confusion -->
-  <section id="confused" class="section">
-    <h2 class="hand" data-reveal>sound familiar?</h2>
-    <p data-reveal>MySQL or Postgres? Power BI or Tableau? pip or uv? Everyone starting out freezes at the same tool choices — and none of them is the real question. The principles transfer; we pick one stack and move.</p>
-    <div class="drawing-row three" data-reveal-group>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn" target="_blank" rel="noopener">
-          <img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">which SQL? a query is a query</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">
-          <img class="drawing" src="../assets/img/confused-bi.webp" alt="The BI tool changes every few years; the principles — accurate, clear, empowering, succinct — don't" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">Power BI or Tableau? wrong question</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">
-          <img class="drawing" src="../assets/img/confused-pip.webp" alt="pip for quick scripts, Poetry for long-lived projects, uv for speed" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">pip, Poetry or uv? each has one job</figcaption>
-      </figure>
+  <section id="confused" class="section band">
+    <div class="pick-one">
+      <h2 class="hand" data-reveal>sound familiar?</h2>
+      <p data-reveal>MySQL or Postgres? Power BI or Tableau? pip or uv? Everyone starting out freezes at the same tool choices — and none of them is the real question. The principles transfer; we pick one stack and move.</p>
+      <div class="drawing-row three trio">
+        <figure data-tab="which SQL?">
+          <a href="https://aehandbook.substack.com/p/i-dont-know-what-type-of-sql-to-learn" target="_blank" rel="noopener">
+            <img class="drawing" src="../assets/img/confused-sql.webp" alt="MySQL, PostgreSQL, Oracle, SQL Server — which one do I learn? Just learn ANSI SQL" width="1200" height="857" loading="lazy">
+          </a>
+          <figcaption class="hand">which SQL? a query is a query</figcaption>
+        </figure>
+        <figure data-tab="Power BI or Tableau?">
+          <a href="https://aehandbook.substack.com/p/power-bi-or-tableau-wrong-question" target="_blank" rel="noopener">
+            <img class="drawing" src="../assets/img/confused-bi.webp" alt="The BI tool changes every few years; the principles — accurate, clear, empowering, succinct — don't" width="1200" height="857" loading="lazy">
+          </a>
+          <figcaption class="hand">Power BI or Tableau? wrong question</figcaption>
+        </figure>
+        <figure data-tab="pip, Poetry or uv?">
+          <a href="https://aehandbook.substack.com/p/understanding-pip-poetry-and-uv" target="_blank" rel="noopener">
+            <img class="drawing" src="../assets/img/confused-pip.webp" alt="pip for quick scripts, Poetry for long-lived projects, uv for speed" width="1200" height="857" loading="lazy">
+          </a>
+          <figcaption class="hand">pip, Poetry or uv? each has one job</figcaption>
+        </figure>
+      </div>
+      <!-- why the mentorship exists -->
+      <p data-reveal>I've been exactly here. I struggled hard, with no direction.</p>
+      <p class="pull hand" data-reveal><span data-sketch="highlight">I built this so you don't make the same mistake.</span></p>
     </div>
-    <!-- why the mentorship exists -->
-    <p data-reveal>I've been exactly here. I struggled hard, with no direction.</p>
-    <p class="pull hand" data-reveal><span data-sketch="highlight">I built this so you don't make the same mistake.</span></p>
-  </section>
-
-  <!-- who it's for -->
-  <section id="for" class="section">
-    <h2 class="hand" data-reveal>who it's for</h2>
-    <p data-reveal>Students and early-career people aiming at one of three tracks. You don't need experience: you need reps.</p>
-    <div class="cards three" data-reveal-group>
-      <a class="card" data-sketch="box" href="../for/data-analyst/">
-        <h3 class="hand">data analyst</h3>
-        <p>SQL, dashboards people actually use, and analysis that answers a business question nobody asked you to answer.</p>
-      </a>
-      <a class="card" data-sketch="box" href="../for/analytics-engineer/">
-        <h3 class="hand">analytics engineer</h3>
-        <p>dbt, warehouses, tested models, and pipelines that turn raw data into decisions.</p>
-      </a>
-      <a class="card" data-sketch="box" href="../for/data-engineer/">
-        <h3 class="hand">data engineer</h3>
-        <p>Ingestion, orchestration, streaming, and infrastructure that keeps running after you log off.</p>
-      </a>
-    </div>
-    <figure class="single-figure">
-      <a href="https://aehandbook.substack.com/p/i-tell-people-im-an-ae-so-wtf-does" target="_blank" rel="noopener">
-        <img class="drawing" src="../assets/img/for-tracks.webp" alt="DE hunts and hauls the data in, AE cooks it, DA and DS run the dining room" width="1200" height="857" loading="lazy">
-      </a>
-      <figcaption class="hand">where each track sits in the kitchen</figcaption>
-    </figure>
   </section>
 
   <!-- what i'll teach you -->
   <section id="teach" class="section">
-    <h2 class="hand" data-reveal>what I'll teach you</h2>
-    <p data-reveal>From the fundamentals to Spark: the SQL that solves 80% of problems, dbt and the modern warehouse, ingestion pipelines with zero infrastructure, and Spark for when the data outgrows one machine. It's all written down in the handbook — the mentorship is applying it to your project.</p>
-    <div class="drawing-row three" data-reveal-group>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">
-          <img class="drawing" src="../assets/img/work-sql.webp" alt="SQL roadmap staircase from beginner to proficient; intermediate solves 80 percent of problems" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">sql 101: a roadmap, not a course list</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">
-          <img class="drawing" src="../assets/img/teach-dbt.webp" alt="Raw data lands in the warehouse from Salesforce, HubSpot, Postgres; dbt is the T in ELT" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">dbt 100: the T in ELT</figcaption>
-      </figure>
-      <figure>
-        <a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">
-          <img class="drawing" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy">
-        </a>
-        <figcaption class="hand">pipelines 101: zero infrastructure</figcaption>
-      </figure>
+    <div class="pick-one">
+      <h2 class="hand" data-reveal>what I'll teach you</h2>
+      <p data-reveal>From the fundamentals to Spark: the SQL that solves 80% of problems, dbt and the modern warehouse, ingestion pipelines with zero infrastructure, and Spark for when the data outgrows one machine. It's all written down in the handbook — the mentorship is applying it to your project.</p>
+      <div class="drawing-row three trio">
+        <figure data-tab="sql 101">
+          <a href="https://aehandbook.substack.com/p/sql-101-the-roadmap" target="_blank" rel="noopener">
+            <img class="drawing" src="../assets/img/work-sql.webp" alt="SQL roadmap staircase from beginner to proficient; intermediate solves 80 percent of problems" width="1200" height="857" loading="lazy">
+          </a>
+          <figcaption class="hand">sql 101: a roadmap, not a course list</figcaption>
+        </figure>
+        <figure data-tab="dbt 100">
+          <a href="https://aehandbook.substack.com/p/dbt-100-dbt-foundations" target="_blank" rel="noopener">
+            <img class="drawing" src="../assets/img/teach-dbt.webp" alt="Raw data lands in the warehouse from Salesforce, HubSpot, Postgres; dbt is the T in ELT" width="1200" height="857" loading="lazy">
+          </a>
+          <figcaption class="hand">dbt 100: the T in ELT</figcaption>
+        </figure>
+        <figure data-tab="pipelines 101">
+          <a href="https://aehandbook.substack.com/p/i-rebuilt-my-ingestion-pipeline-with" target="_blank" rel="noopener">
+            <img class="drawing" src="../assets/img/teach-pipeline.webp" alt="Neon Postgres to Snowflake through the WAL, CDC and Fivetran — read the log, not the tables" width="1200" height="857" loading="lazy">
+          </a>
+          <figcaption class="hand">pipelines 101: zero infrastructure</figcaption>
+        </figure>
+      </div>
     </div>
-    <h3 class="hand" data-reveal>hands-on courses you'll work through</h3>
-    <p data-reveal>Command-line courses: you write the code or run the commands, a checker grades it, and you fix it until it passes. dbt, Airflow and Spark are built with Vu Trinh: 104 exercises, from your first model to production patterns.</p>
-    <div class="drawing-row three" data-reveal-group>
-      <figure>
-        <img class="drawing" src="../assets/img/course-dbt.webp" alt="dbt lineage from raw csv through stg__orders and int_order_payments to fct_orders with 99 rows; the dbt-learn check fails, then passes after the fix" width="1200" height="675" loading="lazy">
-        <figcaption class="hand">learn dbt: 8 stages, 37 exercises</figcaption>
-      </figure>
-      <figure>
-        <img class="drawing" src="../assets/img/course-airflow.webp" alt="Airflow DAG extract, transform, load; load retries twice with a 5 second delay and succeeds on try 3" width="1200" height="675" loading="lazy">
-        <figcaption class="hand">learn airflow: 32 exercises</figcaption>
-      </figure>
-      <figure>
-        <img class="drawing" src="../assets/img/course-spark.webp" alt="Spark broadcast join: the small orders table is copied to three executors, each joins its own lineitem partition with no shuffle" width="1200" height="675" loading="lazy">
-        <figcaption class="hand">learn spark: 35 exercises</figcaption>
-      </figure>
-    </div>
+    <details class="fold courses-fold" open>
+      <summary><h3 class="hand">hands-on courses you'll work through</h3></summary>
+      <div class="pick-one">
+        <p>Command-line courses: you write the code or run the commands, a checker grades it, and you fix it until it passes. dbt, Airflow and Spark are built with Vu Trinh: 104 exercises, from your first model to production patterns.</p>
+        <div class="drawing-row three trio">
+          <figure data-tab="learn dbt">
+            <img class="drawing" src="../assets/img/course-dbt.webp" alt="dbt lineage from raw csv through stg__orders and int_order_payments to fct_orders with 99 rows; the dbt-learn check fails, then passes after the fix" width="1200" height="675" loading="lazy">
+            <figcaption class="hand">learn dbt: 8 stages, 37 exercises</figcaption>
+          </figure>
+          <figure data-tab="learn airflow">
+            <img class="drawing" src="../assets/img/course-airflow.webp" alt="Airflow DAG extract, transform, load; load retries twice with a 5 second delay and succeeds on try 3" width="1200" height="675" loading="lazy">
+            <figcaption class="hand">learn airflow: 32 exercises</figcaption>
+          </figure>
+          <figure data-tab="learn spark">
+            <img class="drawing" src="../assets/img/course-spark.webp" alt="Spark broadcast join: the small orders table is copied to three executors, each joins its own lineitem partition with no shuffle" width="1200" height="675" loading="lazy">
+            <figcaption class="hand">learn spark: 35 exercises</figcaption>
+          </figure>
+        </div>
+      </div>
+    </details>
     <p id="courses" data-reveal>The 17 hands-on courses live on Learn Data, next to the comics and the cheat sheets.</p>
-    <p class="more-link hand"><a href="https://marklearndata.com/courses/" target="_blank" rel="noopener">see the courses on marklearndata.com</a></p>
+    <p class="more-link hand"><a href="https://marklearndata.com/courses/">see the courses on marklearndata.com</a></p>
+    <nav class="next-page hand" aria-label="More pages">
+      <a rel="prev" href="../projects/"><span>previous</span>projects</a>
+      <a rel="next" href="../built/"><span>next</span>tools</a>
+    </nav>
   </section>
+
+  <script>
+    (function () {
+      var phone = matchMedia('(max-width: 640px)');
+      var folds = Array.prototype.slice.call(document.querySelectorAll('.fold'));
+      function sync() {
+        folds.forEach(function (d) {
+          d.open = !phone.matches;
+          d.firstElementChild.tabIndex = phone.matches ? 0 : -1;
+        });
+      }
+      folds.forEach(function (d) {
+        d.firstElementChild.addEventListener('click', function (e) { if (!phone.matches) e.preventDefault(); });
+      });
+      sync();
+      phone.addEventListener('change', sync);
+    })();
+    // each row of three drawings becomes one drawing at a time, picked by its tab
+    document.querySelectorAll('.trio').forEach(function (row) {
+      var figures = Array.prototype.slice.call(row.children);
+      var bar = document.createElement('div');
+      bar.className = 'chips';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Pick a drawing');
+      figures.forEach(function (figure, i) {
+        var tab = document.createElement('button');
+        tab.type = 'button';
+        tab.textContent = figure.getAttribute('data-tab');
+        tab.addEventListener('click', function () { show(i); });
+        bar.appendChild(tab);
+      });
+      function show(n) {
+        figures.forEach(function (figure, i) {
+          figure.classList.toggle('is-shown', i === n);
+          bar.children[i].setAttribute('aria-pressed', String(i === n));
+        });
+      }
+      row.insertBefore(bar, row.firstChild);
+      row.classList.add('is-tabs');
+      show(0);
+    });
+  </script>
 
   <!-- closing call: every page ends at the note -->
   <section class="section cta-final">
     <h2 class="hand" data-reveal>the note is the application</h2>
     <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
     <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
-    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+    <p class="aside"><a class="hit" href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
   </section>
 
 </main>

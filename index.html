@@ -35,9 +35,7 @@
 </script>
 <!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
@@ -76,12 +74,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body>
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="#top">
     <img src="assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -102,32 +101,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </header>
 
-<main id="top">
+<main id="top" class="home">
 
   <!-- hero -->
   <section class="hero">
     <h1 class="hand"><span>if you do what everyone else does,</span> <span class="swipe" data-sketch="highlight">you will not get hired.</span></h1>
-    <p class="hero-sub hand">1:1 mentorship to land your first data job</p>
-    <p class="hero-body">I'm Mark, a senior analytics engineer. I help students and early-career people build the profile a recruiter can't scroll past: projects nobody else has, a GitHub that proves your resume, a story only you can tell.</p>
+    <p class="hero-sub hand"><span class="ratio">1:1</span> mentorship to land your first data job</p>
     <p class="hero-cta">
-      <a class="btn btn-big hand" data-sketch="box" href="#note">build your LinkedIn note</a>
+      <a class="btn btn-big btn-fill hand" data-sketch="box" href="#note">build your LinkedIn note</a>
     </p>
     <picture class="drawing">
-      <source media="(max-width: 640px)" srcset="assets/img/hero-m.png" width="1100" height="720">
+      <source media="(max-width: 640px)" srcset="assets/img/hero-m.webp" width="1100" height="720">
       <img src="assets/img/hero.png" alt="A row of identical candidate profiles, and one highlighted profile that is different" width="2000" height="760">
     </picture>
-    <!-- the proof is its own beat: it sits a full section gap below the pitch -->
-    <div class="hero-proof">
+    <!-- the proof is its own beat, on a band of its own: who I am, then the numbers that back it -->
+    <div class="hero-proof band">
+      <p class="proof-lead">I'm Mark, a senior analytics engineer. I help students and early-career people build the profile a recruiter can't scroll past: projects nobody else has, a GitHub that proves your resume, a story only you can tell.</p>
       <ul class="stats hand" data-reveal-group>
-        <li data-sketch="box"><a href="#sql-proof"><strong>1,000+</strong><span>SQL problems solved</span></a></li>
-        <li data-sketch="box"><a href="https://github.com/MarkPhamm" target="_blank" rel="noopener"><strong data-contrib="total">6,814</strong><span>GitHub contributions in a year</span></a></li>
-        <li data-sketch="box"><a href="https://www.facebook.com/groups/xomdata" target="_blank" rel="noopener"><strong>110,000+</strong><span>members in Xóm Data, which I moderate</span></a></li>
-        <li data-sketch="box"><a href="https://pypistats.org/packages/quickdbd-cli" target="_blank" rel="noopener"><strong id="qdbd-month">600+</strong><span>downloads a month of qdbd, a tool I built</span></a></li>
+        <li class="lift" data-sketch="box"><a href="#sql-proof"><strong>1,000+</strong><span>SQL problems solved</span></a></li>
+        <li class="lift" data-sketch="box"><a href="https://github.com/MarkPhamm" target="_blank" rel="noopener"><strong data-contrib="total">6,814</strong><span>GitHub contributions in a year</span></a></li>
+        <li class="lift" data-sketch="box"><a href="https://www.facebook.com/groups/xomdata" target="_blank" rel="noopener"><strong>110,000+</strong><span>members in Xóm Data, which I moderate</span></a></li>
+        <li class="lift" data-sketch="box"><a href="https://pypistats.org/packages/quickdbd-cli" target="_blank" rel="noopener"><strong id="qdbd-month">600+</strong><span>downloads a month of qdbd, a tool I built</span></a></li>
       </ul>
-      <p id="sql-proof" class="hand sql-cap"><a href="about/#sql-proof">see the SQL scoreboards</a></p>
+      <p id="sql-proof" class="hand sql-cap"><a class="hit" href="about/#sql-proof">see the SQL scoreboards</a></p>
       <figure id="contrib" class="contrib" hidden data-reveal>
         <div class="contrib-scroll" tabindex="0" role="group" aria-label="My GitHub contribution graph for the last year"></div>
-        <figcaption class="hand"><strong data-contrib="active">350</strong> <span>active days in the last year. every square is a day.</span> <a href="https://github.com/MarkPhamm" target="_blank" rel="noopener">check it on GitHub</a></figcaption>
+        <figcaption class="hand"><strong data-contrib="active">350</strong> <span>active days in the last year. every square is a day.</span> <a class="hit" href="https://github.com/MarkPhamm" target="_blank" rel="noopener">check it on GitHub</a></figcaption>
       </figure>
     </div>
   </section>
@@ -135,9 +134,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <!-- not sure where you are: the quiz, one button per track -->
   <section id="quiz" class="section">
     <h2 class="hand" data-reveal>not sure where you are?</h2>
-    <div class="split">
+    <div class="split" data-reveal-group>
       <div>
-        <p data-reveal>Most people can't name where they're stuck, so they study everything at once. Pick the job you want, answer 12 questions, and see which topic to fix first. Nothing is stored, and the result writes the "stuck" line of your note for you.</p>
+        <p>Most people can't name where they're stuck, so they study everything at once. Pick the job you want, answer 12 questions, and see which topic to fix first. Your answers stay in this browser tab, and the result writes the "stuck" line of your note for you.</p>
         <p class="hand quiz-pick">pick the job you want</p>
         <p class="quiz-tracks">
           <a class="btn btn-big hand" data-sketch="box" href="quiz.html?track=da">data analyst</a>
@@ -155,11 +154,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </section>
 
   <!-- why me: the Lazard story -->
-  <section id="why" class="section">
+  <section id="why" class="section band">
     <h2 class="hand" data-reveal>why me</h2>
-    <div class="split">
+    <div class="split" data-reveal-group>
       <div>
-        <p data-reveal>In the final round for my data engineering internship at Lazard, I was up against Ivy League students. The offer email went to five .edu addresses — Penn, Brown, Cornell, Columbia, Columbia — and one personal Gmail. Mine. TCU isn't a target school.</p>
+        <p>In the final round for my data engineering internship at Lazard, I was up against Ivy League students. The offer email went to five .edu addresses — Penn, Brown, Cornell, Columbia, Columbia — and one personal Gmail. Mine. TCU isn't a target school.</p>
         <p>So how did I get the same offer? Not the school.</p>
         <ul class="plain-list">
           <li>I studied exactly the tech stack they used.</li>
@@ -167,80 +166,91 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <li>I spent two days studying Snowflake non-stop.</li>
         </ul>
         <p class="pull hand"><span data-sketch="highlight">you won't out-school them. you can out-prepare them.</span></p>
-        <p class="aside"><a href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/4-competitive-advantage" target="_blank" rel="noopener">read the full story in the playbook</a></p>
+        <p class="aside"><a class="hit" href="https://github.com/marks-mentorships/Mentorships/tree/main/mentality/4-competitive-advantage" target="_blank" rel="noopener">read the full story in the playbook</a></p>
         <p id="about" class="more-link hand"><a href="about/">more about Mark</a></p>
       </div>
       <picture class="drawing">
-        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/offer-m.png" width="1100" height="1000">
+        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/offer-m.webp" width="1100" height="1000">
         <img src="assets/img/offer.png" alt="The offer email's recipient list: five .edu addresses from Penn, Brown, Cornell and Columbia, and one Gmail address, highlighted — mine" width="2000" height="1000" loading="lazy">
       </picture>
     </div>
   </section>
 
-  <!-- proof strip: two quotes; the rest are in proof/ -->
+  <!-- proof strip: two quotes, each led by a phrase from it. "read all N" is the number of quotes in proof/ -->
   <section id="proof" class="section">
     <h2 class="hand" data-reveal>people I've taught</h2>
     <div class="quotes" data-reveal-group>
       <blockquote data-sketch="box">
+        <p class="pull hand"><span data-sketch="highlight">“the fastest way to level up your skills”</span></p>
+        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/gwennienguyen/" target="_blank" rel="noopener">Gwen Nguyen</a> — Cloud &amp; Data Engineer Intern @ Arch Insurance</footer>
         <p>“Mark is the kind of mentor that will push you forward and is very critical of your work — he will not let you look back on failures without lessons attached. I believe working with Mark is the fastest way to level up your skills in a corporate setting.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/gwennienguyen/" target="_blank" rel="noopener">Gwen Nguyen</a> — Cloud &amp; Data Engineer Intern @ Arch Insurance</footer>
       </blockquote>
       <blockquote data-sketch="box">
+        <p class="pull hand"><span data-sketch="highlight">“He took me from 0 to 1”</span></p>
+        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/yuki-fang/" target="_blank" rel="noopener">Yuki Fang</a> — Data @ Insurify</footer>
         <p>“He took me from 0 to 1 — teaching me dbt, Airflow, and GitHub, and walking me through my first PR. As a business analyst with no prior data engineering experience, it was one of the most impactful months since I started working.”</p>
-        <footer class="hand"><a href="https://www.linkedin.com/in/yuki-fang/" target="_blank" rel="noopener">Yuki Fang</a> — Data @ Insurify</footer>
       </blockquote>
     </div>
-    <p class="more-link hand"><a href="proof/">read what everyone else said</a></p>
-  </section>
-
-  <!-- courses: they live on marklearndata.com; this section keeps the #courses id and sends people there -->
-  <section id="courses" class="section">
-    <h2 class="hand" data-reveal>17 hands-on courses</h2>
-    <p data-reveal>You write the code or run the commands, a checker grades it, and you fix it until it passes. The courses live on Learn Data, next to the comics and the cheat sheets.</p>
-    <p class="more-link hand"><a href="https://marklearndata.com/courses/" target="_blank" rel="noopener">see the courses on marklearndata.com</a></p>
-  </section>
-
-  <!-- the long pages. each card, and each link in it, keeps the id its section had when it was on this page -->
-  <section id="more" class="section">
-    <h2 class="hand" data-reveal>look closer</h2>
-    <div class="cards four" data-reveal-group>
-      <div id="projects" class="card" data-sketch="box">
-        <img class="thumb" src="assets/img/card-projects.webp" alt="Bar chart under the label 117,000 reviews" width="600" height="340" loading="lazy">
-        <h3 class="hand"><a href="projects/">what my mentees built</a></h3>
-        <p>One pipeline over 117,000 airline reviews, then a dashboard from each mentee.</p>
-      </div>
-      <div id="work" class="card" data-sketch="box">
-        <img class="thumb" src="assets/img/card-work.webp" alt="A checklist: profile and projects ticked, resume next" width="600" height="340" loading="lazy">
-        <h3 class="hand"><a href="work/">what we work on</a></h3>
-        <p>Your profile, projects and resume. See also <a id="confused" href="work/#confused">which tool to pick</a>, <a id="for" href="work/#for">who it's for</a> and <a id="teach" href="work/#teach">what I'll teach you</a>.</p>
-      </div>
-      <div id="built" class="card" data-sketch="box">
-        <img class="thumb" src="assets/img/card-built.webp" alt="A terminal running qdbd convert, which prints done" width="600" height="340" loading="lazy">
-        <h3 class="hand"><a href="built/">what I built</a></h3>
-        <p>Four free tools you can use today: qdbd, CTE Diff, dbt-Fundamental and a dbt CI/CD course.</p>
-      </div>
-      <div id="posts" class="card" data-sketch="box">
-        <img class="thumb" src="assets/img/card-posts.webp" alt="A stack of pages titled handbook" width="600" height="340" loading="lazy">
-        <h3 class="hand"><a href="posts/">everything I've written</a></h3>
-        <p>Every handbook post, by track: SQL, dbt, Spark, pipelines, tools and career.</p>
-      </div>
-    </div>
+    <p class="more-link hand"><a href="proof/">read all 18</a></p>
   </section>
 
   <!-- how it works -->
-  <section id="how" class="section">
+  <section id="how" class="section band">
     <h2 class="hand" data-reveal>how it works</h2>
-    <div class="split">
-      <ol class="steps" data-reveal-group>
+    <div class="split" data-reveal-group>
+      <ol class="steps">
         <li data-sketch="circle"><span class="hand step-title">add me with a note</span><span>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</span></li>
         <li data-sketch="circle"><span class="hand step-title">we talk</span><span>A 30-minute intro call. If we're a fit, you join the mentee Slack.</span></li>
         <li data-sketch="circle"><span class="hand step-title">you do the reps</span><span>You work through the guides, build, and ship. Spotter, our Slack bot, posts a daily reminder to commit and a weekly summary of everyone's GitHub commits — the group sees your reps.</span></li>
         <li data-sketch="circle"><span class="hand step-title">I review the hard parts</span><span>Send work only after the checklist passes. Sessions go to the hard parts, not typos.</span></li>
       </ol>
       <picture class="drawing">
-        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/how-m.png" width="1100" height="980">
+        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/how-m.webp" width="1100" height="980">
         <img src="assets/img/how.png" alt="A commit timeline growing day by day into a chart trending up" width="2000" height="900" loading="lazy">
       </picture>
+    </div>
+  </section>
+
+  <!-- courses: they live on marklearndata.com; this section keeps the #courses id and sends people there -->
+  <section id="courses" class="section">
+    <h2 class="hand" data-reveal>17 hands-on courses</h2>
+    <div class="split" data-reveal-group>
+      <div>
+        <p>You write the code or run the commands, a checker grades it, and you fix it until it passes. The courses live on Learn Data, next to the comics and the cheat sheets.</p>
+        <p>Study there first. When you get stuck, come back here for a review.</p>
+        <p class="more-link hand"><a href="https://marklearndata.com/courses/">see the courses on marklearndata.com</a></p>
+      </div>
+      <picture class="drawing">
+        <source media="(max-width: 640px)" srcset="assets/img/sites-m.webp" width="1100" height="1130">
+        <img src="assets/img/sites.webp" alt="Learn data, free to read: comics, courses, cheat sheets. An arrow marked stuck? get a review leads to mark mentorship, one-on-one: quiz, note, call, Slack. An arrow marked study first leads back" width="1600" height="780" loading="lazy">
+      </picture>
+    </div>
+  </section>
+
+  <!-- the long pages. each card, and each link in it, keeps the id its section had when it was on this page -->
+  <section id="more" class="section band">
+    <h2 class="hand" data-reveal>look closer</h2>
+    <div class="cards four" data-reveal-group>
+      <div id="projects" class="card lift" data-sketch="box">
+        <img class="thumb" src="assets/img/card-projects.webp" alt="Bar chart under the label 117,000 reviews" width="600" height="340" loading="lazy">
+        <h3 class="hand"><a class="stretched" href="projects/">what my mentees built</a></h3>
+        <p>One pipeline over 117,000 airline reviews, then a dashboard from each mentee.</p>
+      </div>
+      <div id="work" class="card lift" data-sketch="box">
+        <img class="thumb" src="assets/img/card-work.webp" alt="A checklist: profile and projects ticked, resume next" width="600" height="340" loading="lazy">
+        <h3 class="hand"><a class="stretched" href="work/">what we work on</a></h3>
+        <p>Your profile, projects and resume. See also <a id="confused" href="work/#confused">which tool to pick</a>, <a id="for" href="work/#for">who it's for</a> and <a id="teach" href="work/#teach">what I'll teach you</a>.</p>
+      </div>
+      <div id="built" class="card lift" data-sketch="box">
+        <img class="thumb" src="assets/img/card-built.webp" alt="A terminal running qdbd convert, which prints done" width="600" height="340" loading="lazy">
+        <h3 class="hand"><a class="stretched" href="built/">what I built</a></h3>
+        <p>Four free tools you can use today: qdbd, CTE Diff, dbt-Fundamental and a dbt CI/CD course.</p>
+      </div>
+      <div id="posts" class="card lift" data-sketch="box">
+        <img class="thumb" src="assets/img/card-posts.webp" alt="A stack of pages titled handbook" width="600" height="340" loading="lazy">
+        <h3 class="hand"><a class="stretched" href="posts/">everything I've written</a></h3>
+        <p>Every handbook post, by track: SQL, dbt, Spark, pipelines, tools and career.</p>
+      </div>
     </div>
   </section>
 
@@ -249,68 +259,77 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-reveal>faq</h2>
     <!-- the arrow is drawn in css -->
     <div class="faq">
-      <details open>
-        <summary class="hand">do I need experience?</summary>
-        <p>No. Most mentees are students or career-switchers. You need time to do the reps, not a data job.</p>
-      </details>
-      <details>
-        <summary class="hand">what do sessions look like?</summary>
-        <p>1:1 reviews of your profile, resume, portfolio, and projects — after you've run the checklists yourself.</p>
-      </details>
-      <details>
-        <summary class="hand">how often do we meet?</summary>
-        <p>Weekly, or more often when you need it.</p>
-      </details>
-      <details>
-        <summary class="hand">how many mentees do you take?</summary>
-        <p>Up to 10 at a time.</p>
-      </details>
-      <details>
-        <summary class="hand">English or Vietnamese?</summary>
-        <p>Both. The guides are in English; we talk in whichever you think in.</p>
-      </details>
-      <details>
-        <summary class="hand">what happens after I get an offer?</summary>
-        <p>You stay in the Slack. You keep access, and you can help the next mentees.</p>
-      </details>
-      <details>
-        <summary class="hand">what does it cost, and how long does it take?</summary>
-        <p>We go through cost, how long it takes and how many hours a week in our first 30-minute meeting.</p>
-      </details>
-      <details>
-        <summary class="hand">how do I join?</summary>
-        <p>Add me on LinkedIn with a note. That note is your first copy-paste test.</p>
-      </details>
+      <div>
+        <details open>
+          <summary class="hand">what does it cost, and how long does it take?</summary>
+          <p>We go through cost, how long it takes and how many hours a week in our first 30-minute meeting.</p>
+        </details>
+        <details>
+          <summary class="hand">do I need experience?</summary>
+          <p>No. Most mentees are students or career-switchers. You need time to do the reps, not a data job.</p>
+        </details>
+        <details>
+          <summary class="hand">what do sessions look like?</summary>
+          <p>1:1 reviews of your profile, resume, portfolio, and projects — after you've run the checklists yourself.</p>
+        </details>
+        <details>
+          <summary class="hand">how often do we meet?</summary>
+          <p>Weekly, or more often when you need it.</p>
+        </details>
+      </div>
+      <div>
+        <details>
+          <summary class="hand">how many mentees do you take?</summary>
+          <p>Up to 10 at a time.</p>
+        </details>
+        <details>
+          <summary class="hand">English or Vietnamese?</summary>
+          <p>Both. The guides are in English; we talk in whichever you think in.</p>
+        </details>
+        <details>
+          <summary class="hand">what happens after I get an offer?</summary>
+          <p>You stay in the Slack. You keep access, and you can help the next mentees.</p>
+        </details>
+        <details>
+          <summary class="hand">how do I join?</summary>
+          <p>Add me on LinkedIn with a note. That note is your first copy-paste test.</p>
+        </details>
+      </div>
     </div>
   </section>
 
   <!-- final cta -->
-  <section id="note" class="section cta-final">
+  <section id="note" class="section cta-final band">
     <h2 class="hand" data-reveal>the note is the application</h2>
-    <div class="split">
-      <picture class="drawing">
-        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/note-m.png" width="1100" height="960">
-        <img src="assets/img/note.png" alt="A LinkedIn connection note: who you are, target role, GitHub link, where you are stuck" width="2000" height="1000" loading="lazy">
-      </picture>
-      <div>
-        <p class="aside"><a href="quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+    <!-- the drawing holds the one example note. wide screens: drawing and form, then what happens in LinkedIn beside its button -->
+    <div class="split note-split" data-reveal-group>
+      <div class="note-write">
         <form id="note-builder" class="note-builder" data-clarity-mask="True" hidden>
           <p class="hand note-title">write yours here</p>
-          <label><span class="hand">who you are</span><input name="who" maxlength="80" autocomplete="off" data-prefix="Hi Mark - I'm " placeholder="An, junior at UEH"></label>
-          <label><span class="hand">the role you want</span><input name="aiming" maxlength="60" autocomplete="off" data-prefix="Aiming: " placeholder="analytics engineer"></label>
-          <label><span class="hand">something you built (a link)</span><input name="built" maxlength="80" autocomplete="off" data-prefix="Built: " placeholder="github.com/an-sql/metro-dbt"></label>
-          <label><span class="hand">where you are stuck</span><input name="stuck" maxlength="80" autocomplete="off" data-prefix="Stuck: " placeholder="nobody reviews my models"></label>
-          <p id="note-out" class="note-out" data-placeholder="Hi Mark - I'm An, junior at UEH&#10;Aiming: analytics engineer&#10;Built: github.com/an-sql/metro-dbt&#10;Stuck: nobody reviews my models"></p>
+          <label><span class="hand">who you are</span><input name="who" maxlength="80" autocomplete="off" data-prefix="Hi Mark - I'm "></label>
+          <label><span class="hand">the role you want</span><input name="aiming" maxlength="60" autocomplete="off" data-prefix="Aiming: "></label>
+          <label><span class="hand">something you built (a link)</span><input name="built" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" autocomplete="off" data-prefix="Built: "></label>
+          <label><span class="hand">where you are stuck</span><input name="stuck" maxlength="80" autocomplete="off" data-prefix="Stuck: "></label>
+          <p id="note-out" class="note-out" data-placeholder="your note builds up here as you type"></p>
           <p class="note-meta hand"><span id="note-count">0</span> / <span id="note-limit">200</span> <span>characters. LinkedIn allows 200 on a free account, 300 on Premium.</span> <strong id="note-over" hidden>over the free limit: cut it down.</strong></p>
           <p class="note-actions">
             <button id="note-copy" class="btn hand" type="button" data-sketch="box">copy the note</button>
             <span id="note-copied" class="hand" role="status" hidden>copied. now add me and paste it.</span>
           </p>
         </form>
-        <p>
-          <a id="note-go" class="btn btn-big hand" data-sketch="box" href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">add me on LinkedIn with a note</a>
-        </p>
+        <p><a class="btn-quiet" href="quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
       </div>
+      <p class="note-send">
+        <a id="note-go" class="btn btn-big btn-fill hand" data-sketch="box" href="https://www.linkedin.com/in/minhbphamm/" target="_blank" rel="noopener">add me on LinkedIn with a note</a>
+      </p>
+      <picture id="note-paste" class="drawing">
+        <source media="(max-width: 640px)" srcset="assets/img/paste-m.webp" width="1100" height="1240">
+        <img src="assets/img/paste.webp" alt="What happens in LinkedIn: 1, press connect on Mark's profile. 2, press add a note, highlighted. 3, paste your note and press send" width="1600" height="760" loading="lazy">
+      </picture>
+      <picture class="drawing note-example">
+        <source media="(max-width: 640px), (min-width: 901px)" srcset="assets/img/note-m.webp" width="1100" height="960">
+        <img src="assets/img/note.png" alt="A LinkedIn connection note: who you are, target role, GitHub link, where you are stuck" width="2000" height="1000" loading="lazy">
+      </picture>
     </div>
   </section>
 

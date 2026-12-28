@@ -18,10 +18,14 @@
 <link rel="canonical" href="https://markmentorship.com/projects/">
 <!-- reveal on scroll: hide the targets before first paint, and show them again after 3s if assets/site.js never starts -->
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+#projects .repo { margin-top: 10px; font-size: var(--fs-small); overflow-wrap: anywhere; } /* repo names are one long word */
+#projects .repo a { text-underline-offset: 4px; }
+#projects .repo a:hover { color: var(--violet); }
+.next-page { margin-top: var(--section-pad); }
+</style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -59,12 +63,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <body class="track-page">
 <a class="skip-link" href="#top">skip to content</a>
 
-<div class="eco-bar hand"><a href="https://markmentorship.com/" aria-current="true">Mark Mentorship</a><a href="https://marklearndata.com/">Learn Data</a></div>
+<div class="eco-bar hand"><a class="hit" href="https://markmentorship.com/" aria-current="true">Mark Mentorship<span class="eco-what"> · 1:1</span></a><a class="hit" href="https://marklearndata.com/">Learn Data<span class="eco-what"> · free courses</span></a></div>
 
 <header class="site-header">
   <a class="brand" href="../">
     <img src="../assets/img/logo.png" alt="Mark Mentorship logo" width="44" height="44">
     <span class="hand">Mark Mentorship</span>
+    <span class="brand-short hand" aria-hidden="true">Mark</span>
   </a>
   <button id="nav-toggle" class="nav-toggle hand" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="open sections">sections</button>
   <nav id="site-nav" class="site-nav hand" aria-label="Sections">
@@ -87,12 +92,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <main id="top">
   <section class="hero">
-    <p class="track-back hand"><a href="../">back to the home page</a></p>
+    <p class="track-back hand"><a class="hit" href="../">back to the home page</a></p>
     <h1 class="hand">what my mentees built</h1>
     <p class="hero-body">One real pipeline, built together: 117,000 airline reviews scraped from Skytrax, staged on S3, loaded into Snowflake and modelled in dbt, run by Airflow and shipped with Terraform. Then each mentee took one airline and shipped a dashboard on top of it.</p>
   </section>
 
   <section id="projects" class="section">
+    <div class="band">
     <figure class="single-figure wide">
       <a href="https://markphamm.github.io/skytrax_reviews/" target="_blank" rel="noopener">
         <picture class="drawing">
@@ -109,45 +115,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </picture>
       <figcaption class="hand">what the dashboards found: Spirit and Frontier sit far below the industry</figcaption>
     </figure>
+    </div>
     <h2 class="hand" data-reveal>every repo</h2>
     <div class="cards" data-reveal-group>
-      <div class="card" data-sketch="box">
+      <div class="card lift" data-sketch="box">
         <img class="shot" src="../assets/img/proj-skytrax.webp" alt="A hand-drawn dbt lineage: stg, int_cleaned, three dims, fct_review highlighted and tested one row per review_id, then agg_airlines and the Spirit dashboard" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/MarkPhamm/skytrax_reviews" target="_blank" rel="noopener">skytrax_reviews</a></h3>
-        <p class="aside">Mark + mentees</p>
+        <h3 class="hand">Mark + mentees</h3>
         <p>The shared pipeline: scraper, S3, Snowflake, a dbt star schema, Terraform and slim CI/CD.</p>
+        <p class="repo"><a class="stretched" href="https://github.com/MarkPhamm/skytrax_reviews" target="_blank" rel="noopener">skytrax_reviews</a></p>
       </div>
-      <div class="card" data-sketch="box">
+      <div class="card lift" data-sketch="box">
         <img class="shot" src="../assets/img/proj-delta.webp" alt="A hand-drawn table of how each factor correlates with the average rating for Delta, economy against non-economy; ground service, 0.88 against 0.83, is the widest gap" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/alyssaqle/airline_customer_exp_analysis" target="_blank" rel="noopener">airline_customer_exp_analysis</a></h3>
-        <p class="aside">Alyssa Le</p>
+        <h3 class="hand">Alyssa Le</h3>
         <p>Delta: why Economy and Premium passengers are happy for different reasons.</p>
+        <p class="repo"><a class="stretched" href="https://github.com/alyssaqle/airline_customer_exp_analysis" target="_blank" rel="noopener">airline_customer_exp_analysis</a></p>
       </div>
-      <div class="card" data-sketch="box">
+      <div class="card lift" data-sketch="box">
         <img class="shot" src="../assets/img/proj-frontier.webp" alt="Hand-drawn bars of cabin staff and wifi scores by seat type; first class cabin staff is highest at 2.6" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/gwenniehub/frontier-reviews-dashboard" target="_blank" rel="noopener">frontier-reviews-dashboard</a></h3>
-        <p class="aside">Gwen Nguyen</p>
+        <h3 class="hand">Gwen Nguyen</h3>
         <p>Frontier against its ultra-low-cost peers.</p>
+        <p class="repo"><a class="stretched" href="https://github.com/gwenniehub/frontier-reviews-dashboard" target="_blank" rel="noopener">frontier-reviews-dashboard</a></p>
       </div>
-      <div class="card" data-sketch="box">
+      <div class="card lift" data-sketch="box">
         <img class="shot" src="../assets/img/proj-spirit.webp" alt="Hand-drawn bars of Spirit average rating by seat type: first 2.103, economy 1.577, premium economy 1.564, business 1.286" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/MiaTran1112/spirit_airlines_dashboard" target="_blank" rel="noopener">spirit_airlines_dashboard</a></h3>
-        <p class="aside">Mia Tran</p>
+        <h3 class="hand">Mia Tran</h3>
         <p>Spirit: a deep dive into chronic dissatisfaction.</p>
+        <p class="repo"><a class="stretched" href="https://github.com/MiaTran1112/spirit_airlines_dashboard" target="_blank" rel="noopener">spirit_airlines_dashboard</a></p>
       </div>
-      <div class="card" data-sketch="box">
+      <div class="card lift" data-sketch="box">
         <img class="shot" src="../assets/img/proj-local.webp" alt="A hand-drawn star schema: fct_airline_reviews in the middle, joined to dim_date, dim_airline, dim_cabin, dim_country and dim_traveller_type" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/tony071204/Skytrax-local-warehouse" target="_blank" rel="noopener">Skytrax-local-warehouse</a></h3>
-        <p class="aside">Tony Dam</p>
+        <h3 class="hand">Tony Dam</h3>
         <p>The same reviews on one laptop: DuckDB, dbt and Streamlit, no cloud.</p>
+        <p class="repo"><a class="stretched" href="https://github.com/tony071204/Skytrax-local-warehouse" target="_blank" rel="noopener">Skytrax-local-warehouse</a></p>
       </div>
-      <div class="card" data-sketch="box">
+      <div class="card lift" data-sketch="box">
         <img class="shot" src="../assets/img/proj-explorer.webp" alt="A hand-drawn sketch of the Flightly explorer: a sidebar of sections, an airline picker, three metric cards and a rating-over-time chart" width="800" height="450" loading="lazy">
-        <h3 class="hand"><a href="https://github.com/nguyentienTCU/skytrax_reviews_dashboard" target="_blank" rel="noopener">skytrax_reviews_dashboard</a></h3>
-        <p class="aside">Tien Nguyen</p>
+        <h3 class="hand">Tien Nguyen</h3>
         <p>A Next.js explorer over the same data.</p>
+        <p class="repo"><a class="stretched" href="https://github.com/nguyentienTCU/skytrax_reviews_dashboard" target="_blank" rel="noopener">skytrax_reviews_dashboard</a></p>
       </div>
     </div>
+    <nav class="next-page hand" aria-label="More pages">
+      <a rel="prev" href="../proof/"><span>previous</span>feedback</a>
+      <a rel="next" href="../work/"><span>next</span>mentoring</a>
+    </nav>
   </section>
 
   <!-- closing call: every page ends at the note -->
@@ -155,7 +166,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <h2 class="hand" data-reveal>the note is the application</h2>
     <p>Connect on LinkedIn and tell me who you are, which track you want, and where you're stuck.</p>
     <p><a class="btn btn-big hand" data-sketch="box" href="../#note">write your note</a></p>
-    <p class="aside"><a href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
+    <p class="aside"><a class="hit" href="../quiz.html">not sure where you're stuck? take the 10-minute check</a></p>
   </section>
 
 </main>
