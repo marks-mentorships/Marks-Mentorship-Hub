@@ -743,7 +743,7 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
   color: var(--grey);
   font-size: 17px;
 }
-.site-footer nav { margin: 1px 0 -9px; text-wrap: balance; } /* rows of about the same length: no link stands alone in the last one */
+.site-footer nav { margin: 1px -6px -9px; text-wrap: balance; } /* rows of about the same length: no link stands alone in the last one */
 .site-footer nav a { display: inline-block; margin: 9px 6px; }
 .site-footer a { color: var(--ink); text-decoration: none; }
 .site-footer a:hover { color: var(--violet); }
