@@ -36,13 +36,20 @@
 .quotes blockquote p { margin-bottom: 14px; }
 .quotes blockquote footer { margin-top: auto; }
 .quotes blockquote.big p { font: 400 25px/1.3 var(--hand); text-wrap: balance; }
-/* people I worked with: a wall of notes, packed in columns, so a short quote leaves no hole */
-.worked { display: block; columns: 1; column-gap: 22px; }
-.quotes.worked > * { break-inside: avoid; margin: 0 0 22px; }
+/* people I worked with: three columns of notes. The notes of a column share out what it lacks, so all three end on one line */
+.worked { grid-template-columns: minmax(0, 1fr); }
+.worked .col { display: contents; }
 .worked .single-figure { padding: 10px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); rotate: -.6deg; }
-@media (min-width: 641px) { .worked { columns: 2; } }
-@media (min-width: 1100px) { .worked { columns: 3; } }
-@media (min-width: 641px) and (max-width: 900px) { .worked .single-figure, .worked:has(.single-figure) > blockquote:first-child { column-span: all; } } /* half the width is too small for its labels; the second quote moves up beside the first */
+@media (min-width: 641px) and (max-width: 1099px) {
+  /* two in a row: the first quote and its drawing take a row each, and so does the last quote, so no row ends short */
+  .worked { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .worked:has(.single-figure) :is(.single-figure, .col:first-child > blockquote:first-child, .col:last-child > :last-child) { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .worked { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .worked .col { display: flex; flex-direction: column; gap: 22px; }
+  .worked .col > blockquote { flex: 1 0 auto; }
+}
 @media (min-width: 901px) {
   /* each drawing above the quote it shows, two stories side by side, then the other two quotes */
   .taught { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 28px; }
@@ -158,73 +165,85 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     </div>
     <div id="mentee-wall" class="cards" hidden data-reveal-group></div>
     <h2 class="hand" data-reveal>and people I worked with</h2>
-    <div class="quotes worked" data-reveal-group>
-      <blockquote class="big" data-sketch="box">
-        <p>“If he doesn't know, he will by next Monday.”</p>
-        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Derek Le</a> — Data @ Insurify</footer>
-      </blockquote>
-      <figure class="single-figure">
-        <picture class="drawing">
-          <source media="(max-width: 640px)" srcset="../assets/img/monday-m.webp" width="800" height="982">
-          <img src="../assets/img/monday.webp" alt="If he doesn't know, he will by next Monday: a teammate asks how does this work under the hood, Mark says let me dig in this weekend, and on a Friday-to-Monday calendar he reads all Saturday and Sunday so the answer lands on Monday, highlighted" width="1200" height="690" loading="lazy">
-        </picture>
-      </figure>
-      <blockquote data-sketch="box">
-        <p>“He's genuinely versed in the mechanics of how tools like dbt, Snowflake, and Redshift work under the hood.”</p>
-        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Aaron Chen</a> — Senior Analytics Engineer @ Insurify</footer>
-      </blockquote>
-      <blockquote class="big" data-sketch="box">
-        <p>“If I'm starting a business tomorrow, Mark is my first analytics engineering hire.”</p>
-        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Noah Pelberg</a> — Product &amp; Analytics @ Insurify</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“Although he sees me as his mentor, there are actually many things I have learned — and continue to learn — from him.”</p>
-        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Vu Trinh</a> — Data Engineer · vutr.substack.com</footer>
-      </blockquote>
-      <blockquote data-sketch="box">
-        <p>“As my mentor in analytics engineering, he guided me through the AE Academy and pushed me to think beyond just writing code.”</p>
-        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Ethan Liu</a> — Data @ Insurify</footer>
-      </blockquote>
-      <blockquote class="big" data-sketch="box">
-        <p>“The human dictionary of our tech stack.”</p>
-        <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Peter Manto</a> — Business Data Analyst @ Insurify</footer>
-      </blockquote>
-    </div>
-    <details class="more-quotes">
-      <summary class="hand"><span class="when-closed">show all 14</span><span class="when-open">show fewer</span></summary>
-      <div class="quotes worked">
+    <div class="quotes worked">
+      <div class="col" data-reveal-group>
         <blockquote class="big" data-sketch="box">
-          <p>“It was evidently clear from the beginning that he is a 1 of 1 individual.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Steven Egnaczyk</a> — Product @ Insurify</footer>
+          <p>“If he doesn't know, he will by next Monday.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Derek Le</a> — Data @ Insurify</footer>
         </blockquote>
-        <blockquote class="big" data-sketch="box">
-          <p>“He's a great teammate, friend, and teacher.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Liam Fitz</a> — Operations Lead @ Datavations, ex-Insurify</footer>
+        <figure class="single-figure">
+          <picture class="drawing">
+            <source media="(max-width: 640px)" srcset="../assets/img/monday-m.webp" width="800" height="982">
+            <img src="../assets/img/monday.webp" alt="If he doesn't know, he will by next Monday: a teammate asks how does this work under the hood, Mark says let me dig in this weekend, and on a Friday-to-Monday calendar he reads all Saturday and Sunday so the answer lands on Monday, highlighted" width="1200" height="690" loading="lazy">
+          </picture>
+        </figure>
+        <blockquote data-sketch="box">
+          <p>“He's genuinely versed in the mechanics of how tools like dbt, Snowflake, and Redshift work under the hood.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Aaron Chen</a> — Senior Analytics Engineer @ Insurify</footer>
         </blockquote>
+      </div>
+      <div class="col" data-reveal-group>
         <blockquote class="big" data-sketch="box">
-          <p>“He is at the top of my class.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Gary Klinger</a> — Python for Data Analytics Professor, TCU</footer>
+          <p>“If I'm starting a business tomorrow, Mark is my first analytics engineering hire.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Noah Pelberg</a> — Product &amp; Analytics @ Insurify</footer>
         </blockquote>
-        <blockquote class="big" data-sketch="box">
-          <p>“Minh has not only “learned to learn” but done so under his own initiative.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Kelly Slaughter</a> — BIS Program Director, TCU</footer>
+        <blockquote data-sketch="box">
+          <p>“Although he sees me as his mentor, there are actually many things I have learned — and continue to learn — from him.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Vu Trinh</a> — Data Engineer · vutr.substack.com</footer>
         </blockquote>
         <blockquote class="big" data-sketch="box">
           <p>“You were the best intern ever!”</p>
           <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Tom Kinch</a> — Senior Data Engineer, Lazard</footer>
         </blockquote>
-        <blockquote class="big" data-sketch="box">
-          <p>“He always meticulously documented every process and project he worked on.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Josef Cohen</a> — Associate Data Engineer, Meta (ex-Lazard)</footer>
-        </blockquote>
+      </div>
+      <div class="col" data-reveal-group>
         <blockquote data-sketch="box">
-          <p>“A natural problem-solver who tackles complex challenges with precision and attention to detail.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Tu Nguyen</a> — Senior Analytics Engineer @ GPBank</footer>
+          <p>“As my mentor in analytics engineering, he guided me through the AE Academy and pushed me to think beyond just writing code.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Ethan Liu</a> — Data @ Insurify</footer>
         </blockquote>
         <blockquote class="big" data-sketch="box">
-          <p>“The work linking the models to Snowflake and PowerBI are both big improvements.”</p>
-          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Luo Hubert</a> — Data Analytics VP, Lazard</footer>
+          <p>“The human dictionary of our tech stack.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Peter Manto</a> — Business Data Analyst @ Insurify</footer>
         </blockquote>
+        <blockquote class="big" data-sketch="box">
+          <p>“He is at the top of my class.”</p>
+          <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Gary Klinger</a> — Python for Data Analytics Professor, TCU</footer>
+        </blockquote>
+      </div>
+    </div>
+    <details class="more-quotes">
+      <summary class="hand"><span class="when-closed">show all 14</span><span class="when-open">show fewer</span></summary>
+      <div class="quotes worked">
+        <div class="col">
+          <blockquote class="big" data-sketch="box">
+            <p>“It was evidently clear from the beginning that he is a 1 of 1 individual.”</p>
+            <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Steven Egnaczyk</a> — Product @ Insurify</footer>
+          </blockquote>
+          <blockquote class="big" data-sketch="box">
+            <p>“He's a great teammate, friend, and teacher.”</p>
+            <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Liam Fitz</a> — Operations Lead @ Datavations, ex-Insurify</footer>
+          </blockquote>
+        </div>
+        <div class="col">
+          <blockquote class="big" data-sketch="box">
+            <p>“Minh has not only “learned to learn” but done so under his own initiative.”</p>
+            <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Kelly Slaughter</a> — BIS Program Director, TCU</footer>
+          </blockquote>
+          <blockquote class="big" data-sketch="box">
+            <p>“He always meticulously documented every process and project he worked on.”</p>
+            <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Josef Cohen</a> — Associate Data Engineer, Meta (ex-Lazard)</footer>
+          </blockquote>
+        </div>
+        <div class="col">
+          <blockquote data-sketch="box">
+            <p>“A natural problem-solver who tackles complex challenges with precision and attention to detail.”</p>
+            <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Tu Nguyen</a> — Senior Analytics Engineer @ GPBank</footer>
+          </blockquote>
+          <blockquote class="big" data-sketch="box">
+            <p>“The work linking the models to Snowflake and PowerBI are both big improvements.”</p>
+            <footer class="hand"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">Luo Hubert</a> — Data Analytics VP, Lazard</footer>
+          </blockquote>
+        </div>
       </div>
     </details>
     <p class="aside"><a class="hit" href="https://www.linkedin.com/in/minhbphamm/details/recommendations/" target="_blank" rel="noopener">read all 18 on LinkedIn ↗</a></p>
