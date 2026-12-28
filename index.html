@@ -36,48 +36,6 @@
 <script>(function(d){if(!('IntersectionObserver' in window))return;d.classList.add('js-reveal');setTimeout(function(){if(!window.revealReady)d.classList.remove('js-reveal')},3000)})(document.documentElement)</script>
 <link rel="preload" href="assets/fonts/architects-daughter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
-<style>
-/* home page only: the look. Tinted bands from edge to edge, drawings and cards as sheets of paper on them, one filled button per screen */
-.home { --paper: 0 1px 0 rgba(17, 17, 17, 0.05), 0 6px 16px rgba(17, 17, 17, 0.07); --paper-up: 0 2px 0 rgba(17, 17, 17, 0.05), 0 16px 30px rgba(17, 17, 17, 0.12); --corner: 10px 18px 12px 16px; }
-.home > .hero, .home > .section { max-width: 1200px; } /* as wide as the header, so every section starts under the logo */
-.home .band { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); } /* the tint runs to both edges of the window */
-.home > .hero { padding-bottom: 0; }
-.home .hero-proof { padding-block: var(--section-pad); }
-@media (min-width: 901px) { .home .split:not(.note-split) { align-items: start; } } /* the text starts right under its heading, not halfway down the drawing */
-.proof-lead { max-width: 58ch; margin: 0 auto 32px; font-size: 20px; line-height: 1.55; text-wrap: balance; }
-
-/* the one filled button: the ink stays inside the drawn box */
-.btn-fill { background: linear-gradient(var(--ink), var(--ink)) center / calc(100% - 6px) calc(100% - 6px) no-repeat; color: var(--bg); }
-.btn-fill:not(.sketched) { background: var(--ink); }
-.btn-fill:hover { color: var(--bg); }
-
-/* paper: the boxes are white on the tint and cast a soft shadow */
-.home .stats li, .home .quotes blockquote, .home #more .card { background: var(--bg); box-shadow: var(--paper); }
-.home .contrib { padding: 18px 20px 12px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); }
-.home .band .drawing img { padding: 12px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); }
-.home #why .drawing img { rotate: 1.2deg; } /* laid down by hand, not ruled */
-.home #how .drawing img, .home .note-example img { rotate: -1.2deg; }
-.home #note-paste img { rotate: 0.8deg; }
-.home .note-builder { padding: 24px 26px 22px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper-up); }
-
-@media (max-width: 640px) {
-  .proof-lead { margin-bottom: 24px; font-size: 18px; }
-  .home .band .drawing img { padding: 8px; }
-  .home .contrib { padding: 12px 12px 8px; }
-  .home .note-builder { padding: 18px 16px 16px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .home #more .card { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
-  @media (hover: hover) { .home #more .card:hover, .home .stats li:hover { box-shadow: var(--paper-up); } }
-  .home .stats li { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
-  .proof-lead { animation: rise-in var(--dur-reveal) var(--ease-out) 280ms backwards; }
-}
-@media print {
-  .home .band { background: none; box-shadow: none; clip-path: none; }
-  .home .stats li, .home .quotes blockquote, .home #more .card, .home .contrib, .home .band .drawing img, .home .note-builder { box-shadow: none; }
-  .home .band .drawing img { rotate: none; }
-}
-</style>
 <!-- analytics consent: no cookies until the visitor says yes (the banner is in assets/site.js); this runs before both tags load -->
 <script>
 window.dataLayer = window.dataLayer || [];

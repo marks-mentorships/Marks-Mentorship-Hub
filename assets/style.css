@@ -412,7 +412,7 @@ a > .drawing { transition: transform var(--dur-base) var(--ease-out); }
 
 /* layout */
 .hero, .section {
-  max-width: 1100px;
+  max-width: 1200px; /* as wide as the header, so every section starts under the logo */
   margin: 0 auto;
   padding: var(--section-pad) 16px;
 }
@@ -685,6 +685,52 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 @keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
 .shake { animation: shake 300ms var(--ease-out); }
 
+/* the look, on every page: tinted bands from edge to edge, boxes and drawings as sheets of paper on them, one filled button per screen */
+:root {
+  --paper: 0 1px 0 rgba(17, 17, 17, 0.05), 0 6px 16px rgba(17, 17, 17, 0.07);
+  --paper-up: 0 2px 0 rgba(17, 17, 17, 0.05), 0 16px 30px rgba(17, 17, 17, 0.12);
+  --corner: 10px 18px 12px 16px;
+}
+/* a band: the tint runs to both edges of the window, the content stays in the column. The closing block of every page is one */
+.band, .cta-final { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint); clip-path: inset(0 -100vmax); }
+/* a band inside a section (the first part of a subpage): it starts where the section does */
+.section > .band { margin: calc(-1 * var(--section-pad)) 0 var(--section-pad); padding-block: var(--section-pad); }
+/* the filled button: ink, and the ink stays inside the drawn box */
+.btn-fill, .cta-final .btn-big, .track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn {
+  background: linear-gradient(var(--ink), var(--ink)) center / calc(100% - 6px) calc(100% - 6px) no-repeat;
+  color: var(--bg);
+}
+:is(.btn-fill, .cta-final .btn-big, .track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn):not(.sketched) { background-size: 100% 100%; }
+:is(.btn-fill, .cta-final .btn-big, .track-actions .btn-big, .quiz-actions .btn):hover { color: var(--bg); }
+/* paper: a box is white and casts a soft shadow; a drawing on a band is a sheet laid down by hand */
+.card, .quotes blockquote, .stats li { background: var(--bg); box-shadow: var(--paper); }
+:is(.band, .cta-final) .drawing img { padding: 12px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); rotate: -1deg; }
+@media (max-width: 640px) { :is(.band, .cta-final) .drawing img { padding: 8px; } }
+
+/* home: the proof is a band inside the first section; the note form is a card */
+.home > .hero { padding-bottom: 0; }
+.home .hero-proof { padding-block: var(--section-pad); }
+.proof-lead { max-width: 58ch; margin: 0 auto 32px; font-size: 20px; line-height: 1.55; text-wrap: balance; }
+.home .contrib { padding: 18px 20px 12px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper); }
+.home #why .drawing img, .home #note-paste img { rotate: 1deg; }
+.home .note-builder { padding: 24px 26px 22px; border-radius: var(--corner); background: var(--bg); box-shadow: var(--paper-up); }
+@media (min-width: 901px) { .home .split:not(.note-split) { align-items: start; } } /* the text starts right under its heading, not halfway down the drawing */
+@media (max-width: 640px) {
+  .proof-lead { margin-bottom: 24px; font-size: 18px; }
+  .home .contrib { padding: 12px 12px 8px; }
+  .home .note-builder { padding: 18px 16px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card, .stats li { transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out); }
+  @media (hover: hover) { .card.lift:hover, .stats li:hover { box-shadow: var(--paper-up); } }
+  .proof-lead { animation: rise-in var(--dur-reveal) var(--ease-out) 280ms backwards; }
+}
+@media print {
+  .band, .cta-final { background: none; box-shadow: none; clip-path: none; }
+  .card, .quotes blockquote, .stats li, .home .contrib, :is(.band, .cta-final) .drawing img, .home .note-builder { box-shadow: none; }
+  :is(.band, .cta-final) .drawing img { rotate: none; }
+}
+
 /* footer */
 .site-footer {
   border-top: 2px solid var(--ink);
@@ -817,7 +863,6 @@ button.btn:disabled { opacity: 0.4; cursor: default; transform: none; }
 .track-page .hero h1, .track-page .hero-sub, .track-page .hero-body { text-align: left; margin-left: 0; }
 .track-page .hero:has(+ .section) { padding-bottom: 0; } /* the next section brings its own */
 .track-page .track-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; max-width: none; margin: 22px 0 0; }
-.track-actions .btn-big, .quiz button.btn-big, .quiz-actions .btn { background: linear-gradient(var(--hi), var(--hi)) center / calc(100% - 8px) calc(100% - 8px) no-repeat; } /* the one filled button of a screen; the fill stays inside the drawn box */
 /* for/<track>/: the pitch on the left, the drawing on the right; the last row takes the height the drawing has left over */
 .track-actions .btn-quiet, .quiz-actions .btn-quiet { margin-left: -8px; } /* when it wraps under the button, on its left edge */
 @media (min-width: 901px) {
